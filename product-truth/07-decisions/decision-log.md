@@ -26,7 +26,7 @@ The "Linked" column uses the old flat file numbers: `00` = admin-platform brief,
 | DL-12 | Rename entity D01–D03 to X01–X03 | **Withdrawn** (Henry, 22 Nov 2026: CONVENTIONS § 3 already separates "Decision D01" from "entity D01") | G13 |
 | DL-13 | Account invite timing and suspension cascade | Assumed | Decision D10 |
 | DL-14 | Per-member overrides off by default | Assumed | Decision D09 |
-| DL-15 | UI language English, per-user locale for dates and numbers | Assumed | E01 `preferred_locale` |
+| DL-15 | UI language English for the v1 staff web app, per-user locale for dates and numbers, campus time zone; parent-facing languages stay open (OQ-25, OQ-53) | **Confirmed** (Henry, 3 Dec 2026, decision card "As proposed, staff app only") | E01 `preferred_locale` |
 | DL-16 | Derived scope is suggestion by default; auto-apply opt-in per module | **Confirmed** (Henry, 22 Nov 2026) | 07, Decision D11 |
 | DL-17 | Grants use scope-node hierarchy (Group > Country > Campus) | **Confirmed** (Henry, 22 Nov 2026); refined by DL-35, DL-40 | 07, A03/A04 |
 | DL-18 | Relationship-based access for parents via family links, not grants | **Confirmed** (Henry, 22 Nov 2026); refined by DL-28, DL-37 | 07 |
@@ -273,6 +273,7 @@ The "Linked" column uses the old flat file numbers: `00` = admin-platform brief,
 - **Decision.** UI copy in English for all campuses in v1; dates, numbers and time zones follow the user's `preferred_locale` and the campus `time_zone`. Hindi or other UI languages are a later decision.
 - **Why.** GIIS instruction and staff communication in the files are English; second languages (Hindi, Tamil, French, Mandarin, Sanskrit) are subjects, not staff UI requirements.
 - **Evidence (25 Oct 2026).** Partial: DPDP gives parents a right to notices in scheduled Indian languages, and GSG has campuses in non-English-speaking countries (research §10; MC-12; OQ-25).
+- **Status.** Confirmed (Henry, 3 Dec 2026), scoped to the staff web app (DL-118). Parent notices and the Parent app's languages stay Open (OQ-25, OQ-53).
 
 ---
 
