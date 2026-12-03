@@ -82,7 +82,7 @@ The student directory is the record of **who a student is, where they are enroll
 | nationality_codes | CHAR(2)[] | — | N | T3 | Known (passport details, HB p.35) | ISO 3166-1 alpha-2; derived from ST08 passports. Tier 3 because it comes from identity documents (Arch § Security). |
 | photo_ref | VARCHAR(512) | — | N | T2* | Confirmed (DL-26); consent Open (OQ-10) | Secure asset reference. HB: parental consent is taken before photos are used in social media; consent for in-system use is open. |
 | home_language | VARCHAR(35) | — | N | T2* | Open (OQ-37) | Possible input to AEPP placement (Arch § Admission to enrolment); not in any source as a field. |
-| preferred_locale | VARCHAR(35) | — | N | T1 | Assumed (DL-15) | BCP 47 for student-facing UI; UI copy English in v1. |
+| preferred_locale | VARCHAR(35) | — | N | T1 | Confirmed (DL-15) | BCP 47 for student-facing UI; UI copy English in v1. |
 | has_medical_alert | BOOLEAN | — | N | T2 | Confirmed (DL-66) | Derived, read-only, from Wellbeing and Inclusion. Shows a "Medical alert" flag on the card; never the detail. |
 | record_status | ENUM | — | Y | T1 | Confirmed (DL-27) | Master record state (ACTIVE, INACTIVE, ARCHIVED), independent of enrolment status. Retention after exit: OQ-43. |
 
