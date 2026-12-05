@@ -48,7 +48,7 @@ Henry chose this module on 5 Dec 2026 ("Governance: consent + transfers") and th
 |---|---|---|---|
 | GV01 | Consent Topic | Global | Structure Confirmed (DL-44 consent fields); entity Confirmed (DL-181); list Open (OQ-235) |
 | GV02 | Consent Request | Cell | Known need (HB p.168 per-event forms); model Assumed (DL-183) |
-| GV03 | Consent Record | Cell | Structure Confirmed (DL-44: subject, given by, purpose, status, evidence, valid dates); rules Assumed (DL-182, DL-184) |
+| GV03 | Consent Record | Cell | Structure Confirmed (DL-44: subject, given by, purpose, status, evidence, valid dates); rules Confirmed (DL-182, DL-184) |
 | GV04 | Campus Transfer | Cell | Known (HB p.234–236; Arch "a transfer is a record move"); model Assumed (DL-185) |
 | GV05 | Transfer Handover Item | Cell | Assumed (DL-186) |
 | GV06 | Sharing Record | Cell | Structure Confirmed (DL-44); entity Assumed (DL-187); authority Open (OQ-07) |
@@ -118,7 +118,7 @@ Referenced, not redefined: Person, A14, A17, PA07, PA08, PA09 (admin platform); 
 | answered_at | TIMESTAMPTZ | — | C | T1 | Assumed | |
 | valid_from, valid_to | DATE | — | Y / N | T1 | Confirmed (DL-44 "valid dates") | `valid_to` = end of the academic year (AC07) for EACH_ACADEMIC_YEAR topics; event date for PER_EVENT. |
 | recorded_by_user_id | UUID | FK:A01 | Y | T1 | Assumed (DL-183) | Campus office in v1. |
-| superseded_by_id | UUID | FK:GV03 | N | T1 | Assumed (DL-182) | A newer answer supersedes; nothing is overwritten. |
+| superseded_by_id | UUID | FK:GV03 | N | T1 | Confirmed (DL-182) | A newer answer supersedes; nothing is overwritten. |
 
 The **current status** of a subject × topic is the newest non-superseded record whose dates cover today; with two guardians, REFUSED or WITHDRAWN from either wins (DL-184). No record = NOT_GIVEN.
 
@@ -346,7 +346,7 @@ Existing: `gov.purpose.manage`, `gov.retention.manage`, `gov.notice.manage`, `go
 |---|---|---|
 | DL-180 | **Confirmed** (Henry, 5 Dec 2026, decision card "Full data governance"). Governance scope: consent topics, requests and records (OBJ-17); campus transfers with handover lists and sharing records (OBJ-18); data requests, data incidents and legal holds (OBJ-37, OBJ-38). Module `governance`, entities GV01–GV09, capability prefix `gov` (transfers `student`). Consent owner moves from Engagement to Governance | Henry chose this gap and the full width on 5 Dec 2026. Merged modules already point at OBJ-17 and OBJ-18; DPDP core duties (consent, rights, breach) start ≈ May 2027 |
 | DL-181 | **Confirmed** (Henry, 5 Dec 2026, decision card "As proposed"). Consent is asked per topic: a brand-country catalogue linked to a purpose (PA07), with subject, who answers, standing or per event, yearly renewal and a restricted flag | Matches the three GIIS consents in the handbook (photos, events, counselling) and DL-44's structure |
-| DL-182 | **Assumed.** No answer by the due date means not given; withdrawal works at once and keeps the record; newest answer counts, nothing is overwritten | Known for events (HB p.168); safe default for children's data (PDPC, DPDP) |
+| DL-182 | **Confirmed** (Henry, 5 Dec 2026, decision card "As proposed"). No answer by the due date means not given; withdrawal works at once and keeps the record; newest answer counts, nothing is overwritten | Known for events (HB p.168); safe default for children's data (PDPC, DPDP) |
 | DL-183 | **Assumed.** Asks go out through Communications; in v1 the campus office records answers with evidence; families answer in the Parent app later, writing the same record | v1 is the staff web app (DL-118); MyGIIS forms today |
 | DL-184 | **Assumed.** Any verified guardian may answer for a child; if guardians disagree, refusal wins; student self-consent age is a country setting left empty (OQ-236) | Same "deny wins" rule as access (DL-07); custody (OQ-11) and age rules are legal questions |
 | DL-185 | **Assumed.** A campus transfer (within a year) runs on one CAMPUS_TRANSFER case; both principals approve; GIIS SG checks dues and notice; type A is designed in full, types B–D stop at "Waiting for data sharing rules" | HB p.234–236; gsg-landscape § 5; OQ-07 blocks B–D |
