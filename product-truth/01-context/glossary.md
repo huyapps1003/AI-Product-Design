@@ -18,6 +18,7 @@ Use these terms exactly in screens and specs. Where a term's definition is still
 | **Design object** | Something users see and act on (Student, Enrolment, Case), described by an object card `OBJ-nn` | Confirmed (DL-46) |
 | **Country** | A tenancy level that owns data location, regulator pack, currency and tax, public holidays and languages offered | Known (Architecture) |
 | **Campus** | A school site, identified by a campus code such as `SG-PGL` (catalog entity E06) | Known |
+| **School** (plain word) | Not a data level and never a screen label. Means one of three records, and screens name the one they mean: the **Brand** ("GIIS", OR02), the **Campus** ("GIIS SMART Campus, Punggol", OR04) or the **Operating entity** (legal entity behind the campus, OR07 via OR08). Stage campuses of one school (Harrods Phnom Penh) are separate campuses (DL-49) | Confirmed (DL-212) |
 | **Segment** | A school segment of a campus such as Pre-Primary, Primary, Middle, Higher. Architecture calls this level "Section"; don't use that word in screens | Confirmed (DL-29) |
 | **Class** | A group of students taught together, such as 7B | Confirmed (DL-29) |
 | **Class plan** | How many classes a grade runs in a year and each class's size limit; set by the Principal; its total is the Admissions seat limit | Confirmed (DL-71; seat rule Confirmed DL-61) |

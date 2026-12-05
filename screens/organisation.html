@@ -506,7 +506,7 @@ function drawDetail(){
     h+=`<div class="sec"><h3>Campus</h3><div class="fields">
       ${F('Campus name',esc(n.name),'OR04.campus_name','Known','Public list; always shown with brand (OR-R09)')}
       ${F('Campus code',n.code?`<code>${esc(n.code)}</code> <span class="chip c-pending">Placeholder · OQ-55</span>`:P('OQ-55','No code yet'),'OR04.campus_code','Open','Standard and owner OQ-55',!n.code)}
-      ${F('Brand-country',`<button class="btn" style="height:30px;padding:0 10px;font-size:13px" data-go="${bc.id}">${esc(bc.name)}</button>`,'OR04.brand_country_node_id','Confirmed','Replaces E06 organization_id (DL-40)')}
+      ${F('Brand-country',`<button class="btn" style="height:30px;padding:0 10px;font-size:13px" data-go="${bc.id}">${esc(bc.name)}</button>`,'OR04.brand_country_id','Confirmed','Replaces E06 organization_id (DL-40)')}
       ${F('City',esc(n.city||'—'),'OR04.city','Known','Public list')}
       ${F('Time zone',n.tz?`<code>${esc(n.tz)}</code>`:'<span class="chip c-default">Not in sample</span>','OR04.time_zone','Known','ED E06',!n.tz)}
       ${F('Stages served',n.stages?n.stages.map(s=>`<span class="chip c-default">${esc(s.replace('_',' ').toLowerCase().replace(/^./,c=>c.toUpperCase()))}</span>`).join(''):'<span class="chip c-default">Not in sample</span>','OR04.stages_served','Assumed','DL-50; descriptive only, not Segments',!n.stages)}

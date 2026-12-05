@@ -68,7 +68,7 @@ Referenced, not redefined: Person, A14, A17, PA07, PA08, PA09 (admin platform); 
 |---|---|---|:---:|---|---|---|
 | consent_topic_id | UUID | PK | Y | T1 | Assumed | One row per version. |
 | topic_code | VARCHAR(40) | — | Y | T1 | Assumed; list Open (OQ-235) | GIIS examples (Known): `PHOTO_SOCIAL_MEDIA` (HB p.201), `EXTERNAL_EVENT` (HB p.168), `COUNSELLING_SESSIONS` (HB p.157). Candidates: `MARKETING_CONTACT` (AD01, OQ-69), `APAAR_ID` (IN, RES-F05), `PHOTO_IN_SYSTEM` (ST01 `photo_ref`, OQ-10). |
-| brand_country_node_id | UUID | FK:OR03 | Y | T1 | Assumed | Group templates copied per brand-country, like case policies (DL-121). |
+| brand_country_id | UUID | FK:OR03 | Y | T1 | Assumed | Group templates copied per brand-country, like case policies (DL-121). |
 | purpose_code | VARCHAR(40) | FK:PA07 | Y | T1 | Confirmed (DL-44) | Links the topic to the purpose catalogue. |
 | label, family_text_ref | VARCHAR(120), UUID | — | Y | T1 | Assumed | Plain wording shown to families; languages OQ-25. |
 | subject_type | ENUM | — | Y | T1 | Assumed | STUDENT, GUARDIAN, STAFF. |
@@ -197,7 +197,7 @@ Default handling (DL-186): PROFILE, GUARDIANS_CONTACTS, DOCUMENTS, ENROLMENT_HIS
 | requester_person_id | UUID | FK:Person | Y | T2 | Assumed | Subject or a verified guardian (DL-25). Requests by others (lawyers, former staff) are recorded as OTHER requester with name only. |
 | identity_checked | ENUM | — | Y | T1 | Assumed | NOT_YET, VERIFIED, FAILED. Nothing is released before VERIFIED. |
 | case_id | UUID | FK:CC03 | Y | T1 | Confirmed (DL-188) | Case type DATA_REQUEST (family GOVERNANCE, RESTRICTED). |
-| brand_country_node_id | UUID | FK:OR03 | Y | T1 | Assumed | Routes to that Data Protection Lead (DL-176). |
+| brand_country_id | UUID | FK:OR03 | Y | T1 | Assumed | Routes to that Data Protection Lead (DL-176). |
 | due_date | DATE | — | C | T1 | Open (OQ-243) | From country setting `governance.data_request_due_days`; empty shows "Deadline pending · OQ-243". |
 | routed_items | JSON | — | N | T1 | Assumed (DL-43) | One line per module asked to correct, copy or delete, with its owner and status. |
 | outcome | ENUM | — | C | T1 | Assumed | COMPLETED, PARTLY_COMPLETED, REFUSED_WITH_REASON, WITHDRAWN. |
@@ -242,7 +242,7 @@ Default handling (DL-186): PROFILE, GUARDIANS_CONTACTS, DOCUMENTS, ENROLMENT_HIS
 | Parent | Child | Cardinality | FK | Meaning | Status |
 |---|---|---|---|---|---|
 | PA07 | GV01 | 1 → 0..N | purpose_code | Topics serve a purpose | Confirmed (DL-44) |
-| OR03 | GV01 | 1 → 0..N | brand_country_node_id | Topics per brand-country | Confirmed (DL-181) |
+| OR03 | GV01 | 1 → 0..N | brand_country_id | Topics per brand-country | Confirmed (DL-181) |
 | GV01 | GV02 | 1 → 0..N | consent_topic_id | Per-event asks | Assumed |
 | GV01 | GV03 | 1 → 0..N | consent_topic_id | Answers | Confirmed (DL-44) |
 | GV02 | GV03 | 1 → 0..N | consent_request_id | One answer per child per request | Assumed |

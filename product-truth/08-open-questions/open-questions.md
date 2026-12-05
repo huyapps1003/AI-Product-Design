@@ -398,6 +398,17 @@ Added 5 Dec 2026 with the [governance dictionary](../03-domain/governance-data-d
 | OQ-247 | Which regulator, board and insurer disclosures happen per country, and which need a sharing record per student versus per cohort? | GV06 automatic writes | data-controller-model (ICA, CBSE, IB, Cambridge, insurers); OQ-22 | GV06 | Brand registrars, counsel | Open |
 | OQ-248 | Does any campus pair today share one operating entity and data location (true type A), for example GIIS SMART Campus and East Coast? | Which transfers are designable now | gsg-landscape § 5; OQ-02, OQ-57 | GV04 | GSG legal, finance | Open |
 
+## Y · Core platform dataset
+
+Added 5 Dec 2026 with the [core dataset overview](../03-domain/core-dataset.md). (Section X is used by Conduct & Wellbeing.)
+
+| ID | Question | Why it matters for design | Evidence | Affects | Who can answer | Status |
+|---|---|---|---|---|---|---|
+| OQ-265 | Which government, board and tax registrations must each campus and legal entity hold per country (CPE, UDISE+, state recognition, GST/VAT), and which must appear on report cards, certificates and invoices? | OR10 registration types and where numbers print | OQ-124; OQ-87; OR07 `registration_number` | core-dataset DL-215, organisation dictionary | GSG legal, brand-country heads | Open |
+| OQ-266 | Does any regulator register several GSG campuses as one school (Harrods Phnom Penh stage campuses) or one campus as several schools? | Whether one registration can cover many campuses | DL-49 | core-dataset DL-212, DL-215 | Harrods and GIIS school leaders | Open |
+| OQ-267 | Which non-employee groups work at campuses (coaches, agency teachers, volunteers, interns), who engages them, and do they need a login? | Engagement types and access for non-employees | E02 `employment_type`; HR10 | core-dataset DL-219, staff & HR | Brand HR | Open |
+| OQ-268 | Which identifiers may each country use to spot duplicate people (name + date of birth, phone, email, document number)? | Duplicate matching rules | DL-42, DL-58 | core-dataset DL-218 | DPOs, counsel | Open |
+
 ## Research not yet done
 
 These are evidence gaps, not product questions. They are listed in [research §11](../../research/2026-10-25-campus-os-foundation-research.md#11--open-questions-and-research-gaps): contextual inquiry with staff, family research, vendor verification, legal review and a systems inventory. No users have been interviewed yet, so every persona and scenario is an assumption.
