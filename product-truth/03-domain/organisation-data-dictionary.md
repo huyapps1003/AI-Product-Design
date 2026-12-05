@@ -31,6 +31,7 @@
 - **Brand-country is a node, not a country.** "GIIS Singapore" and "OWIS Singapore" are two nodes in one country and one data location. A grant on GIIS Singapore never reaches OWIS Singapore (DL-40, answers OQ-17).
 - **Data location follows country.** A Brand-country's country code selects its data location (DL-39, DL-40). Whether any country shares or splits a region is open (OQ-21). Product term: DL-47.
 - **Campus is what GSG lists as a campus.** A school split by stage across buildings (Harrods Phnom Penh) is several campuses. Moving between them at a new academic year is a promotion, not a transfer (DL-54).
+- **"School" is a word, not a level (DL-212, Confirmed).** Screens and field labels say Brand, Campus or Operating entity, never "School". No School level sits between Brand-country and Campus. Whether a regulator registers several campuses as one school is OQ-266.
 - **Segment sits on a campus.** Segment (DL-29) is a campus-level grouping such as Primary; programme offerings belong to Academic structure.
 
 ## Entities
