@@ -14,6 +14,6 @@ Upload-ready packages for prototyping a module in Claude Design (claude.ai/desig
 | [teaching-timetable/](./teaching-timetable/0-how-to.md) | Teaching & Timetable dictionary v0.1, DL-131…DL-145 Confirmed (24–25 Nov 2026) | `teaching-timetable.html` | Current (draft) |
 | [staff-hr/](./staff-hr/0-how-to.md) | Staff & HR dictionary v0.1, DL-146…DL-164 Confirmed (25 Nov 2026) | `staff-hr.html` | Current (draft) |
 | [admin-platform/](./admin-platform/0-how-to.md) | Admin Platform dictionary v0.1, DL-165…DL-179 Confirmed (28 Nov 2026) | `admin-platform.html` | Current (draft) |
-| [governance/](./governance/0-how-to.md) | Governance dictionary v0.1, DL-180 Confirmed, DL-181…DL-189 Assumed (5 Dec 2026) | `governance.html` | Draft, awaiting Henry |
+| [governance/](./governance/0-how-to.md) | Governance dictionary v0.1, DL-180…DL-189 Confirmed (5 Dec 2026) | `governance.html` | Current (draft) |
 
 `screens/organisation.html` is the organisation dictionary check screen (OR01–OR09). All people and numbers are synthetic.

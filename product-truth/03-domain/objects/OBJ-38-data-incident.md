@@ -36,7 +36,7 @@ patterns: [AP-13, AP-14]
 
 # OBJ-38 · Data incident and legal hold
 
-**Status:** Proposed with the governance dictionary v0.1, 5 Dec 2026 (DL-189 Assumed) · **Owner:** Henry
+**Status:** Proposed with the governance dictionary v0.1, 5 Dec 2026 (DL-180…DL-189 Confirmed by Henry 5 Dec 2026) · **Owner:** Henry
 **Cites:** [governance dictionary](../governance-data-dictionary.md) · [regulatory-context](../../05-data-governance/regulatory-context.md) · research §08 (PowerSchool)
 
 Anyone can report a suspected incident; it becomes a restricted case for the Data Protection Lead, who assesses it and records who was told and when. India's clock (people at once, Board report within 72 hours) is Known; other countries are pending (OQ-245). A legal hold pauses retention deletion for a person or record set and changes nothing else.

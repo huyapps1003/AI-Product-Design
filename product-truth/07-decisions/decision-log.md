@@ -200,7 +200,7 @@ The "Linked" column uses the old flat file numbers: `00` = admin-platform brief,
 | DL-186 | Each transfer has a handover list: profile, guardians, documents, enrolment history and consents move; marks, attendance summary and fee account stay as readable history; cases stay; Tier 3 moves only when the holder releases it | **Confirmed** (Henry, 5 Dec 2026) | GV05, A17, DL-24 |
 | DL-187 | Every disclosure outside the operating entity or data location writes a sharing record (transfers B–D, regulators, exam boards, insurers); authority empty until OQ-07 | **Confirmed** (Henry, 5 Dec 2026) | GV06, DL-44 |
 | DL-188 | Data requests (access, correction, deletion, withdrawal, objection) run on a RESTRICTED DATA_REQUEST case for the brand-country Data Protection Lead; identity first; corrections routed to the owning module; deadlines pending (OQ-243) | **Confirmed** (Henry, 5 Dec 2026) | GV07, DL-43, DL-176 |
-| DL-189 | Data incidents are RESTRICTED DATA_INCIDENT cases any staff member can open; the Data Protection Lead assesses and records notifications with a country clock (IN 72 h); legal holds pause retention only | Assumed | GV08, GV09, PA08 |
+| DL-189 | Data incidents are RESTRICTED DATA_INCIDENT cases any staff member can open; the Data Protection Lead assesses and records notifications with a country clock (IN 72 h); legal holds pause retention only | **Confirmed** (Henry, 5 Dec 2026) | GV08, GV09, PA08 |
 | DL-190 | One public holiday list per brand-country (OR03 `holiday_calendar_ref`); Attendance non-school days (AT02), the case working-day calendar (CC09) and staff leave days read it; campuses add only their own closures | **Confirmed** (Henry, 28 Nov 2026, "Ok all" on the cross-module review) | OQ-230; OR03, AT02, CC09, SR-HR-05 |
 | DL-191 | Period registers key to the dated lesson (AT03 `dated_lesson_id` → TE11) and cover its teaching group, so a group drawn from several classes has one register; day registers stay by class | **Confirmed** (Henry, 28 Nov 2026) | OQ-231; AT03, TE04, TE11 |
 | DL-192 | Student Directory v1.1: ST02 enrolment holds `grade_level_id` (FK:AC02) as its join key; `grade_level_code` stays as a display label | **Confirmed** (Henry, 28 Nov 2026) | OQ-232; ST02, AC02 |
@@ -605,11 +605,11 @@ The "Linked" column uses the old flat file numbers: `00` = admin-platform brief,
 
 ### DL-180…DL-189 — Governance
 - **Context.** Admin Platform, Cases & Communications, Admissions and the Student Directory all pointed at Consent (OBJ-17) and Transfer (OBJ-18) as "Governance, later", and DL-44 confirmed consent and sharing records without fields. On 5 Dec 2026 Henry asked to keep completing v1 and chose Governance as the first gap, then the full width ("Full data governance").
-- **Decision.** See the table above and [governance dictionary § Decisions](../03-domain/governance-data-dictionary.md#decisions-dl-180-confirmed-dl-181dl-189-assumed-awaiting-henry).
+- **Decision.** See the table above and [governance dictionary § Decisions](../03-domain/governance-data-dictionary.md#decisions-dl-180dl-189-all-confirmed-by-henry-5-dec-2026).
 - **Why.** Gives consent, transfers, sharing, data requests, incidents and legal holds an entity and a screen before more modules (Activities, Wellbeing) depend on consent; DPDP core duties start ≈ May 2027 (regulatory-context).
 - **Builds on.** DL-07, DL-24, DL-25, DL-31, DL-39…DL-47, DL-54, DL-62, DL-63, DL-118, DL-119, DL-128, DL-176. Legal slots (controller, authority, deadlines) stay empty (OQ-06, OQ-07, OQ-243, OQ-245).
 - **Open.** OQ-235…OQ-248 (section W), plus OQ-02, OQ-06, OQ-07, OQ-10, OQ-11, OQ-21.
-- **Status.** DL-180 Confirmed (Henry, 5 Dec 2026). DL-181…DL-189 Assumed, one card each.
+- **Status.** DL-180…DL-189 all Confirmed (Henry, 5 Dec 2026, one card each). DL-184 changed: only the primary contact answers consent. DL-185 changed: pending dues and short notice warn, never block.
 
 ### DL-190…DL-194 — Cross-module consistency review
 - **Context.** The [28 Nov 2026 review](./reviews/2026-11-28-cross-module-review.md) of all ten module dictionaries fixed mechanical issues (keys, statuses, terms) and raised five items that needed a decision (OQ-230…OQ-234).

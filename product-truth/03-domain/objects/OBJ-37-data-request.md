@@ -28,7 +28,7 @@ patterns: [AP-09, AP-13, AP-14]
 
 # OBJ-37 · Data request
 
-**Status:** Proposed with the governance dictionary v0.1, 5 Dec 2026 (DL-188 Assumed) · **Owner:** Henry
+**Status:** Proposed with the governance dictionary v0.1, 5 Dec 2026 (DL-180…DL-189 Confirmed by Henry 5 Dec 2026) · **Owner:** Henry
 **Cites:** [governance dictionary](../governance-data-dictionary.md) · [regulatory-context](../../05-data-governance/regulatory-context.md)
 
 A person (or a verified guardian for a child) asks for a copy, a correction, a deletion, to withdraw consent or to object. It runs on a restricted case for the brand-country Data Protection Lead, who checks identity first and routes each line to the module that owns the data (DL-43). Deadlines per country are pending (OQ-243).

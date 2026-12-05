@@ -45,7 +45,7 @@ patterns: [AP-09, AP-11, AP-13, AP-14]
 
 # OBJ-18 · Campus transfer
 
-**Status:** Proposed with the governance dictionary v0.1, 5 Dec 2026 (DL-185…DL-187 Assumed) · **Owner:** Henry
+**Status:** Proposed with the governance dictionary v0.1, 5 Dec 2026 (DL-180…DL-189 Confirmed by Henry 5 Dec 2026) · **Owner:** Henry
 **Cites:** [governance dictionary](../governance-data-dictionary.md) · [gsg-landscape § 5](../../01-context/gsg-landscape.md#5-campus-transfer-matrix) · HB p.234–236 · DL-24, DL-54
 
 A campus move inside one academic year. The family asks, both principals decide on a CAMPUS_TRANSFER case (acknowledge 2 working days, decide in 3 weeks; GIIS SG checks dues and one month's notice), and the old enrolment ends while a linked new one starts with the same Student ID. A handover list says what moves, what stays readable as history and which Tier 3 items wait for the holder. Types B–D record a sharing record and wait for OQ-07. A year-end move is a promotion (DL-54), not a transfer.
