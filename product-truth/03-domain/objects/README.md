@@ -30,7 +30,9 @@ A design object is something a user sees, finds and acts on. Each maps to dictio
 | OBJ-18 | Campus transfer | GV04–GV06 (campus transfer, handover item, sharing record), two ST02 enrolments | Student Records (sharing record: Governance) | Cell | T3 (handover items) | [card](./OBJ-18-transfer.md) |
 | OBJ-19 | Mark and report card | AS01–AS13 (scheme template, assessment scheme, component, grade scale, promotion rule, assessment, mark sheet, mark, subject result, report card, appeal, promotion decision, predicted grade) | Assessment (DL-87) | Cell | T2 | [card](./OBJ-19-report-card.md) |
 | OBJ-20 | Attendance mark | AT01–AT10 (school day calendar, non-school day, register, mark, correction, leave request, gate event, rule, summary, alert) | Attendance (DL-97) | Cell | T2 (T3 certificates, ICA Case) | [card](./OBJ-20-attendance-mark.md) |
-| OBJ-21…22, OBJ-24 | Incident, wellbeing record, route | Architecture § High-level data model | Their modules | Cell | T2 or T3 | Needs a dictionary per module |
+| OBJ-21 | Behaviour entry | CD01–CD06 (behaviour category, ladder step, entry, entry student, corrective action, suspension or expulsion decision; [conduct & wellbeing dictionary](../conduct-wellbeing-data-dictionary.md), DL-200), CC03 (DISCIPLINE case) | Conduct (`attendance_conduct`, DL-200) | Cell (catalogue global) | T2 | [card](./OBJ-21-behaviour-entry.md) |
+| OBJ-22 | Wellbeing record | WB01–WB05 (referral, counselling session, support profile, support plan, access arrangement) | Wellbeing (Student Support, DL-200) | Cell | T3 | [card](./OBJ-22-wellbeing-record.md) |
+| OBJ-24 | Route | Architecture § High-level data model | Campus Services (later) | Cell | T2 | Needs a dictionary |
 | OBJ-23 | Billing account and invoice | FB01–FB17 (fee type, fee plan, billing period, billing account, responsibility, adjustment, billing run, invoice, payment, credit note, refund, reminder, billing pause, fee protection) | Fees and finance (DL-77) | Cell | T2 | [card](./OBJ-23-invoice.md) |
 | OBJ-25 | Academic year and programme offering | AC01–AC09 (programme pack, grade level, pack subject, grade band, year template, programme offering, academic year, term, offered subject) | Academic structure (DL-109; packs DL-110) | Global (packs) and cell (offerings, years) | T1 | [card](./OBJ-25-academic-year.md) |
 | OBJ-26 | Message and announcement | CC10–CC16 (conversation, message, announcement, receipt, notification template, notification, preference) | Engagement (Cases & Communications, DL-119) | Cell | T2 (messages) | [card](./OBJ-26-message-and-announcement.md) |
@@ -46,6 +48,7 @@ A design object is something a user sees, finds and acts on. Each maps to dictio
 | OBJ-36 | Access review | PA10, CC03 (review cycle, CAMPUS_ATTESTATION cases) | Identity and Access Registry with Engagement | Cell | T1 | [card](./OBJ-36-access-review.md) |
 | OBJ-37 | Data request | GV07, CC03 (DATA_REQUEST case) | Governance (DL-188) | Cell | T2 | [card](./OBJ-37-data-request.md) |
 | OBJ-38 | Data incident and legal hold | GV08, GV09, CC03 (DATA_INCIDENT case) | Governance (DL-189) | Cell | T2 | [card](./OBJ-38-data-incident.md) |
+| OBJ-39 | Child protection concern | WB06, WB07, CC03 (CHILD_PROTECTION case, existence hidden) | Wellbeing (DPCP, DL-209) | Cell | T3 | [card](./OBJ-39-child-protection-concern.md) |
 
 ## Card format
 

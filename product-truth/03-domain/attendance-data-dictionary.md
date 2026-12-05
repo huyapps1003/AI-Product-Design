@@ -18,7 +18,7 @@ Approved by Henry, 19 Nov 2026: **whether each student was in school each school
 |---|---|
 | School days per campus × programme offering × year: term dates (DL-96) minus holidays, breaks and closures | The full campus calendar engine: events, PTMs, exam windows, segment calendars (Calendar, later) |
 | Daily registers per class, marked by the class teacher; period registers where a campus turns them on | Timetable and periods ([Teaching & Timetable](./teaching-timetable-data-dictionary.md) TE02, TE11; this file reads periods) |
-| Attendance marks per student per day (OBJ-20), corrections after lock | Conduct: incidents, sanctions, digital badges, house points (Conduct, later dictionary) |
+| Attendance marks per student per day (OBJ-20), corrections after lock | Conduct: incidents, sanctions, digital badges, house points ([conduct & wellbeing dictionary](./conduct-wellbeing-data-dictionary.md), DL-200; house point totals in Activities) |
 | Leave requests from parents, routing and approval, medical certificates | Staff attendance and staff leave (Staff and HR) |
 | Gate log: late sign-in and out pass at reception or security | Bus boarding and transport attendance (Transport) |
 | Attendance thresholds per campus and student group, attendance % and early warnings | Gate device and biometric hardware setup (Integrations) |

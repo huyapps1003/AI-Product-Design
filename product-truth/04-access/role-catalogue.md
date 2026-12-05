@@ -24,13 +24,14 @@ Three kinds of "role" exist. Don't mix them in a screen.
 | Programme or level coordinator | Programme and grade band | `MODULE_ADMIN` when running a module team | P4 example |
 | Class teacher | Section | `TEACHER` | P5 |
 | Subject teacher | Subject and sections | `TEACHER` | P5 |
-| Counsellor (career, behavioural, SEN) | Campus | Not mapped; holds memberships | — |
+| Counsellor (career, behavioural, SEN) | Campus | Wellbeing team membership with a Tier 3 type grant for counselling (A17); proposed with the [conduct & wellbeing dictionary](../03-domain/conduct-wellbeing-data-dictionary.md) (DL-206); who in the team reads notes is OQ-256 | — |
 | Admissions and customer relations | Campus or country | Not mapped; holds memberships | — |
 | Transport executive | Campus | `MODULE_ADMIN` when running a module team | P4 example |
 | Nurse | Campus | `MODULE_ADMIN` when running a module team (nurse lead); otherwise not mapped; holds memberships | P4 example |
 | ECA / CCA in-charge | Campus | `MODULE_ADMIN` when running a module team | P4 example |
 | Security / reception | Campus | Not mapped; holds memberships | — |
-| Discipline committee | Campus | Record ACL on cases (DL-19) | — |
+| Discipline committee | Campus | Record ACL on DISCIPLINE cases (DL-19, DL-204); members per campus OQ-253 | — |
+| Designated Person for Child Protection (DPCP), deputies, CP committee | Campus | Safeguarding designation (WB07) giving a Tier 3 type grant for CHILD_PROTECTION (DL-209; HB p.211; OQ-190, OQ-260) | — |
 | Parent / guardian | Own children, across campuses | Family link, not an access role (DL-18) | — |
 | Student | Self | Not defined (OQ-19) | — |
 

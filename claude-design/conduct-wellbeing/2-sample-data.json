@@ -1,0 +1,953 @@
+{
+  "_about": "Synthetic sample for Conduct & Wellbeing screens (OBJ-21 Behaviour entry, OBJ-22 Wellbeing record, OBJ-39 Child protection concern). All people, entries, sessions, plans and concerns are invented. Categories and ladder steps are GIIS Singapore handbook examples (HB p.173-183, p.196); suspension steps HB p.205-209; child protection chain HB p.210-213. Other brands' categories (OQ-249), merit schemes (OQ-255) and agencies outside Singapore (OQ-260) stay pending. Dictionary: product-truth/03-domain/conduct-wellbeing-data-dictionary.md (DL-200 Confirmed; DL-201..DL-210 Assumed, 5 Dec 2026).",
+  "today": "2026-12-04T09:30:00+08:00",
+  "campus": {
+    "code": "SG-PGL",
+    "name": "SMART Campus Punggol",
+    "data_location": "Singapore"
+  },
+  "viewers": [
+    {
+      "key": "farah",
+      "name": "Farah Ismail",
+      "title": "Class Teacher · 7B",
+      "scope_node": "gsg/giis/giis-sg/sg-pgl/cbse-7b",
+      "_note": "Records entries and merits, sees her class's conduct, sends referrals (status only), raises concerns (sees 'Sent to the DPCP' only)."
+    },
+    {
+      "key": "meera",
+      "name": "Meera Joshi",
+      "title": "Level Coordinator · CBSE Grades 6-8",
+      "scope_node": "gsg/giis/giis-sg/sg-pgl",
+      "_note": "Confirms entries, issues warning letters, sits on the Discipline Committee for this case."
+    },
+    {
+      "key": "grace",
+      "name": "Grace Lim",
+      "title": "School Counsellor · Student Support",
+      "scope_node": "gsg/giis/giis-sg/sg-pgl",
+      "_note": "Tier 3 type grant for counselling (A17); record keeper on the child protection team (HB p.211)."
+    },
+    {
+      "key": "anita",
+      "name": "Dr Anita Rao",
+      "title": "Principal · DPCP · SMART Campus Punggol",
+      "scope_node": "gsg/giis/giis-sg/sg-pgl",
+      "_note": "Only the Principal suspends (HB p.205); Designated Person for Child Protection (HB p.211)."
+    }
+  ],
+  "categories": [
+    {
+      "code": "LATE_ARRIVAL",
+      "label": "Late arrival",
+      "polarity": "NEGATIVE",
+      "severity": "MINOR",
+      "from_attendance": true,
+      "source": "HB p.174-175",
+      "ladder": {
+        "SECONDARY": [
+          [
+            1,
+            1,
+            [
+              "EXCUSED"
+            ],
+            "CLASS_TEACHER",
+            false
+          ],
+          [
+            2,
+            2,
+            [
+              "WARNING_LETTER",
+              "DIGITAL_BADGE"
+            ],
+            "LEVEL_COORDINATOR",
+            true
+          ],
+          [
+            3,
+            3,
+            [
+              "WARNING_LETTER"
+            ],
+            "LEVEL_COORDINATOR",
+            true
+          ],
+          [
+            4,
+            null,
+            [
+              "PARENT_MEETING"
+            ],
+            "LEVEL_COORDINATOR",
+            true
+          ]
+        ],
+        "PRIMARY": [
+          [
+            1,
+            3,
+            [
+              "EXCUSED"
+            ],
+            "CLASS_TEACHER",
+            false
+          ],
+          [
+            4,
+            4,
+            [
+              "PARENT_NOTE"
+            ],
+            "LEVEL_COORDINATOR",
+            true
+          ],
+          [
+            5,
+            null,
+            [
+              "PARENT_MEETING"
+            ],
+            "VICE_PRINCIPAL",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "code": "UNIFORM",
+      "label": "School uniform",
+      "polarity": "NEGATIVE",
+      "severity": "MINOR",
+      "source": "HB p.176",
+      "ladder": {
+        "SECONDARY": [
+          [
+            1,
+            1,
+            [
+              "VERBAL_WARNING"
+            ],
+            "CLASS_TEACHER",
+            false
+          ],
+          [
+            2,
+            2,
+            [
+              "WARNING_LETTER"
+            ],
+            "LEVEL_COORDINATOR",
+            true
+          ],
+          [
+            3,
+            null,
+            [
+              "REFERRED_TO_COMMITTEE"
+            ],
+            "DISCIPLINE_COMMITTEE",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "code": "DEVICE_MISUSE",
+      "label": "Mobile phone in school",
+      "polarity": "NEGATIVE",
+      "severity": "MINOR",
+      "source": "HB p.196",
+      "ladder": {
+        "SECONDARY": [
+          [
+            1,
+            1,
+            [
+              "DEVICE_CONFISCATED",
+              "INCIDENT_SLIP",
+              "PARENT_NOTE"
+            ],
+            "CLASS_TEACHER",
+            true
+          ],
+          [
+            2,
+            2,
+            [
+              "DEVICE_CONFISCATED"
+            ],
+            "LEVEL_COORDINATOR",
+            true
+          ],
+          [
+            3,
+            null,
+            [
+              "DEVICE_CONFISCATED"
+            ],
+            "LEVEL_COORDINATOR",
+            true
+          ]
+        ]
+      },
+      "_note": "1st: 24 hours; 2nd: 7 days, returned to the parent; 3rd: non-returnable (HB p.196)."
+    },
+    {
+      "code": "DISRESPECT",
+      "label": "Disregard and disrespect",
+      "polarity": "NEGATIVE",
+      "severity": "MODERATE",
+      "source": "HB p.179-181",
+      "ladder": {
+        "SECONDARY": [
+          [
+            1,
+            1,
+            [
+              "VERBAL_WARNING",
+              "FORMAL_COUNSELLING"
+            ],
+            "LEVEL_COORDINATOR",
+            false
+          ],
+          [
+            2,
+            2,
+            [
+              "PARENT_MEETING",
+              "WARNING_LETTER",
+              "COMMUNITY_SERVICE"
+            ],
+            "LEVEL_COORDINATOR",
+            true
+          ],
+          [
+            3,
+            null,
+            [
+              "REFERRED_TO_COMMITTEE"
+            ],
+            "DISCIPLINE_COMMITTEE",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "code": "FIGHTING",
+      "label": "Fighting",
+      "polarity": "NEGATIVE",
+      "severity": "SERIOUS",
+      "source": "HB p.180-181",
+      "ladder": {
+        "SECONDARY": [
+          [
+            1,
+            1,
+            [
+              "PARENT_MEETING",
+              "WARNING_LETTER",
+              "FORMAL_COUNSELLING"
+            ],
+            "VICE_PRINCIPAL",
+            true
+          ],
+          [
+            2,
+            null,
+            [
+              "REFERRED_TO_COMMITTEE"
+            ],
+            "DISCIPLINE_COMMITTEE",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "code": "VANDALISM",
+      "label": "Vandalism",
+      "polarity": "NEGATIVE",
+      "severity": "SERIOUS",
+      "source": "HB p.181-183",
+      "ladder": {
+        "SECONDARY": [
+          [
+            1,
+            1,
+            [
+              "FINE",
+              "PARENT_NOTE"
+            ],
+            "VICE_PRINCIPAL",
+            true
+          ],
+          [
+            2,
+            null,
+            [
+              "REFERRED_TO_COMMITTEE"
+            ],
+            "DISCIPLINE_COMMITTEE",
+            true
+          ]
+        ]
+      },
+      "_note": "Fine billing OQ-252; 2-day ISS on second offence (HB p.182)."
+    },
+    {
+      "code": "HELPING_OTHERS",
+      "label": "Helping others",
+      "polarity": "POSITIVE",
+      "points": 5,
+      "source": "Sample (OQ-255)"
+    },
+    {
+      "code": "LEADERSHIP",
+      "label": "Leadership",
+      "polarity": "POSITIVE",
+      "points": 5,
+      "source": "Sample (OQ-255)"
+    }
+  ],
+  "students": [
+    {
+      "name": "Aarav Sharma",
+      "number": "GS-2024-001842",
+      "class": "7B",
+      "house": "Ruby"
+    },
+    {
+      "name": "Meera Pillai",
+      "number": "GS-2024-002214",
+      "class": "7B",
+      "house": "Sapphire"
+    },
+    {
+      "name": "Hana Yusof",
+      "number": "GS-2024-002390",
+      "class": "7B",
+      "house": "Emerald",
+      "support_plan": true
+    },
+    {
+      "name": "Dev Kapoor",
+      "number": "GS-2023-002644",
+      "class": "7B",
+      "house": "Topaz"
+    },
+    {
+      "name": "Zara Ali",
+      "number": "GS-2024-002418",
+      "class": "7B",
+      "house": "Ruby"
+    },
+    {
+      "name": "Karthik Iyer",
+      "number": "GS-2023-002701",
+      "class": "7B",
+      "house": "Sapphire"
+    },
+    {
+      "name": "Ishaan Mehra",
+      "number": "GS-2024-002455",
+      "class": "7B",
+      "house": "Emerald",
+      "_note": "Subject of the child protection concern; nothing on any 7B screen shows it."
+    },
+    {
+      "name": "Arjun Nair",
+      "number": "GS-2022-001930",
+      "class": "8A",
+      "house": "Topaz"
+    }
+  ],
+  "entries": [
+    {
+      "id": "BE-2026-0418",
+      "category": "LATE_ARRIVAL",
+      "occurred": "2026-12-04T09:12:00+08:00",
+      "location": "Main gate",
+      "reported_by": "Attendance (LATE mark)",
+      "status": "SUBMITTED",
+      "description": "Arrived 09:12; reason given: missed the MRT.",
+      "students": [
+        {
+          "name": "Karthik Iyer",
+          "role": "RESPONSIBLE",
+          "occurrence": 2,
+          "suggested": [
+            "WARNING_LETTER",
+            "DIGITAL_BADGE"
+          ],
+          "issuer": "LEVEL_COORDINATOR",
+          "notify": true
+        }
+      ],
+      "_note": "Count comes from Attendance LATE marks (AT03, DL-106)."
+    },
+    {
+      "id": "BE-2026-0416",
+      "category": "UNIFORM",
+      "occurred": "2026-12-03T08:40:00+08:00",
+      "location": "7B classroom",
+      "reported_by": "Farah Ismail",
+      "status": "SUBMITTED",
+      "description": "Not in PE uniform on a PE day; said it was in the wash.",
+      "students": [
+        {
+          "name": "Meera Pillai",
+          "role": "RESPONSIBLE",
+          "occurrence": 2,
+          "suggested": [
+            "WARNING_LETTER"
+          ],
+          "issuer": "LEVEL_COORDINATOR",
+          "notify": true
+        }
+      ]
+    },
+    {
+      "id": "BE-2026-0412",
+      "category": "FIGHTING",
+      "occurred": "2026-12-02T12:35:00+08:00",
+      "location": "Canteen",
+      "reported_by": "Rahul Verma",
+      "confirmed_by": "Meera Joshi",
+      "status": "CONFIRMED",
+      "case": "CS-2026-1214",
+      "description": "Dev pushed Arjun against a table during lunch after an argument over a seat; Arjun has a bruise on his arm and was seen by the nurse. Two duty teachers separated them.",
+      "students": [
+        {
+          "name": "Dev Kapoor",
+          "role": "RESPONSIBLE",
+          "occurrence": 2,
+          "suggested": [
+            "REFERRED_TO_COMMITTEE"
+          ],
+          "issuer": "DISCIPLINE_COMMITTEE",
+          "notify": true
+        },
+        {
+          "name": "Arjun Nair",
+          "role": "AFFECTED"
+        },
+        {
+          "name": "Zara Ali",
+          "role": "WITNESS"
+        }
+      ],
+      "actions": [
+        {
+          "student": "Dev Kapoor",
+          "type": "REFERRED_TO_COMMITTEE",
+          "by": "Meera Joshi",
+          "on": "2026-12-02",
+          "status": "DONE",
+          "parent_notified": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "BE-2026-0409",
+      "category": "DEVICE_MISUSE",
+      "occurred": "2026-12-01T10:20:00+08:00",
+      "location": "Science lab",
+      "reported_by": "Priya Nair",
+      "confirmed_by": "Meera Joshi",
+      "status": "CONFIRMED",
+      "description": "Using his phone during the lab session.",
+      "students": [
+        {
+          "name": "Aarav Sharma",
+          "role": "RESPONSIBLE",
+          "occurrence": 1
+        }
+      ],
+      "actions": [
+        {
+          "student": "Aarav Sharma",
+          "type": "DEVICE_CONFISCATED",
+          "by": "Priya Nair",
+          "on": "2026-12-01",
+          "status": "DONE",
+          "details": "Returned by the class teacher on 2 Dec",
+          "return_due": "2026-12-02",
+          "parent_notified": "2026-12-01"
+        },
+        {
+          "student": "Aarav Sharma",
+          "type": "INCIDENT_SLIP",
+          "by": "Priya Nair",
+          "on": "2026-12-01",
+          "status": "DONE"
+        }
+      ]
+    },
+    {
+      "id": "BE-2026-0388",
+      "category": "HELPING_OTHERS",
+      "occurred": "2026-11-27T14:00:00+08:00",
+      "location": "Library",
+      "reported_by": "Farah Ismail",
+      "status": "CONFIRMED",
+      "description": "Stayed after the bell to help two Grade 6 students find books for their project.",
+      "students": [
+        {
+          "name": "Hana Yusof",
+          "role": "RECOGNISED",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "BE-2026-0379",
+      "category": "LEADERSHIP",
+      "occurred": "2026-11-24T11:00:00+08:00",
+      "location": "Hall",
+      "reported_by": "Farah Ismail",
+      "status": "CONFIRMED",
+      "description": "Organised the 7B team for the inter-house quiz.",
+      "students": [
+        {
+          "name": "Zara Ali",
+          "role": "RECOGNISED",
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "BE-2026-0301",
+      "category": "FIGHTING",
+      "occurred": "2026-11-06T13:10:00+08:00",
+      "location": "Playground",
+      "reported_by": "Farah Ismail",
+      "confirmed_by": "Sanjay Kulkarni",
+      "status": "CONFIRMED",
+      "description": "Scuffle with a Grade 7A student during break; no injury.",
+      "students": [
+        {
+          "name": "Dev Kapoor",
+          "role": "RESPONSIBLE",
+          "occurrence": 1
+        }
+      ],
+      "actions": [
+        {
+          "student": "Dev Kapoor",
+          "type": "PARENT_MEETING",
+          "by": "Sanjay Kulkarni",
+          "on": "2026-11-10",
+          "status": "DONE",
+          "parent_notified": "2026-11-06"
+        },
+        {
+          "student": "Dev Kapoor",
+          "type": "WARNING_LETTER",
+          "by": "Sanjay Kulkarni",
+          "on": "2026-11-10",
+          "status": "DONE",
+          "parent_notified": "2026-11-10"
+        },
+        {
+          "student": "Dev Kapoor",
+          "type": "FORMAL_COUNSELLING",
+          "by": "Sanjay Kulkarni",
+          "on": "2026-11-10",
+          "status": "DONE",
+          "referral": "RF-2026-031"
+        }
+      ]
+    },
+    {
+      "id": "BE-2026-0214",
+      "category": "DISRESPECT",
+      "occurred": "2026-10-15T09:50:00+08:00",
+      "location": "7B classroom",
+      "reported_by": "Farah Ismail",
+      "confirmed_by": "Meera Joshi",
+      "status": "CONFIRMED",
+      "description": "Spoke rudely to a classmate during group work.",
+      "students": [
+        {
+          "name": "Dev Kapoor",
+          "role": "RESPONSIBLE",
+          "occurrence": 1
+        }
+      ],
+      "actions": [
+        {
+          "student": "Dev Kapoor",
+          "type": "VERBAL_WARNING",
+          "by": "Meera Joshi",
+          "on": "2026-10-15",
+          "status": "DONE"
+        }
+      ]
+    }
+  ],
+  "discipline_case": {
+    "id": "CS-2026-1214",
+    "type": "DISCIPLINE",
+    "student": "Dev Kapoor",
+    "class": "7B · CBSE Grade 7",
+    "entries": [
+      "BE-2026-0412",
+      "BE-2026-0301"
+    ],
+    "opened": "2026-12-02",
+    "status": "IN_PROGRESS",
+    "committee": [
+      {
+        "name": "Dr Anita Rao",
+        "role": "Principal (decides)"
+      },
+      {
+        "name": "Meera Joshi",
+        "role": "Level Coordinator"
+      },
+      {
+        "name": "Rahul Verma",
+        "role": "Discipline head (teacher)"
+      }
+    ],
+    "_committee_note": "GIIS lists Student Council members on the Discipline Committee (HB p.170); they are not case participants (OQ-253).",
+    "decision": {
+      "kind": "OSS",
+      "days": 2,
+      "start": "2026-12-09",
+      "end": "2026-12-10",
+      "status": "PROPOSED",
+      "stage": "SECONDARY",
+      "steps": [
+        [
+          "Committee met",
+          "2026-12-04",
+          true
+        ],
+        [
+          "Letter of suspension (period and reason)",
+          null,
+          false
+        ],
+        [
+          "Parent conference, counsellor and student present",
+          "2026-12-07",
+          false
+        ],
+        [
+          "Student heard by the Principal and committee",
+          null,
+          false
+        ]
+      ],
+      "approval_needed": false,
+      "_note": "Up to 5 days needs no Country Director approval (HB p.208); extension or expulsion would."
+    },
+    "timeline": [
+      [
+        "2026-12-02",
+        "Case opened from BE-2026-0412 by Meera Joshi"
+      ],
+      [
+        "2026-12-02",
+        "Parents told by email: Dev is referred to the Discipline Committee"
+      ],
+      [
+        "2026-12-04",
+        "Committee met; proposed out-of-school suspension, 2 days"
+      ]
+    ]
+  },
+  "referrals": [
+    {
+      "id": "RF-2026-038",
+      "student": "Zara Ali",
+      "from": "Farah Ismail",
+      "kind": "STAFF",
+      "areas": [
+        "EMOTIONAL",
+        "SOCIAL"
+      ],
+      "urgency": "SOON",
+      "sent": "2026-12-02",
+      "status": "SENT",
+      "text": "Zara has been very quiet since mid-November and eats lunch alone; she was upset after witnessing the canteen fight on 2 Dec."
+    },
+    {
+      "id": "RF-2026-035",
+      "student": "Meera Pillai",
+      "from": "Rachel Lim (logged for the mother)",
+      "kind": "PARENT",
+      "areas": [
+        "LEARNING"
+      ],
+      "urgency": "ROUTINE",
+      "sent": "2026-11-25",
+      "status": "ACCEPTED",
+      "assigned": "Grace Lim",
+      "text": "Mother asks for help with reading speed before the half-yearly exams."
+    },
+    {
+      "id": "RF-2026-031",
+      "student": "Dev Kapoor",
+      "from": "Sanjay Kulkarni (formal counselling after BE-2026-0301)",
+      "kind": "CONDUCT_ACTION",
+      "areas": [
+        "BEHAVIOUR"
+      ],
+      "urgency": "ROUTINE",
+      "sent": "2026-11-10",
+      "status": "ACCEPTED",
+      "assigned": "Grace Lim",
+      "text": "Second physical incident this term; please work on anger and conflict strategies."
+    }
+  ],
+  "sessions": [
+    {
+      "student": "Dev Kapoor",
+      "kind": "INDIVIDUAL",
+      "at": "2026-11-12T13:30:00+08:00",
+      "consent": "GIVEN",
+      "notes": "First session. Talked about the November incident and what happens before he gets angry. Agreed a 'step away' signal with Farah.",
+      "next": "Weekly, Thursdays"
+    },
+    {
+      "student": "Dev Kapoor",
+      "kind": "PARENT_MEETING",
+      "at": "2026-11-19T16:00:00+08:00",
+      "consent": "GIVEN",
+      "notes": "Met mother. Shared strategies to use at home; she reports more arguments with an older sibling.",
+      "next": "Review after December"
+    },
+    {
+      "student": "Dev Kapoor",
+      "kind": "INDIVIDUAL",
+      "at": "2026-11-26T13:30:00+08:00",
+      "consent": "GIVEN",
+      "notes": "Used the signal twice this week. Still finds lunch break hard.",
+      "next": "3 Dec"
+    },
+    {
+      "student": "Meera Pillai",
+      "kind": "INDIVIDUAL",
+      "at": "2026-12-01T10:00:00+08:00",
+      "consent": "GIVEN",
+      "notes": "Reading screening done; results suggest checking for a specific learning difficulty. Parent education to seek a formal evaluation (HB p.158).",
+      "next": "Parent meeting 8 Dec"
+    }
+  ],
+  "consents": {
+    "Dev Kapoor": "GIVEN",
+    "Meera Pillai": "GIVEN",
+    "Zara Ali": "NOT_GIVEN",
+    "Hana Yusof": "GIVEN"
+  },
+  "profiles": [
+    {
+      "student": "Hana Yusof",
+      "needs": [
+        "SPECIFIC_LEARNING"
+      ],
+      "identification": "DIAGNOSED",
+      "documents": [
+        "Educational psychologist report, Mar 2025",
+        "CBSE CWSN form (draft)"
+      ],
+      "admission_outcome": "AD05 · Can support with existing resources (2024)",
+      "status": "OPEN",
+      "plan": {
+        "kind": "LEARNING",
+        "status": "ACTIVE",
+        "parent_agreed": "2026-04-20",
+        "review": "2027-01-15",
+        "goals": [
+          "Read Grade 7 texts at 90 words per minute by March",
+          "Use the homework diary every day with a peer buddy"
+        ],
+        "strategies": [
+          "Give instructions one step at a time and check she has written them down",
+          "Allow typed answers for long writing tasks",
+          "Peer buddy (Zara Ali) for the homework diary",
+          "Do not ask her to read aloud without warning"
+        ]
+      }
+    },
+    {
+      "student": "Meera Pillai",
+      "needs": [
+        "SPECIFIC_LEARNING"
+      ],
+      "identification": "SUSPECTED",
+      "documents": [
+        "School reading screening, 1 Dec 2026"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "student": "Dev Kapoor",
+      "needs": [
+        "BEHAVIOURAL_SOCIAL_EMOTIONAL"
+      ],
+      "identification": "MONITORING",
+      "documents": [],
+      "status": "OPEN",
+      "plan": {
+        "kind": "BEHAVIOUR",
+        "status": "ACTIVE",
+        "parent_agreed": "2026-11-19",
+        "review": "2027-01-08",
+        "goals": [
+          "Use the step-away signal instead of reacting",
+          "No physical incidents for six weeks"
+        ],
+        "strategies": [
+          "Agreed step-away signal: let him go to the corridor for two minutes",
+          "Seat away from the door",
+          "Praise calm choices quietly, not in front of the class"
+        ]
+      }
+    }
+  ],
+  "arrangements": [
+    {
+      "student": "Hana Yusof",
+      "class": "7B",
+      "body": "INTERNAL",
+      "type": "EXTRA_TIME",
+      "amount": "25% extra time",
+      "approval": "SCHOOL",
+      "status": "APPROVED",
+      "valid_to": "2027-03-31",
+      "approved_by": "Meera Joshi"
+    },
+    {
+      "student": "Hana Yusof",
+      "class": "7B",
+      "body": "INTERNAL",
+      "type": "READER",
+      "amount": "Reader for question papers",
+      "approval": "SCHOOL",
+      "status": "APPROVED",
+      "valid_to": "2027-03-31",
+      "approved_by": "Meera Joshi"
+    },
+    {
+      "student": "Tanvi Rao",
+      "class": "IB DP Year 2",
+      "body": "IB",
+      "type": "REST_BREAKS",
+      "amount": "10 min per hour",
+      "approval": "BOARD",
+      "status": "APPLIED",
+      "applied": "2026-11-20",
+      "_note": "Board decision pending; May 2027 session."
+    },
+    {
+      "student": "Rohit Menon",
+      "class": "CBSE Grade 10",
+      "body": "CBSE",
+      "type": "LANGUAGE_EXEMPTION",
+      "amount": "Exempt from third language",
+      "approval": "BOARD",
+      "status": "APPROVED",
+      "valid_to": "2027-03-31",
+      "board_ref": "CBSE/SEN/2026/1182"
+    }
+  ],
+  "exam": {
+    "title": "Grade 7 Science unit test",
+    "date": "2026-12-08",
+    "room": "7B classroom",
+    "invigilator": "Farah Ismail"
+  },
+  "concerns": [
+    {
+      "id": "CP-2026-004",
+      "student": "Ishaan Mehra",
+      "class": "7B",
+      "raised_by": "Farah Ismail",
+      "raised_at": "2026-12-03T15:20:00+08:00",
+      "status": "WITH_DPCP",
+      "dpcp": "Dr Anita Rao",
+      "account": "Ishaan arrived with a bruise on his left wrist. When I asked, he said he 'got in trouble at home' and then said he fell. He did not want to change for PE.",
+      "category": [],
+      "alleged_by": "UNKNOWN",
+      "decision": null,
+      "parents_informed": "NOT_YET",
+      "team": [
+        "Dr Anita Rao (DPCP)",
+        "Grace Lim (record keeper)"
+      ],
+      "log": [
+        [
+          "2026-12-03 15:20",
+          "Raised by Farah Ismail"
+        ],
+        [
+          "2026-12-03 15:21",
+          "Dr Anita Rao told (safety notice, no content)"
+        ],
+        [
+          "2026-12-03 15:21",
+          "Meera Joshi told a concern was sent (no name)"
+        ],
+        [
+          "2026-12-03 16:05",
+          "Grace Lim added as record keeper"
+        ]
+      ]
+    },
+    {
+      "id": "CP-2026-002",
+      "student": "Chloe Tan",
+      "class": "4C",
+      "raised_by": "Kumar Selvam",
+      "raised_at": "2026-10-08T11:00:00+08:00",
+      "status": "MONITORING",
+      "dpcp": "Dr Anita Rao",
+      "category": [
+        "NEGLECT"
+      ],
+      "alleged_by": "WITHIN_FAMILY",
+      "decision": "CPS_ADVISORY",
+      "parents_informed": "INFORMED",
+      "external": {
+        "agency": "Child Protection Service (advisory call)",
+        "on": "2026-10-09",
+        "ref": "Advisory, no reference"
+      },
+      "sharing_record": "SR-2026-033"
+    }
+  ],
+  "designations": [
+    {
+      "name": "Dr Anita Rao",
+      "designation": "DPCP",
+      "order": 1,
+      "from": "2025-04-01"
+    },
+    {
+      "name": "Sanjay Kulkarni",
+      "designation": "DEPUTY_DPCP",
+      "order": 2,
+      "title": "Vice Principal",
+      "from": "2025-04-01"
+    },
+    {
+      "name": "Lakshmi Iyer",
+      "designation": "CP_COMMITTEE",
+      "order": 3,
+      "title": "Senior teacher",
+      "from": "2025-04-01"
+    },
+    {
+      "name": "Grace Lim",
+      "designation": "RECORD_KEEPER",
+      "title": "School Counsellor",
+      "from": "2026-01-05"
+    }
+  ]
+}

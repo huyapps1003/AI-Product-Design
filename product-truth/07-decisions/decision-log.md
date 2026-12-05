@@ -206,6 +206,17 @@ The "Linked" column uses the old flat file numbers: `00` = admin-platform brief,
 | DL-192 | Student Directory v1.1: ST02 enrolment holds `grade_level_id` (FK:AC02) as its join key; `grade_level_code` stays as a display label | **Confirmed** (Henry, 28 Nov 2026) | OQ-232; ST02, AC02 |
 | DL-193 | Key columns carry the target's key name with an optional role prefix (`grade_level_id`, `programme_offering_id`, `pack_subject_id`); Key cells name the entity ID | **Confirmed** (Henry, 28 Nov 2026) | OQ-233; CONVENTIONS § 3 |
 | DL-194 | The Admin Platform dictionary is the home of Person (first defined there in PR #30); module `FK:Person` fields point at it | **Confirmed** (Henry, 28 Nov 2026) | OQ-234; admin platform dictionary |
+| DL-200 | Conduct & Wellbeing scope (core): behaviour entries and merits, corrective ladder and actions, suspension and expulsion; referrals, counselling, SEN support profiles and plans, access arrangements, child protection; modules `attendance_conduct` (prefix `conduct`, CD01–CD06) and `wellbeing` (WB01–WB07); medical and sick bay later; house point totals in Activities | **Confirmed** (Henry, 5 Dec 2026, decision card "Conduct + wellbeing core") | conduct & wellbeing dictionary |
+| DL-201 | Behaviour categories and a corrective ladder per brand-country (category × stage × occurrence → suggested actions, issuer, parent told); the screen suggests, staff decide; occurrences count per academic year | **Confirmed** (Henry, 5 Dec 2026) | CD01, CD02, HB p.174–183 |
+| DL-202 | One behaviour entry per thing that happened, factual, with each student RESPONSIBLE, AFFECTED, WITNESS or RECOGNISED; actions on the responsible student's line; merits are positive entries with points; coordinator or VP confirms negative entries | Assumed | CD03–CD05 |
+| DL-203 | Conduct is Tier 2 for the student's class teacher, coordinator, VP and Principal; subject teachers see what they wrote; other students' names never reach another family; parents told when the ladder step says so | Assumed | CD05, DL-129, HB p.174 |
+| DL-204 | Suspension and expulsion on a RESTRICTED DISCIPLINE case; only the Principal decides; ISS-R/ISS-N by stage; OSS steps as a checklist; OSS over 5 days and expulsion need Country Director or Management approval; expulsion ends the enrolment via Student Records | Assumed | CD06, HB p.205–209, DL-19 |
+| DL-205 | Referrals to Student Support from staff, parents (logged) or the student; counsellor accepts, redirects or closes; referrer sees status only; harm worries go to child protection | Assumed | WB01, HB p.157 |
+| DL-206 | Counselling sessions are Tier 3 for the Student Support team (type grant A17); individual sessions need the primary contact's counselling consent, except a safeguarding first contact; nobody else sees sessions exist | Assumed | WB02, DL-181, DL-184, HB p.157 |
+| DL-207 | Support profile (SEN register) is Tier 3; support plans have team-only goals and Tier 2 classroom strategies shared with the student's teachers, without diagnosis | Assumed | WB03, WB04, DL-60, HB p.157–164 |
+| DL-208 | Access arrangements per student × exam body; counsellor applies, school or board approves; Assessment and invigilators see what, never why | Assumed | WB05, HB p.158–163 |
+| DL-209 | Child protection concerns on a RESTRICTED CHILD_PROTECTION case hidden outside the CP team (exception to DL-125's locked row); any staff raise; DPCP and deputies per campus; parents-not-told needs a reason; staff-implicated concerns link a STAFF_CONCERN | Assumed | WB06, WB07, HB p.210–213, DL-163 |
+| DL-210 | Conduct and wellbeing records stay in the student's data location; on transfer conduct is readable history, wellbeing Tier 3 is holder decides, child protection stays with the DPCP; never sent to AI; retention pending (OQ-261) | Assumed | DL-39, DL-186, Arch § Security |
 
 ---
 
@@ -617,6 +628,14 @@ The "Linked" column uses the old flat file numbers: `00` = admin-platform brief,
 - **Why.** One source per fact (holidays), registers that work for choice groups, joins on keys instead of text, one name per key, and a home for Person.
 - **Also agreed.** The held DL-09, DL-13, DL-14 and DL-21 stay Assumed and are settled as Admin Platform work; DL-15 gets its own card. DL-195…DL-199 stay unused.
 - **Status.** DL-190…DL-194 Confirmed (Henry, 28 Nov 2026).
+
+### DL-200…DL-210 — Conduct & Wellbeing
+- **Context.** Attendance (DL-97) left Conduct for a separate dictionary, and Admissions (DL-60), the Student Directory (DL-66), Assessment (DL-95), Governance (DL-181, DL-186) and Staff & HR (DL-163) pointed at Wellbeing for Tier 3 records with no home. Second item on the v1 completion plan (5 Dec 2026); Henry chose "Conduct + wellbeing core".
+- **Decision.** See the table above and [conduct & wellbeing dictionary § Decisions](../03-domain/conduct-wellbeing-data-dictionary.md#decisions-dl-200-confirmed-dl-201dl-210-assumed-awaiting-henry).
+- **Why.** GIIS's handbook already sets the ladder, suspension and expulsion steps, SEN support and the child protection chain (HB p.155–213); the design follows it and keeps Tier 3 with the Student Support team and the DPCP.
+- **Builds on.** DL-19, DL-36, DL-43, DL-60, DL-66, DL-69, DL-97, DL-106, DL-125, DL-129, DL-163, DL-181, DL-184, DL-186, DL-187.
+- **Open.** OQ-249…OQ-264 (section X), plus OQ-190, OQ-236.
+- **Status.** DL-200 Confirmed (Henry, 5 Dec 2026). DL-201…DL-210 Assumed, awaiting Henry (one card each).
 
 ### Review of DL-01…DL-21 (22 Nov 2026; policy items held)
 - **Context.** DL-01…DL-21 were set on 25 Oct 2026 so Admin Platform design could start and are all still Assumed (DL-12 Proposed), although later Confirmed decisions build on most of them. The 22 Nov 2026 repo review flagged this.

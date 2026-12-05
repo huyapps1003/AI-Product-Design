@@ -398,6 +398,29 @@ Added 5 Dec 2026 with the [governance dictionary](../03-domain/governance-data-d
 | OQ-247 | Which regulator, board and insurer disclosures happen per country, and which need a sharing record per student versus per cohort? | GV06 automatic writes | data-controller-model (ICA, CBSE, IB, Cambridge, insurers); OQ-22 | GV06 | Brand registrars, counsel | Open |
 | OQ-248 | Does any campus pair today share one operating entity and data location (true type A), for example GIIS SMART Campus and East Coast? | Which transfers are designable now | gsg-landscape § 5; OQ-02, OQ-57 | GV04 | GSG legal, finance | Open |
 
+## X · Conduct & Wellbeing
+
+Added 5 Dec 2026 with the [conduct & wellbeing dictionary](../03-domain/conduct-wellbeing-data-dictionary.md).
+
+| ID | Question | Why it matters for design | Evidence | Affects | Who can answer | Status |
+|---|---|---|---|---|---|---|
+| OQ-249 | What behaviour categories and corrective ladders do brands other than GIIS use (OWIS, GMIS)? | CD01, CD02 templates | HB p.173–183 (GIIS only) | CD01, CD02 | Brand principals | Open |
+| OQ-250 | Must a Level Coordinator or VP confirm every negative entry, or only SERIOUS ones? Can subject teachers record? | Entry workflow | HB p.173 ("at the discretion of the Coordinator/Vice Principal") | CD03 | GIIS principals | Open |
+| OQ-251 | How long does a warning letter or ISS-R stay on a student's record, and does it appear on report cards, transfer history or leaving certificates? | History, transfers, documents | HB p.174, p.207 | CD05, CD06, GV05 | Principals, Group academics | Open |
+| OQ-252 | Are fines (vandalism) billed through Fees or collected separately, and who sets amounts? | Fees link | HB p.181–183 | CD05, Fees | Finance Controller | Open |
+| OQ-253 | Who sits on each campus's Discipline Committee, and do Student Council members see any case details? | Case participants, access | HB p.170 lists Student Council members | CD06, CC05 | Principals | Open |
+| OQ-254 | Does conduct appear on report cards (for example a CBSE discipline grade), and from which records? | Assessment link | Assessment dictionary (report cards) | AS10, CD03 | Academic heads | Open |
+| OQ-255 | Is there a merit or points scheme beyond house competitions, and do merits feed house points? | Positive entries, points | HB p.169 (house points per activity) | CD01, CD04, Activities | Principals, house masters | Open |
+| OQ-256 | Who in Student Support can read counselling notes: the counsellor only, or the whole team (SEN teachers, career counsellor)? | Type grant scope | HB p.156 (School Counsellor, Career Counsellor) | WB02, A17 | Principals, counsellors | Open |
+| OQ-257 | From what age may a student talk to a counsellor confidentially without parental consent, per country? | WB-R02 | HB p.157; OQ-236 | WB02, GV03 | Counsel per country | Open |
+| OQ-258 | Which need categories and review cycles does each country require (MOE SG, CBSE CWSN, IB)? | WB03, WB04 lists | HB p.153–158 | WB03, WB04 | Counsellors, Group academics | Open |
+| OQ-259 | Which access arrangements does each board allow, with what evidence and for how long? | WB05 list, validity | HB p.158–163 | WB05, Assessment | Exam officers, IB coordinators | Open |
+| OQ-260 | Who is on each campus's Child Protection Committee, and which agencies and reporting duties apply per country (SG CPS, India POCSO)? | WB06, WB07 | HB p.211; OQ-190 | WB06, WB07 | Principals, counsel per country | Open |
+| OQ-261 | How long are conduct, counselling, SEN and child protection records kept after a student leaves? | Retention rules (PA08) | regulatory-context | All | Group DPO, counsel | Open |
+| OQ-262 | What may parents see of counselling and SEN records (in the Parent app later and in a data request)? | Parent view, GV07 | DL-188 | WB02, WB03, GV07 | Group DPO, counsellors | Open |
+| OQ-263 | Who keeps confiscated devices and the monthly violation list (COD, discipline head)? | Device register | HB p.196 | CD05 | GIIS principals | Open |
+| OQ-264 | When one student harms another (HB p.213 "abuse by another student"), is it a child protection concern, a discipline case, or both? | Routing, links | HB p.213 | CD06, WB06 | Principals, DPCPs | Open |
+
 ## Research not yet done
 
 These are evidence gaps, not product questions. They are listed in [research §11](../../research/2026-10-25-campus-os-foundation-research.md#11--open-questions-and-research-gaps): contextual inquiry with staff, family research, vendor verification, legal review and a systems inventory. No users have been interviewed yet, so every persona and scenario is an assumption.
