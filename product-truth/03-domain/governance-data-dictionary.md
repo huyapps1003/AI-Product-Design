@@ -1,6 +1,6 @@
 # Global Campus OS — Governance Data Dictionary v0.1 (draft)
 
-**Status:** Proposed draft, 5 Dec 2026. DL-180…DL-186 Confirmed by Henry 5 Dec 2026 (DL-184 changed to "primary contact only", DL-185 dues as warning); DL-187…DL-189 Assumed, awaiting Henry; OQ-235…OQ-248 Open · **Owner:** Henry
+**Status:** Proposed draft, 5 Dec 2026. DL-180…DL-187 Confirmed by Henry 5 Dec 2026 (DL-184 changed to "primary contact only", DL-185 dues as warning); DL-188, DL-189 Assumed, awaiting Henry; OQ-235…OQ-248 Open · **Owner:** Henry
 **Cites:** [Architecture v1](../00-sources/Global_Campus_OS_Product_Architecture_v1.md) § High-level data model (Consent in Engagement; "a transfer is a record move"), § Security, privacy and compliance, § Integrations (regulators and boards) · GIIS Student Handbook 2025–26 (HB) p.157 (counselling after parental consent), p.168 (external events consent form; no form, no participation), p.201 (photo consent for social media), p.212 (child protection), p.234–236 (transfer policy, conditions, timelines) · [data-controller-model](../05-data-governance/data-controller-model.md) · [regulatory-context](../05-data-governance/regulatory-context.md) · [data-classification](../05-data-governance/data-classification.md) · [gsg-landscape § 5 Campus transfer matrix](../01-context/gsg-landscape.md#5-campus-transfer-matrix) · [student directory](./student-directory-data-dictionary.md) ST01, ST02, ST04, ST05, ST08, ST10 · [admin platform dictionary](./admin-platform-data-dictionary.md) PA07–PA09, A14, A17 · [cases & communications](./cases-communications-data-dictionary.md) CC01–CC07, CC12, CC15 · [organisation dictionary](./organisation-data-dictionary.md) OR03, OR04, OR06–OR08 · [fees & billing](./fees-billing-data-dictionary.md) FB05 billing account · DL-04, DL-07, DL-11, DL-18, DL-24, DL-25, DL-27, DL-31, DL-39…DL-47, DL-54, DL-62, DL-63, DL-118, DL-119, DL-128, DL-165, DL-176 · OQ-02, OQ-03, OQ-06, OQ-07, OQ-09, OQ-10, OQ-11, OQ-21, OQ-22, OQ-25, OQ-43, OQ-200…OQ-202
 **Tóm tắt (VI):** Từ điển dữ liệu cho Governance (module `governance`): đồng ý (danh mục chủ đề đồng ý, yêu cầu đồng ý, bản ghi đồng ý, OBJ-17), chuyển campus và hồ sơ chia sẻ dữ liệu (OBJ-18), yêu cầu của chủ thể dữ liệu, sự cố dữ liệu và lệnh giữ dữ liệu. Các ô pháp lý (bên kiểm soát, cơ sở pháp lý, thời hạn) vẫn để trống đến khi luật sư trả lời. Henry đã xác nhận phạm vi đầy đủ (DL-180); DL-181…DL-189 là giả định chờ Henry.
 
@@ -51,7 +51,7 @@ Henry chose this module on 5 Dec 2026 ("Governance: consent + transfers") and th
 | GV03 | Consent Record | Cell | Structure Confirmed (DL-44: subject, given by, purpose, status, evidence, valid dates); rules Confirmed (DL-182, DL-184) |
 | GV04 | Campus Transfer | Cell | Known (HB p.234–236; Arch "a transfer is a record move"); model Confirmed (DL-185) |
 | GV05 | Transfer Handover Item | Cell | Confirmed (DL-186) |
-| GV06 | Sharing Record | Cell | Structure Confirmed (DL-44); entity Assumed (DL-187); authority Open (OQ-07) |
+| GV06 | Sharing Record | Cell | Structure Confirmed (DL-44); entity Confirmed (DL-187); authority Open (OQ-07) |
 | GV07 | Data Request | Cell | Known need (regulatory-context: rights under PDPA and DPDP); model Assumed (DL-188) |
 | GV08 | Data Incident | Cell | Known need (regulatory-context breach notification; PowerSchool breach); model Assumed (DL-189) |
 | GV09 | Legal Hold | Cell | Known need (PA08 `legal_hold_allowed`); model Assumed (DL-189) |
@@ -143,7 +143,7 @@ The **current status** of a subject × topic is the newest non-superseded record
 | dues_check | ENUM | — | Y | T1 | Known (HB p.235 "no pending dues"); read from Fees (FB05) | CLEAR, DUES_PENDING, NOT_CHECKED. DUES_PENDING is a warning to both principals, never a block (DL-185, Henry 5 Dec 2026, overriding the HB p.235 condition in the product); the Transfer Certificate still waits for dues (HB p.236, Finance). |
 | seat_check | ENUM | — | Y | T1 | Known (HB p.235 "criteria and vacancies") | AVAILABLE, WAITLIST, NOT_AVAILABLE, from the receiving class plan (CL02). |
 | origin_decision, receiving_decision | ENUM | — | C | T1 | Known (HB p.235 both principals) | APPROVE, REJECT. From CC06 lines. |
-| sharing_record_id | UUID | FK:GV06 | C | T1 | Assumed (DL-187) | Required for types B–D. |
+| sharing_record_id | UUID | FK:GV06 | C | T1 | Confirmed (DL-187) | Required for types B–D. |
 | new_enrolment_id | UUID | FK:ST02 | C | T1 | Known (DL-24) | Set when applied. |
 | transfer_status | ENUM | — | Y | T1 | Confirmed (DL-185) | REQUESTED, IN_REVIEW, APPROVED, REJECTED, WAITING_FOR_SHARING_RULES (types B–D), APPLIED, CANCELLED. |
 | applied_at | TIMESTAMPTZ | — | C | T1 | Known (HB p.236 profile within 3 working days) | |
@@ -172,7 +172,7 @@ Default handling (DL-186): PROFILE, GUARDIANS_CONTACTS, DOCUMENTS, ENROLMENT_HIS
 | Attribute | Type | Key | Req. | Tier | Status | Validation / meaning |
 |---|---|---|:---:|---|---|---|
 | sharing_record_id | UUID | PK | Y | T1 | Confirmed (DL-44) | |
-| sharing_kind | ENUM | — | Y | T1 | Assumed (DL-187) | TRANSFER, REGULATOR, EXAM_BOARD, INSURER, LAW_ENFORCEMENT, OTHER. |
+| sharing_kind | ENUM | — | Y | T1 | Confirmed (DL-187) | TRANSFER, REGULATOR, EXAM_BOARD, INSURER, LAW_ENFORCEMENT, OTHER. |
 | from_entity_id | UUID | FK:OR07 | C | T1 | Confirmed slot (DL-41); value Open (OQ-02) | Shows "[operating entity — OQ-02]" when unknown. |
 | from_data_region | VARCHAR(20) | FK:OR06 | Y | T1 | Confirmed (DL-39) | |
 | recipient_name, recipient_entity_id | VARCHAR(200), UUID | FK:OR07 | Y / N | T1 | Assumed | E.g. "ICA", "CBSE", "IB Organization", receiving school's entity. |
@@ -251,7 +251,7 @@ Default handling (DL-186): PROFILE, GUARDIANS_CONTACTS, DOCUMENTS, ENROLMENT_HIS
 | GV04 | ST02 | 1 → 0..1 | new_enrolment_id | Linked by `previous_enrolment_id` | Confirmed (DL-24) |
 | GV04 | CC03 | 1 → 1 | case_id | CAMPUS_TRANSFER case | Known (CC01) |
 | GV04 | GV05 | 1 → 1..N | transfer_id | Handover list | Confirmed (DL-186) |
-| GV04 | GV06 | 1 → 0..1 | sharing_record_id | Types B–D | Assumed (DL-187) |
+| GV04 | GV06 | 1 → 0..1 | sharing_record_id | Types B–D | Confirmed (DL-187) |
 | GV07, GV08 | CC03 | 1 → 1 | case_id | DATA_REQUEST, DATA_INCIDENT cases | Assumed |
 | GV09 | PA08 | pauses | hold_scope | Retention skips held records | Known need (PA08) |
 
@@ -340,7 +340,7 @@ ConsentRequested, ConsentRecorded, ConsentWithdrawn (dependent modules refresh l
 
 Existing: `gov.purpose.manage`, `gov.retention.manage`, `gov.notice.manage`, `gov.audit.view`, `gov.case.view_all`, `admissions.enrolment.transfer`. New, added to the [permission catalogue](../04-access/permission-catalogue.md): `gov.consent_topic.manage` · `gov.consent.view`, `gov.consent.record`, `gov.consent.request`, `gov.consent.view_restricted` · `student.transfer.request`, `student.transfer.approve`, `student.transfer.handover` · `gov.sharing.view`, `gov.sharing.record` · `gov.data_request.manage` · `gov.incident.report`, `gov.incident.manage` · `gov.legal_hold.manage`.
 
-## Decisions (DL-180…DL-186 Confirmed; DL-187…DL-189 Assumed, awaiting Henry)
+## Decisions (DL-180…DL-187 Confirmed; DL-188, DL-189 Assumed, awaiting Henry)
 
 | ID | Decision | Why |
 |---|---|---|
@@ -351,7 +351,7 @@ Existing: `gov.purpose.manage`, `gov.retention.manage`, `gov.notice.manage`, `go
 | DL-184 | **Confirmed CHANGED** (Henry, 5 Dec 2026, decision card "Primary contact only"; proposed was "any verified guardian, refusal wins"). Only the guardian with contact priority 1 on a verified relationship answers for a child; other guardians' answers are not recorded; answers stay valid when the primary contact changes until the new one answers; student self-consent age is a country setting left empty (OQ-236) | One clear answerer per child, matching how schools already send forms to the primary contact; custody disputes stay with OQ-11 |
 | DL-185 | **Confirmed CHANGED** (Henry, 5 Dec 2026, decision card "Dues as warning only"). A campus transfer (within a year) runs on one CAMPUS_TRANSFER case; both principals approve; pending dues and short notice warn the principals but never block approval; type A is designed in full, types B–D stop at "Waiting for data sharing rules" | HB p.234–236 (the "no pending dues" condition becomes a warning; TC still waits for dues, HB p.236); gsg-landscape § 5; OQ-07 blocks B–D |
 | DL-186 | **Confirmed** (Henry, 5 Dec 2026, decision card "As proposed"). Each transfer has a handover list: profile, guardians, documents, enrolment history and consents move; marks, attendance summary and fee account stay as history the receiving campus can read; cases stay; Tier 3 items move only when the holder releases them | Keeps "a transfer is a record move" (Arch) without moving Tier 3 silently |
-| DL-187 | **Assumed.** Every disclosure outside the operating entity or data location writes a sharing record (transfers B–D, regulators, exam boards, insurers); authority stays empty until OQ-07 | Gives DL-44's sharing record an entity and a log the Data Protection Lead can show |
+| DL-187 | **Confirmed** (Henry, 5 Dec 2026, decision card "As proposed"). Every disclosure outside the operating entity or data location writes a sharing record (transfers B–D, regulators, exam boards, insurers); authority stays empty until OQ-07 | Gives DL-44's sharing record an entity and a log the Data Protection Lead can show |
 | DL-188 | **Assumed.** People's data requests run on a RESTRICTED DATA_REQUEST case routed to the brand-country Data Protection Lead; identity checked first; corrections routed to the owning module; deadlines per country pending | DPDP and PDPA rights; one writer per field (DL-43) |
 | DL-189 | **Assumed.** Data incidents are RESTRICTED DATA_INCIDENT cases any staff member can open; the Data Protection Lead assesses and records notifications with a country clock (IN 72 h); legal holds pause retention only | Breach duties (regulatory-context); PA08 needs a hold record |
 
