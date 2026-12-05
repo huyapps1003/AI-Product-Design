@@ -49,7 +49,8 @@ product-truth/
 │   ├── teaching-timetable-data-dictionary.md  teaching groups, assignments, bell schedules, rooms, timetables, dated lessons, cover (TE01–TE13)
 │   ├── staff-hr-data-dictionary.md  staff records, contracts, leave, compliance, recruitment, joining and leaving, appraisal, training (E01–E08 refined, HR01–HR18)
 │   ├── admin-platform-data-dictionary.md  Person, accounts, access, setup and go-live, data protection settings (A01–A18, PA01–PA10)
-│   └── governance-data-dictionary.md  consent, campus transfers, sharing records, data requests, incidents, legal holds (GV01–GV09)
+│   ├── governance-data-dictionary.md  consent, campus transfers, sharing records, data requests, incidents, legal holds (GV01–GV09)
+│   └── conduct-wellbeing-data-dictionary.md  behaviour and merits, corrective actions, suspension, referrals, counselling, SEN support, access arrangements, child protection (CD01–CD06, WB01–WB07)
 ├── 04-access/                 RBAC models
 │   ├── README.md              access paths by actor, constraints, gaps
 │   ├── role-catalogue.md      school roles, access roles, undefined families
@@ -100,6 +101,7 @@ product-truth/
 | 03-domain | [staff-hr-data-dictionary.md](./03-domain/staff-hr-data-dictionary.md) | Staff & HR: employee profile and employments (refines Employee DD E01–E08), departments, positions, line managers, contract terms, staff leave and balances (feeds Teaching's absence), compliance items and status, vacancies, candidates and offers, joining and leaving checklists, appraisal, training | Proposed (DL-146…DL-164 Confirmed) |
 | 03-domain | [admin-platform-data-dictionary.md](./03-domain/admin-platform-data-dictionary.md) | Admin Platform: Person, accounts and sign-in, grants, memberships, roles and templates, special access, campus setup and go-live, module switch-on, settings, purposes, retention, notices, access reviews (A01–A18, R01–R03, F01, PA01–PA10) | Proposed (DL-165…DL-179 Confirmed) |
 | 03-domain | [governance-data-dictionary.md](./03-domain/governance-data-dictionary.md) | Governance: consent topics, requests and records; within-year campus transfers with handover lists; sharing records; data requests; data incidents; legal holds (GV01–GV09; OBJ-17, OBJ-18, OBJ-37, OBJ-38) | Proposed (DL-180…DL-189 Confirmed) |
+| 03-domain | [conduct-wellbeing-data-dictionary.md](./03-domain/conduct-wellbeing-data-dictionary.md) | Conduct & Wellbeing: behaviour categories and corrective ladder, behaviour entries and merits, corrective actions, suspension and expulsion (DISCIPLINE case); referrals, counselling sessions, support profiles and plans, access arrangements, child protection concerns and designated persons (CD01–CD06, WB01–WB07; OBJ-21, OBJ-22, OBJ-39) | Proposed (DL-200 Confirmed; DL-201…DL-210 Assumed) |
 | 04-access | [README.md](./04-access/README.md) | Access paths by actor, constraints, research gaps | Mixed |
 | 04-access | [role-catalogue.md](./04-access/role-catalogue.md) | All role names and the families with none | Known / Assumed / Open |
 | 04-access | [rbac-model.md](./04-access/rbac-model.md) | Six layers, evaluation algorithm, v1 scope, screen impact | Assumed; changes Confirmed (DL-32…DL-38) |

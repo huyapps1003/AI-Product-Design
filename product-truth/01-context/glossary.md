@@ -114,6 +114,14 @@ Use these terms exactly in screens and specs. Where a term's definition is still
 | **Data request** | A person's request about their own data, or a guardian's for a child (GV07) | Assumed (DL-188) |
 | **Data incident** | A suspected or confirmed personal data breach, on a restricted case (GV08) | Assumed (DL-189) |
 | **Legal hold** | Pauses retention deletion for a person or record set (GV09) | Assumed (DL-189) |
+| **Behaviour entry** | Something that happened, with the students involved and their role; negative or a merit (CD03, OBJ-21) | Assumed (DL-202) |
+| **Corrective ladder** | What the handbook suggests the nth time, per behaviour category and stage; staff decide (CD02) | Known (HB p.174); entity Assumed (DL-201) |
+| **ISS-R / ISS-N** | In-school suspension recorded (Classes 6–12) / not recorded (primary) | Known (HB p.207) |
+| **Referral** | A request for the Student Support team to look at a student; the sender sees status only (WB01) | Assumed (DL-205) |
+| **Support plan** | Goals for the team plus classroom strategies the student's teachers see (WB04) | Assumed (DL-207) |
+| **Access arrangement** | An exam adjustment for one student and exam body (extra time, reader, separate room) (WB05) | Known (HB p.158–163); model Assumed (DL-208) |
+| **DPCP** | Designated Person for Child Protection: the Principal, then the VP, then the senior-most committee member (WB07) | Known (HB p.211) |
+| **Child protection concern** | A worry that a child may be harmed; restricted, hidden outside the CP team (WB06, OBJ-39) | Assumed (DL-209) |
 
 ## Not to be confused
 
@@ -123,6 +131,8 @@ Use these terms exactly in screens and specs. Where a term's definition is still
 - **Leave request** (a parent asks for a student's days off, AT06, DL-101) ≠ **staff leave request** (an employee asks for leave, HR06, DL-153…DL-155). Screens say "Student leave" and "Staff leave" wherever both can appear (cross-module review, 28 Nov 2026).
 - **Offer** (admissions offer to a family, AD07) ≠ **job offer** (recruitment offer to a candidate, HR14).
 - **School day** (AT01 calendar, counts attendance) ≠ **working day** (CC09 calendar, counts case deadlines) ≠ **staff work pattern** (HR01, counts leave days).
+- **Behaviour entry** (conduct, CD03) ≠ **data incident** (data breach, GV08) ≠ **child protection concern** (WB06). Screens never say "incident" alone.
+- **Referral** (to Student Support, WB01) ≠ **child protection concern** (WB06): a worry about harm always goes to the DPCP, never as a referral.
 - **Read acknowledgement** ("I have read this" on an announcement, CC13, DL-128) ≠ **consent** (GV03). Screens never turn one into the other.
 - **Campus transfer** (within a year, GV04) ≠ **promotion** (year end, may change campus, DL-54) ≠ **course change** (same campus, new contract, HB p.234).
 - **Term** (academic, AC08) ≠ **billing period** (fees, FB04), even where both are called "Term" (DL-114).

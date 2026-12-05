@@ -162,7 +162,7 @@ ST01, ST02, ST04, ST05, ST08, ST09 and ST11 are referenced, not redefined.
 | assessor_user_id | UUID | FK:A01 | N | T1 | Assumed | Teacher, coordinator or counsellor. |
 | outcome | ENUM | — | C | T2 (T3 for SEN) | Confirmed (DL-60) | Generic: MEETS, BELOW, PLACE_IN_AEPP. SEN: CAN_SUPPORT, NEEDS_DISCUSSION, CANNOT_SUPPORT. |
 | score_summary | VARCHAR(120) | — | N | T2 | Assumed | Not used for SEN. |
-| restricted_record_ref | UUID | FK:Wellbeing record | C | T3 | Confirmed (DL-60) | SEN notes live in Wellbeing; Admissions sees the outcome only. |
+| restricted_record_ref | UUID | FK:WB03 | C | T3 | Confirmed (DL-60) | SEN notes live in the Wellbeing support profile (WB03, [conduct & wellbeing dictionary](./conduct-wellbeing-data-dictionary.md)); Admissions sees the outcome only. |
 | recommended_grade_level_id / programme_offering_id | UUID | FK:AC02 / AC06 | N | T1 | Known need (HB p.125 "initial placement") | |
 
 ### AD06 — Intake Capacity

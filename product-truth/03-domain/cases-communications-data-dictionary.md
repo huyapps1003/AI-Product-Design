@@ -71,7 +71,7 @@ ST02, ST04, ST05, ST07, ST08 (documents), ST09, E01, A15, A17, OR03, OR04, OR07 
 | Attribute | Type | Key | Req. | Tier | Status | Validation / meaning |
 |---|---|---|:---:|---|---|---|
 | case_type_code | VARCHAR(40) | PK | Y | T1 | Confirmed (DL-121) | e.g. `COMPLAINT`, `RESULT_APPEAL`, `PREDICTED_GRADE_APPEAL`, `REFUND`, `WITHDRAWAL`, `CAMPUS_TRANSFER`, `LONG_LEAVE`, `LEAVE_OVER_LIMIT`, `ICA_REVIEW`, `STUDENT_PASS`, `RETENTION_REQUEST`, `YEAR_END_CAMPUS_CHANGE`, `ACCESS_REQUEST` (DL-08 types), `CAMPUS_OPERATOR_HANDOVER` (DL-50). |
-| family | ENUM | — | Y | T1 | Assumed (DL-27) | FEEDBACK, ACADEMIC, ENROLMENT, FINANCE, ATTENDANCE, IMMIGRATION, ACCESS, GOVERNANCE. Used for filters and dashboards. |
+| family | ENUM | — | Y | T1 | Assumed (DL-27) | FEEDBACK, ACADEMIC, ENROLMENT, FINANCE, ATTENDANCE, IMMIGRATION, ACCESS, GOVERNANCE, CONDUCT, WELLBEING (DL-204, DL-209). Used for filters and dashboards. |
 | owning_module | VARCHAR(40) | — | Y | T1 | Known (each module's dictionary) | `communication_cases` for complaints; `fees` for refunds; `attendance` for leave and ICA; `admissions` for withdrawal, transfer, Student Pass; `assessment` for appeals; `access` for DL-08 types. |
 | source_entity | VARCHAR(10) | — | C | T1 | Known (AT06, AT10, FB14, FB16, AD10, AS13, CL06, OR05) | The entity whose record holds the detail. Empty for complaints. |
 | tier | ENUM | — | Y | T1 | Known (DL-11) | T2 or T3. ICA_REVIEW, STUDENT_PASS are T3. |
@@ -350,6 +350,7 @@ GIIS SG values recorded in the sample (all from the handbook): complaint 2/7/14/
 | OR05 operator handover | CAMPUS_OPERATOR_HANDOVER | Group (owner OQ-58) | Open | DL-50 |
 | Access request and reviews | ACCESS_REQUEST, ONBOARDING_ACCESS, AFFILIATION_REVIEW, EXIT_REVIEW, CAMPUS_ATTESTATION | Per DL-08; Tier 3 type grant: Campus Leader (DL-69) | Not set (DL-08 names SLA timers, no values) | DL-08, DL-69 |
 | Staff (proposed with the [staff & HR dictionary](./staff-hr-data-dictionary.md)) | STAFF_CONCERN (RESTRICTED: Designated Person for Child Protection, Principal, named HR, the line manager unless conflicted (DL-163); never the staff member named), STAFF_COMPLIANCE (HR) | HR; Principal | Not set (OQ-184, OQ-190) | DL-158, DL-163, HB p.210–213 |
+| Conduct & Wellbeing (proposed with the [conduct & wellbeing dictionary](./conduct-wellbeing-data-dictionary.md)) | DISCIPLINE (family CONDUCT, RESTRICTED: Principal and the Discipline Committee on the case), CHILD_PROTECTION (family WELLBEING, RESTRICTED, T3; existence hidden outside the CP team, an exception to DL-125's locked row) | Principal decides suspension and expulsion; DPCP (HB p.211) | OSS initial up to 5 days; extension and expulsion need Country Director approval (HB p.208–209) | DL-204, DL-209 |
 | Governance (proposed with the [governance dictionary](./governance-data-dictionary.md)) | DATA_REQUEST, DATA_INCIDENT (family GOVERNANCE, RESTRICTED) | Brand-country Data Protection Lead (DL-176) | Open (OQ-243; IN breach report 72 h, regulatory-context) | DL-188, DL-189 |
 
 AS11 result appeals keep their own status and deadline in Assessment (DL-91) and have no `case_id`; whether they should also run on a Case is OQ-141.
@@ -372,7 +373,7 @@ AS11 result appeals keep their own status and deadline in Assessment (DL-91) and
 
 | Entity | Field | Values | Source |
 |---|---|---|---|
-| CC01 | family | FEEDBACK, ACADEMIC, ENROLMENT, FINANCE, ATTENDANCE, IMMIGRATION, ACCESS, GOVERNANCE | Assumed |
+| CC01 | family | FEEDBACK, ACADEMIC, ENROLMENT, FINANCE, ATTENDANCE, IMMIGRATION, ACCESS, GOVERNANCE, CONDUCT, WELLBEING | Assumed |
 | CC03 | status | NEW, IN_PROGRESS, WAITING, DECIDED, APPLIED, CLOSED, WITHDRAWN | DL-124 |
 | CC03 | outcome | APPROVED, REJECTED, RESOLVED, NO_ACTION | DL-124 |
 | CC03 | received_via | APP, EMAIL, PHONE, LETTER, IN_PERSON, HELPDESK, MESSAGE, SYSTEM | HB p.24, p.249 |

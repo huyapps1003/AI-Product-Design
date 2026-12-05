@@ -15,5 +15,6 @@ Upload-ready packages for prototyping a module in Claude Design (claude.ai/desig
 | [staff-hr/](./staff-hr/0-how-to.md) | Staff & HR dictionary v0.1, DL-146…DL-164 Confirmed (25 Nov 2026) | `staff-hr.html` | Current (draft) |
 | [admin-platform/](./admin-platform/0-how-to.md) | Admin Platform dictionary v0.1, DL-165…DL-179 Confirmed (28 Nov 2026) | `admin-platform.html` | Current (draft) |
 | [governance/](./governance/0-how-to.md) | Governance dictionary v0.1, DL-180…DL-189 Confirmed (5 Dec 2026) | `governance.html` | Current (draft) |
+| [conduct-wellbeing/](./conduct-wellbeing/0-how-to.md) | Conduct & Wellbeing dictionary v0.1, DL-200 Confirmed, DL-201…DL-210 Assumed (5 Dec 2026) | `conduct-wellbeing.html` | Draft, awaiting Henry |
 
 `screens/organisation.html` is the organisation dictionary check screen (OR01–OR09). All people and numbers are synthetic.

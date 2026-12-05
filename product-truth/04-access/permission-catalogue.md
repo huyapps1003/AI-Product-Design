@@ -59,6 +59,15 @@ Codes follow `module.object.action` (DL-53; new capabilities reviewed by the reg
 | `gov.sharing.view`, `gov.sharing.record` | VIEW, CREATE | OBJ-18 | New (DL-187) |
 | `gov.data_request.manage` | MANAGE | OBJ-37 | New (DL-188; Data Protection Lead) |
 | `gov.incident.report`, `gov.incident.manage`, `gov.legal_hold.manage` | CREATE, MANAGE, MANAGE | OBJ-38 | New (DL-189; any staff member reports) |
+| `conduct.category.manage` | MANAGE | OBJ-21 | New (DL-201; brand-country catalogue and ladder) |
+| `conduct.entry.record`, `conduct.entry.view`, `conduct.entry.confirm` | CREATE, VIEW, APPROVE | OBJ-21 | New (DL-202, DL-203; any teacher records; Level Coordinator or VP confirms; subject teachers view own entries) |
+| `conduct.action.issue` | CREATE | OBJ-21 | New (DL-202; issuer per ladder step) |
+| `conduct.decision.record`, `conduct.decision.approve` | MANAGE, APPROVE | OBJ-21 | New (DL-204; Principal only records; Country Director or Management approves OSS extension and expulsion, HB p.208–209) |
+| `wellbeing.referral.create`, `wellbeing.referral.manage` | CREATE, MANAGE | OBJ-22 | New (DL-205; all staff create; Student Support manages) |
+| `wellbeing.session.record` | MANAGE | OBJ-22 (T3) | New (DL-206; with a Tier 3 type grant, A17) |
+| `wellbeing.support.manage`, `wellbeing.support.view_strategies` | MANAGE, VIEW | OBJ-22 | New (DL-207; teachers of the student view strategies only) |
+| `wellbeing.access_arrangement.manage`, `wellbeing.access_arrangement.view` | MANAGE, VIEW | OBJ-22 | New (DL-208; view = what, never why) |
+| `wellbeing.cp.raise`, `wellbeing.cp.manage`, `wellbeing.cp.designation.manage` | CREATE, MANAGE, MANAGE | OBJ-39 (T3) | New (DL-209; all staff raise; DPCP team manages with a type grant; Campus Leader sets designations) |
 | `student.profile.view`, `student.profile.view_confidential`, `student.profile.edit` | VIEW, UPDATE | OBJ-02 | New |
 | `student.address.view` | VIEW | OBJ-02 | New |
 | `student.identity.reveal` | VIEW | OBJ-02 (T3) | New |

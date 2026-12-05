@@ -12,7 +12,7 @@ Use these names exactly in navigation and copy. Don't invent new module names or
 |---|---|---|
 | Parent app | Parents and guardians | Not started (later, DL-118) |
 | Student app | Students | Not started |
-| Staff app and web | All staff; the Admin Platform lives inside it (DL-05) | Admin Platform slice designed; module prototypes for Student Directory, Admissions, Classes, Fees, Assessment, Attendance, Cases & Communications, Teaching & Timetable, Staff & HR, Admin Platform and Governance (`screens/`) |
+| Staff app and web | All staff; the Admin Platform lives inside it (DL-05) | Admin Platform slice designed; module prototypes for Student Directory, Admissions, Classes, Fees, Assessment, Attendance, Cases & Communications, Teaching & Timetable, Staff & HR, Admin Platform, Governance and Conduct & Wellbeing (`screens/`) |
 | Leadership views | Principals, Country Directors, group leadership | Not started |
 
 ## Campus modules
@@ -24,10 +24,10 @@ Use these names exactly in navigation and copy. Don't invent new module names or
 | `careers` | Careers and Universities | Learner lifecycle | AEPP placement, LOR, predicted grades | — |
 | `teaching_learning` | Teaching and Learning (includes Academic Allocation and Timetable) | Teaching and assessment | Syllabus, worksheets, timetables. Allocation, timetable and cover designed in the [teaching & timetable dictionary](./teaching-timetable-data-dictionary.md) (DL-131); homework, lesson plans, syllabus and LMS later | Toddle, ManageBac for IB |
 | `assessment` | Assessment and Reporting | Teaching and assessment | CBSE eighths, IB 1–7, IGCSE and CLSP scales; re-evaluation in 2 days | IB/Cambridge in international suites; CBSE in Indian ERPs |
-| `attendance_conduct` | Attendance and Conduct | Daily operations | 90% and 85% attendance rules, ICA notice after 7 days, gate log. Attendance designed first ([attendance dictionary](./attendance-data-dictionary.md), DL-97); Conduct later | Common |
+| `attendance_conduct` | Attendance and Conduct | Daily operations | 90% and 85% attendance rules, ICA notice after 7 days, gate log. Attendance designed first ([attendance dictionary](./attendance-data-dictionary.md), DL-97); Conduct in the [conduct & wellbeing dictionary](./conduct-wellbeing-data-dictionary.md) (DL-200): behaviour entries and merits, corrective ladder, suspension and expulsion | Common |
 | `campus_services` | Campus Services | Daily operations | Bus requests, bookshop, canteen | Common |
 | `activities_awards` | Activities and Awards | Daily operations | Clubs, house points, awards | Common |
-| `wellbeing` | Wellbeing and Inclusion | Care | Counselling, SEN, child protection restricted to named roles | Veracross, iSAMS |
+| `wellbeing` | Wellbeing and Inclusion | Care | Counselling, SEN, child protection restricted to named roles. Designed in the [conduct & wellbeing dictionary](./conduct-wellbeing-data-dictionary.md) (DL-200): referrals, counselling, support profiles and plans, access arrangements, child protection; medical and sick bay later | Veracross, iSAMS |
 | `fees_finance` | Fees and Finance | Money | Term billing in 4-month blocks, refund tables 3A and 3B, FPS | Most suites; strong in Indian ERPs |
 | `communication_cases` | Communication and Cases | Engagement | Complaint SLAs of 2, 7, 14 and 21 working days. Designed in the [cases & communications dictionary](./cases-communications-data-dictionary.md) (DL-119): Case engine, complaints, messages, announcements, notifications; PTM booking and surveys later | Messaging common; SLA-tracked cases not found |
 | `staff_hr` | Staff and HR | People | Staff across campuses and programmes; Child Protection Policy (HB p.210–213); IB training (HB p.138). Designed in the [staff & HR dictionary](./staff-hr-data-dictionary.md) (DL-146): records, contracts, leave, compliance, recruitment, joining and leaving, appraisal, training; payroll stays outside | Central HR in Arbor (UK trusts) |
