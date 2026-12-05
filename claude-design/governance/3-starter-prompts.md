@@ -7,7 +7,7 @@
 ## Follow-ups (one per round)
 
 1. **Record an answer.** Dialog: topic, answer, verified guardian picker (unverified disabled with a reason), how it came in, evidence upload required unless MyGIIS.
-2. **Student consent tab.** Aarav Sharma: current consent per topic (photos Refused because Vikram refused after Neha gave; explain "refusal wins"), counselling shown only as "Restricted", guardians who can answer, full history table.
+2. **Student consent tab.** Aarav Sharma: current consent per topic (photos Withdrawn by Neha, the primary contact, after she gave consent in April), counselling shown only as "Restricted", guardians who can answer, full history table.
 3. **Priya's view.** The same event with chips only, no evidence or names of guardians.
 4. **Transfers.** List with type and status chips; Rohan Mehta's transfer: stepper, request and checks (notice, dues, seat), both principals, handover list with Tier 3 items waiting for holders, and the legal hold note.
 5. **Type C waiting.** Kabir Malhotra (Noida → Punggol): pending card "Waiting for data sharing rules · OQ-07" and the sharing record with authority pending.
@@ -17,7 +17,7 @@
 
 - [ ] No controller or operating entity is ever named.
 - [ ] "No answer" is warning and counted separately from Refused.
-- [ ] Refusal from any verified guardian wins and the screen says why.
+- [ ] Only the primary contact can be picked as the person answering.
 - [ ] Teachers never see evidence, who answered or restricted topics.
 - [ ] Tier 3 handover items show the holder and wait for release; child protection never hints that a record exists.
 - [ ] Types B–D never move data; open items say "Pending · OQ-xx".

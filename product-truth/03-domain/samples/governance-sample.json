@@ -243,20 +243,22 @@
       {
         "name": "Neha Sharma",
         "relationship": "MOTHER",
-        "verification": "VERIFIED"
+        "verification": "VERIFIED",
+        "contact_priority": 1
       },
       {
         "name": "Vikram Sharma",
         "relationship": "FATHER",
-        "verification": "VERIFIED"
+        "verification": "VERIFIED",
+        "contact_priority": 2
       }
     ],
     "current": [
       {
         "topic_code": "PHOTO_SOCIAL_MEDIA",
-        "status": "REFUSED",
+        "status": "WITHDRAWN",
         "valid_to": "2027-03-31",
-        "_note": "Neha GIVEN 10 Apr 2026; Vikram REFUSED 2 Dec 2026. Refusal wins (DL-184)."
+        "_note": "Neha, the primary contact, gave consent on 10 Apr 2026 and withdrew it on 2 Dec 2026."
       },
       {
         "topic_code": "EXTERNAL_EVENT",
@@ -271,8 +273,8 @@
     "history": [
       {
         "topic_code": "PHOTO_SOCIAL_MEDIA",
-        "status": "REFUSED",
-        "by": "Vikram Sharma (Father)",
+        "status": "WITHDRAWN",
+        "by": "Neha Sharma (Mother)",
         "channel": "EMAIL",
         "on": "2026-12-02",
         "recorded_by": "Lina Goh",
@@ -508,7 +510,7 @@
       "id": "DR-2026-006",
       "type": "ACCESS_COPY",
       "subject": "Aarav Sharma",
-      "requester": "Vikram Sharma (Father, verified)",
+      "requester": "Neha Sharma (Mother, verified)",
       "received": "2026-11-30",
       "via": "EMAIL",
       "identity": "VERIFIED",

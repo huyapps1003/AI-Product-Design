@@ -45,4 +45,4 @@ patterns: [AP-09, AP-10, AP-13, AP-14]
 **Status:** Proposed with the governance dictionary v0.1, 5 Dec 2026 (DL-180 Confirmed; DL-181…DL-184 Assumed) · **Owner:** Henry
 **Cites:** [governance dictionary](../governance-data-dictionary.md) · DL-44, DL-128 · HB p.157, p.168, p.201
 
-A consent topic is one thing a school asks (photos for social media, an external event, counselling sessions). A request sends the ask to an audience with a due date; a record holds one answer for one child and topic with evidence. No answer by the due date counts as no (HB p.168); if two verified guardians disagree, refusal wins. A read acknowledgement on an announcement is never consent (DL-128).
+A consent topic is one thing a school asks (photos for social media, an external event, counselling sessions). A request sends the ask to an audience with a due date; a record holds one answer for one child and topic with evidence. No answer by the due date counts as no (HB p.168); only the child's primary contact (contact priority 1, verified) answers (DL-184). A read acknowledgement on an announcement is never consent (DL-128).

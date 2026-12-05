@@ -1,6 +1,6 @@
 # Global Campus OS — Governance Data Dictionary v0.1 (draft)
 
-**Status:** Proposed draft, 5 Dec 2026. DL-180 Confirmed by Henry 5 Dec 2026 ("Full data governance"); DL-181…DL-189 Assumed, awaiting Henry; OQ-235…OQ-248 Open · **Owner:** Henry
+**Status:** Proposed draft, 5 Dec 2026. DL-180…DL-184 Confirmed by Henry 5 Dec 2026 (DL-184 changed to "primary contact only"); DL-185…DL-189 Assumed, awaiting Henry; OQ-235…OQ-248 Open · **Owner:** Henry
 **Cites:** [Architecture v1](../00-sources/Global_Campus_OS_Product_Architecture_v1.md) § High-level data model (Consent in Engagement; "a transfer is a record move"), § Security, privacy and compliance, § Integrations (regulators and boards) · GIIS Student Handbook 2025–26 (HB) p.157 (counselling after parental consent), p.168 (external events consent form; no form, no participation), p.201 (photo consent for social media), p.212 (child protection), p.234–236 (transfer policy, conditions, timelines) · [data-controller-model](../05-data-governance/data-controller-model.md) · [regulatory-context](../05-data-governance/regulatory-context.md) · [data-classification](../05-data-governance/data-classification.md) · [gsg-landscape § 5 Campus transfer matrix](../01-context/gsg-landscape.md#5-campus-transfer-matrix) · [student directory](./student-directory-data-dictionary.md) ST01, ST02, ST04, ST05, ST08, ST10 · [admin platform dictionary](./admin-platform-data-dictionary.md) PA07–PA09, A14, A17 · [cases & communications](./cases-communications-data-dictionary.md) CC01–CC07, CC12, CC15 · [organisation dictionary](./organisation-data-dictionary.md) OR03, OR04, OR06–OR08 · [fees & billing](./fees-billing-data-dictionary.md) FB05 billing account · DL-04, DL-07, DL-11, DL-18, DL-24, DL-25, DL-27, DL-31, DL-39…DL-47, DL-54, DL-62, DL-63, DL-118, DL-119, DL-128, DL-165, DL-176 · OQ-02, OQ-03, OQ-06, OQ-07, OQ-09, OQ-10, OQ-11, OQ-21, OQ-22, OQ-25, OQ-43, OQ-200…OQ-202
 **Tóm tắt (VI):** Từ điển dữ liệu cho Governance (module `governance`): đồng ý (danh mục chủ đề đồng ý, yêu cầu đồng ý, bản ghi đồng ý, OBJ-17), chuyển campus và hồ sơ chia sẻ dữ liệu (OBJ-18), yêu cầu của chủ thể dữ liệu, sự cố dữ liệu và lệnh giữ dữ liệu. Các ô pháp lý (bên kiểm soát, cơ sở pháp lý, thời hạn) vẫn để trống đến khi luật sư trả lời. Henry đã xác nhận phạm vi đầy đủ (DL-180); DL-181…DL-189 là giả định chờ Henry.
 
@@ -30,7 +30,7 @@ Henry chose this module on 5 Dec 2026 ("Governance: consent + transfers") and th
 - **Governance is a platform module (DL-04, DL-180).** Module `governance` already holds access review and audit (DL-165). This dictionary adds its data protection records. Capability prefix `gov` (DL-53). Entities use the prefix **GV**. The writer is the **Governance** domain for consent, sharing, requests, incidents and holds; the campus transfer (GV04, GV05) is written by **Student Records**, which also ends and starts the enrolments (DL-43). OBJ-17's owner moves from Engagement to Governance; Engagement keeps sending the asks (DL-183).
 - **Consent is asked per topic, recorded per child and topic (DL-181).** A topic (GV01) names a purpose (PA07), who it is about (student, guardian, staff), whether it is standing (valid for the year) or per event, and whether it is restricted (counselling is visible only to the counsellor's team, HB p.157). A record (GV03) holds one answer for one subject and topic, with evidence. Old answers are kept; the newest one counts.
 - **No answer means no (DL-182).** Known for GIIS external events: a student whose consent form isn't in by the due date is not included (HB p.168). Every screen that depends on consent shows the chip (AP-10): Consent given · Refused · Withdrawn · No answer · Not required. No answer is treated like Refused for processing, and counted separately for follow-up.
-- **A guardian answers for a child; deny wins (DL-184).** Any guardian whose relationship is VERIFIED (ST05, DL-25) may answer for the child. If two guardians disagree, a refusal or withdrawal wins (same rule as permissions, DL-07). Whether and from what age a student may answer for themselves is a country setting left empty until counsel answers (OQ-236; SG teenagers may consent if they understand the notice, IN needs verifiable parental consent under 18, regulatory-context).
+- **The primary contact answers for a child (DL-184, Henry 5 Dec 2026).** Only the guardian with contact priority 1 on the child's verified relationships (ST05 `contact_priority` = 1, `verification_status` VERIFIED, DL-25) can answer. Other guardians' messages are passed to the primary contact; they aren't recorded as answers. When the primary contact changes, answers already given stay valid until the new primary contact answers. Whether and from what age a student may answer for themselves is a country setting left empty until counsel answers (OQ-236; SG teenagers may consent if they understand the notice, IN needs verifiable parental consent under 18, regulatory-context). Disputes between guardians about custody stay with OQ-11.
 - **In v1, staff record answers; families answer in the Parent app later (DL-183, DL-118).** The campus office records paper, email or MyGIIS answers with evidence (scan, email reference). The ask itself goes out through Communications (CC15 notification, optional announcement CC12). When the Parent app comes, guardians answer there and the same record is written with channel `PARENT_APP`.
 - **Withdrawal applies from the moment it is recorded (DL-182).** It never deletes what was already done lawfully (a published photo needs a separate takedown task, OQ-239). The withdrawn record stays as evidence.
 - **A campus transfer is a record move, not a new student (Arch; DL-24, DL-31, DL-185).** One transfer (GV04) runs on one CAMPUS_TRANSFER case (CC01): the family asks, the origin Principal holds the exit interview, both Principals decide, the old enrolment ends `CAMPUS_TRANSFER`, a new one starts linked by `previous_enrolment_id`, and the Student ID stays. Known GIIS SG timelines: acknowledge in 2 working days, decide within 3 weeks, profile updated within 3 working days; conditions: one month's notice, no pending dues (HB p.234–236).
@@ -72,7 +72,7 @@ Referenced, not redefined: Person, A14, A17, PA07, PA08, PA09 (admin platform); 
 | purpose_code | VARCHAR(40) | FK:PA07 | Y | T1 | Confirmed (DL-44) | Links the topic to the purpose catalogue. |
 | label, family_text_ref | VARCHAR(120), UUID | — | Y | T1 | Assumed | Plain wording shown to families; languages OQ-25. |
 | subject_type | ENUM | — | Y | T1 | Assumed | STUDENT, GUARDIAN, STAFF. |
-| answered_by | ENUM | — | Y | T1 | Assumed (DL-184); student age rule Open (OQ-236) | GUARDIAN, GUARDIAN_OR_STUDENT_FROM_AGE (age from country setting `governance.student_consent_age`, empty until OQ-236), SELF (adults). |
+| answered_by | ENUM | — | Y | T1 | Confirmed (DL-184); student age rule Open (OQ-236) | GUARDIAN (the primary contact, DL-184), GUARDIAN_OR_STUDENT_FROM_AGE (age from country setting `governance.student_consent_age`, empty until OQ-236), SELF (adults). |
 | consent_mode | ENUM | — | Y | T1 | Confirmed (DL-181) | STANDING (valid until `valid_to` or withdrawn), PER_EVENT (one GV02 request per event). |
 | renews | ENUM | — | Y | T1 | Assumed; Open (OQ-237) | NEVER, EACH_ACADEMIC_YEAR. Standing topics renewing each year are re-asked at rollover. |
 | default_without_answer | ENUM | — | Y | T1 | Known for events (HB p.168); Assumed for others (DL-182) | Always NOT_GIVEN in v1. Field kept so counsel can mark a topic NOT_REQUIRED. |
@@ -108,8 +108,8 @@ Referenced, not redefined: Person, A14, A17, PA07, PA08, PA09 (admin platform); 
 | consent_request_id | UUID | FK:GV02 | C | T1 | Assumed | Required for PER_EVENT topics. |
 | subject_person_id | UUID | FK:Person | Y | T1 | Confirmed (DL-44 "subject") | Usually the student. |
 | student_id | UUID | FK:ST01 | C | T1 | Assumed | When the subject is a student. |
-| given_by_person_id | UUID | FK:Person | C | T2 | Confirmed (DL-44 "given by") | Guardian (verified ST05) or the student. Empty for NOT_GIVEN and NOT_REQUIRED. |
-| relationship_id | UUID | FK:ST05 | C | T2 | Assumed (DL-184) | The verified relationship used. |
+| given_by_person_id | UUID | FK:Person | C | T2 | Confirmed (DL-44 "given by") | The primary-contact guardian (DL-184) or the student. Empty for NOT_GIVEN and NOT_REQUIRED. |
+| relationship_id | UUID | FK:ST05 | C | T2 | Confirmed (DL-184) | The verified relationship with contact priority 1 at the time of the answer. |
 | consent_status | ENUM | — | Y | T1 | Confirmed values (DL-44, AP-10) plus NOT_GIVEN (DL-182) | GIVEN, REFUSED, WITHDRAWN, NOT_GIVEN (no answer by the due date), NOT_REQUIRED. |
 | channel | ENUM | — | C | T2 | Confirmed (DL-183) | SIGNED_FORM, EMAIL, MYGIIS, PARENT_APP (later), VERBAL_NOTED, SYSTEM (NOT_GIVEN at due date). |
 | evidence_ref | UUID | — | C | T2 | Confirmed (DL-44 "evidence") | Scan or email in the document store. Required unless channel is PARENT_APP or SYSTEM. |
@@ -120,7 +120,7 @@ Referenced, not redefined: Person, A14, A17, PA07, PA08, PA09 (admin platform); 
 | recorded_by_user_id | UUID | FK:A01 | Y | T1 | Confirmed (DL-183) | Campus office in v1. |
 | superseded_by_id | UUID | FK:GV03 | N | T1 | Confirmed (DL-182) | A newer answer supersedes; nothing is overwritten. |
 
-The **current status** of a subject × topic is the newest non-superseded record whose dates cover today; with two guardians, REFUSED or WITHDRAWN from either wins (DL-184). No record = NOT_GIVEN.
+The **current status** of a subject × topic is the newest non-superseded record whose dates cover today (DL-182). Only the primary contact's answers are records (DL-184). No record = NOT_GIVEN.
 
 ### GV04 — Campus Transfer (OBJ-18)
 
@@ -246,7 +246,7 @@ Default handling (DL-186): PROFILE, GUARDIANS_CONTACTS, DOCUMENTS, ENROLMENT_HIS
 | GV01 | GV02 | 1 → 0..N | consent_topic_id | Per-event asks | Assumed |
 | GV01 | GV03 | 1 → 0..N | consent_topic_id | Answers | Confirmed (DL-44) |
 | GV02 | GV03 | 1 → 0..N | consent_request_id | One answer per child per request | Assumed |
-| ST05 | GV03 | 1 → 0..N | relationship_id | Answer given through a verified relationship | Assumed (DL-184) |
+| ST05 | GV03 | 1 → 0..N | relationship_id | Answer given by the primary contact (contact priority 1, verified) | Confirmed (DL-184) |
 | ST02 | GV04 | 1 → 0..1 open | from_enrolment_id | One open transfer per enrolment | Assumed |
 | GV04 | ST02 | 1 → 0..1 | new_enrolment_id | Linked by `previous_enrolment_id` | Confirmed (DL-24) |
 | GV04 | CC03 | 1 → 1 | case_id | CAMPUS_TRANSFER case | Known (CC01) |
@@ -318,7 +318,7 @@ Default handling (DL-186): PROFILE, GUARDIANS_CONTACTS, DOCUMENTS, ENROLMENT_HIS
 ## Business rules
 
 - **GV-R01 (Assumed, DL-182; Known HB p.168):** A student without a GIVEN record for a PER_EVENT topic by the due date is NOT_GIVEN and is not included in the event list. The event list shows them under "No answer".
-- **GV-R02 (Assumed, DL-184):** The current consent status for a child is REFUSED if any verified guardian's newest answer is REFUSED or WITHDRAWN; otherwise GIVEN if one guardian's newest answer is GIVEN; otherwise NOT_GIVEN. A guardian whose ST05 is not VERIFIED cannot answer.
+- **GV-R02 (Confirmed, DL-184):** Only the guardian with contact priority 1 and a VERIFIED relationship can answer for a child; the record dialog offers no one else. If the child has no verified primary contact, the screen says "No primary contact to answer · fix in Guardians" and the status stays NOT_GIVEN. A change of primary contact keeps existing answers until the new primary contact answers.
 - **GV-R03 (Assumed, DL-182):** Recording WITHDRAWN takes effect at once; screens and exports that depend on the topic update the same day; already published material gets a takedown task (OQ-239).
 - **GV-R04 (Assumed, DL-181):** Restricted topics (counselling) show their status only to the named team and the Data Protection Lead; others see nothing, not even that a record exists.
 - **GV-R05 (Assumed, DL-183):** EACH_ACADEMIC_YEAR topics are re-asked at rollover (CL06) and old answers end at the year's end date (AC07).
@@ -340,7 +340,7 @@ ConsentRequested, ConsentRecorded, ConsentWithdrawn (dependent modules refresh l
 
 Existing: `gov.purpose.manage`, `gov.retention.manage`, `gov.notice.manage`, `gov.audit.view`, `gov.case.view_all`, `admissions.enrolment.transfer`. New, added to the [permission catalogue](../04-access/permission-catalogue.md): `gov.consent_topic.manage` · `gov.consent.view`, `gov.consent.record`, `gov.consent.request`, `gov.consent.view_restricted` · `student.transfer.request`, `student.transfer.approve`, `student.transfer.handover` · `gov.sharing.view`, `gov.sharing.record` · `gov.data_request.manage` · `gov.incident.report`, `gov.incident.manage` · `gov.legal_hold.manage`.
 
-## Decisions (DL-180 Confirmed; DL-181…DL-189 Assumed, awaiting Henry)
+## Decisions (DL-180…DL-184 Confirmed; DL-185…DL-189 Assumed, awaiting Henry)
 
 | ID | Decision | Why |
 |---|---|---|
@@ -348,7 +348,7 @@ Existing: `gov.purpose.manage`, `gov.retention.manage`, `gov.notice.manage`, `go
 | DL-181 | **Confirmed** (Henry, 5 Dec 2026, decision card "As proposed"). Consent is asked per topic: a brand-country catalogue linked to a purpose (PA07), with subject, who answers, standing or per event, yearly renewal and a restricted flag | Matches the three GIIS consents in the handbook (photos, events, counselling) and DL-44's structure |
 | DL-182 | **Confirmed** (Henry, 5 Dec 2026, decision card "As proposed"). No answer by the due date means not given; withdrawal works at once and keeps the record; newest answer counts, nothing is overwritten | Known for events (HB p.168); safe default for children's data (PDPC, DPDP) |
 | DL-183 | **Confirmed** (Henry, 5 Dec 2026, decision card "As proposed"). Asks go out through Communications; in v1 the campus office records answers with evidence; families answer in the Parent app later, writing the same record | v1 is the staff web app (DL-118); MyGIIS forms today |
-| DL-184 | **Assumed.** Any verified guardian may answer for a child; if guardians disagree, refusal wins; student self-consent age is a country setting left empty (OQ-236) | Same "deny wins" rule as access (DL-07); custody (OQ-11) and age rules are legal questions |
+| DL-184 | **Confirmed CHANGED** (Henry, 5 Dec 2026, decision card "Primary contact only"; proposed was "any verified guardian, refusal wins"). Only the guardian with contact priority 1 on a verified relationship answers for a child; other guardians' answers are not recorded; answers stay valid when the primary contact changes until the new one answers; student self-consent age is a country setting left empty (OQ-236) | One clear answerer per child, matching how schools already send forms to the primary contact; custody disputes stay with OQ-11 |
 | DL-185 | **Assumed.** A campus transfer (within a year) runs on one CAMPUS_TRANSFER case; both principals approve; GIIS SG checks dues and notice; type A is designed in full, types B–D stop at "Waiting for data sharing rules" | HB p.234–236; gsg-landscape § 5; OQ-07 blocks B–D |
 | DL-186 | **Assumed.** Each transfer has a handover list: profile, guardians, documents, enrolment history and consents move; marks, attendance summary and fee account stay as history the receiving campus can read; cases stay; Tier 3 items move only when the holder releases them | Keeps "a transfer is a record move" (Arch) without moving Tier 3 silently |
 | DL-187 | **Assumed.** Every disclosure outside the operating entity or data location writes a sharing record (transfers B–D, regulators, exam boards, insurers); authority stays empty until OQ-07 | Gives DL-44's sharing record an entity and a log the Data Protection Lead can show |

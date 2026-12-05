@@ -3,7 +3,7 @@
 | File | What it is | Upload? |
 |---|---|---|
 | `1-design-brief.md` | Design-ready digest of the Governance dictionary v0.1 (DL-180 Confirmed; DL-181…DL-189 Assumed, 5 Dec 2026) | Yes |
-| `2-sample-data.json` | GIIS Singapore, Fri 4 Dec 2026 09:30: consent topics, a Maths Olympiad consent request (8 students), Aarav Sharma's consent history with two guardians disagreeing, three transfers (type A in review, type C waiting, type A done), sharing log, data requests, incidents, legal holds | Yes |
+| `2-sample-data.json` | GIIS Singapore, Fri 4 Dec 2026 09:30: consent topics, a Maths Olympiad consent request (8 students), Aarav Sharma's consent history (primary contact withdrew photo consent), three transfers (type A in review, type C waiting, type A done), sharing log, data requests, incidents, legal holds | Yes |
 | `3-starter-prompts.md` | First prompt, follow-ups per screen, review checklist | No, paste from it |
 
 All people, answers, dates, cases and incidents are invented. Consent topics are GIIS handbook examples (HB p.157, p.168, p.201); the list per brand is OQ-235.

@@ -38,7 +38,7 @@
 ## 4. Rules a screen must show
 
 - No answer by the due date counts as no; those students are left out of the event (HB p.168, DL-182).
-- Any verified guardian may answer; if guardians disagree, refusal wins (DL-184). Unverified guardians can't answer.
+- Only the child's primary contact (contact priority 1, verified) answers (DL-184). Other guardians are shown but can't be picked in the record dialog.
 - Nothing is overwritten: history lists every answer; the newest counts. A read acknowledgement is not consent (DL-128).
 - In v1 the campus office records answers with evidence (form scan, email, MyGIIS); families answer in the Parent app later (DL-183).
 - Restricted topics (counselling) are invisible outside the counselling team and the Data Protection Lead (DL-181).
