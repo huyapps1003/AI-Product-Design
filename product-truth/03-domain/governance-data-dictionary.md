@@ -47,7 +47,7 @@ Henry chose this module on 5 Dec 2026 ("Governance: consent + transfers") and th
 | ID | Entity | Home | Status |
 |---|---|---|---|
 | GV01 | Consent Topic | Global | Structure Confirmed (DL-44 consent fields); entity Confirmed (DL-181); list Open (OQ-235) |
-| GV02 | Consent Request | Cell | Known need (HB p.168 per-event forms); model Assumed (DL-183) |
+| GV02 | Consent Request | Cell | Known need (HB p.168 per-event forms); model Confirmed (DL-183) |
 | GV03 | Consent Record | Cell | Structure Confirmed (DL-44: subject, given by, purpose, status, evidence, valid dates); rules Confirmed (DL-182, DL-184) |
 | GV04 | Campus Transfer | Cell | Known (HB p.234–236; Arch "a transfer is a record move"); model Assumed (DL-185) |
 | GV05 | Transfer Handover Item | Cell | Assumed (DL-186) |
@@ -93,7 +93,7 @@ Referenced, not redefined: Person, A14, A17, PA07, PA08, PA09 (admin platform); 
 | title, event_date, event_details | VARCHAR, DATE, TEXT | — | Y / C / N | T1 | Known need (HB p.168 "external competitions/events") | `event_date` required for PER_EVENT topics. |
 | audience_rule | JSON | — | Y | T1 | Confirmed pattern (DL-128) | Campus, programme offering, grade, class, house or a named student list (team selections, HB p.168). |
 | due_date | DATE | — | Y | T1 | Known (HB p.168 "by the due date") | After it, no answer counts as NOT_GIVEN. |
-| announcement_id | UUID | FK:CC12 | N | T1 | Assumed (DL-183) | The message families receive. |
+| announcement_id | UUID | FK:CC12 | N | T1 | Confirmed (DL-183) | The message families receive. |
 | request_status | ENUM | — | Y | T1 | Assumed | DRAFT, SENT, CLOSED, CANCELLED. |
 | counts | derived | — | — | T1 | Assumed | Given, refused, no answer, not required. Shown to the teacher in charge. |
 
@@ -111,13 +111,13 @@ Referenced, not redefined: Person, A14, A17, PA07, PA08, PA09 (admin platform); 
 | given_by_person_id | UUID | FK:Person | C | T2 | Confirmed (DL-44 "given by") | Guardian (verified ST05) or the student. Empty for NOT_GIVEN and NOT_REQUIRED. |
 | relationship_id | UUID | FK:ST05 | C | T2 | Assumed (DL-184) | The verified relationship used. |
 | consent_status | ENUM | — | Y | T1 | Confirmed values (DL-44, AP-10) plus NOT_GIVEN (DL-182) | GIVEN, REFUSED, WITHDRAWN, NOT_GIVEN (no answer by the due date), NOT_REQUIRED. |
-| channel | ENUM | — | C | T2 | Assumed (DL-183) | SIGNED_FORM, EMAIL, MYGIIS, PARENT_APP (later), VERBAL_NOTED, SYSTEM (NOT_GIVEN at due date). |
+| channel | ENUM | — | C | T2 | Confirmed (DL-183) | SIGNED_FORM, EMAIL, MYGIIS, PARENT_APP (later), VERBAL_NOTED, SYSTEM (NOT_GIVEN at due date). |
 | evidence_ref | UUID | — | C | T2 | Confirmed (DL-44 "evidence") | Scan or email in the document store. Required unless channel is PARENT_APP or SYSTEM. |
 | verification_method | VARCHAR(60) | — | N | T2 | Open (OQ-238) | India: reliable ID or DigiLocker (regulatory-context); empty elsewhere. |
 | notice_version | INTEGER | — | N | T1 | Assumed | Version of PA09 shown when answered. |
 | answered_at | TIMESTAMPTZ | — | C | T1 | Assumed | |
 | valid_from, valid_to | DATE | — | Y / N | T1 | Confirmed (DL-44 "valid dates") | `valid_to` = end of the academic year (AC07) for EACH_ACADEMIC_YEAR topics; event date for PER_EVENT. |
-| recorded_by_user_id | UUID | FK:A01 | Y | T1 | Assumed (DL-183) | Campus office in v1. |
+| recorded_by_user_id | UUID | FK:A01 | Y | T1 | Confirmed (DL-183) | Campus office in v1. |
 | superseded_by_id | UUID | FK:GV03 | N | T1 | Confirmed (DL-182) | A newer answer supersedes; nothing is overwritten. |
 
 The **current status** of a subject × topic is the newest non-superseded record whose dates cover today; with two guardians, REFUSED or WITHDRAWN from either wins (DL-184). No record = NOT_GIVEN.
@@ -347,7 +347,7 @@ Existing: `gov.purpose.manage`, `gov.retention.manage`, `gov.notice.manage`, `go
 | DL-180 | **Confirmed** (Henry, 5 Dec 2026, decision card "Full data governance"). Governance scope: consent topics, requests and records (OBJ-17); campus transfers with handover lists and sharing records (OBJ-18); data requests, data incidents and legal holds (OBJ-37, OBJ-38). Module `governance`, entities GV01–GV09, capability prefix `gov` (transfers `student`). Consent owner moves from Engagement to Governance | Henry chose this gap and the full width on 5 Dec 2026. Merged modules already point at OBJ-17 and OBJ-18; DPDP core duties (consent, rights, breach) start ≈ May 2027 |
 | DL-181 | **Confirmed** (Henry, 5 Dec 2026, decision card "As proposed"). Consent is asked per topic: a brand-country catalogue linked to a purpose (PA07), with subject, who answers, standing or per event, yearly renewal and a restricted flag | Matches the three GIIS consents in the handbook (photos, events, counselling) and DL-44's structure |
 | DL-182 | **Confirmed** (Henry, 5 Dec 2026, decision card "As proposed"). No answer by the due date means not given; withdrawal works at once and keeps the record; newest answer counts, nothing is overwritten | Known for events (HB p.168); safe default for children's data (PDPC, DPDP) |
-| DL-183 | **Assumed.** Asks go out through Communications; in v1 the campus office records answers with evidence; families answer in the Parent app later, writing the same record | v1 is the staff web app (DL-118); MyGIIS forms today |
+| DL-183 | **Confirmed** (Henry, 5 Dec 2026, decision card "As proposed"). Asks go out through Communications; in v1 the campus office records answers with evidence; families answer in the Parent app later, writing the same record | v1 is the staff web app (DL-118); MyGIIS forms today |
 | DL-184 | **Assumed.** Any verified guardian may answer for a child; if guardians disagree, refusal wins; student self-consent age is a country setting left empty (OQ-236) | Same "deny wins" rule as access (DL-07); custody (OQ-11) and age rules are legal questions |
 | DL-185 | **Assumed.** A campus transfer (within a year) runs on one CAMPUS_TRANSFER case; both principals approve; GIIS SG checks dues and notice; type A is designed in full, types B–D stop at "Waiting for data sharing rules" | HB p.234–236; gsg-landscape § 5; OQ-07 blocks B–D |
 | DL-186 | **Assumed.** Each transfer has a handover list: profile, guardians, documents, enrolment history and consents move; marks, attendance summary and fee account stay as history the receiving campus can read; cases stay; Tier 3 items move only when the holder releases them | Keeps "a transfer is a record move" (Arch) without moving Tier 3 silently |
