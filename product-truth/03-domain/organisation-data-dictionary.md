@@ -77,6 +77,7 @@ Group has no profile entity: there is one GROUP node, GSG (Known, DL-22). Region
 | display_name | VARCHAR(180) | — | Y | T1 | Known (footprint); Open (OQ-56) | e.g. "Global Indian International School". |
 | legal_name | VARCHAR(240) | — | N | T1 | Open (OQ-56) | Not the operating entity; a brand may span several entities (OR07). |
 | brand_assets_ref | VARCHAR(512) | — | N | T1 | Open (OQ-26) | Logo and colours; how brand shows in shared shells is open. |
+| website_url | VARCHAR(512) | — | N | T1 | Confirmed (DL-214) | Public brand website. |
 
 ### OR03 — Brand-country
 
@@ -103,11 +104,16 @@ Group has no profile entity: there is one GROUP node, GSG (Known, DL-22). Region
 | campus_name | VARCHAR(180) | — | Y | T1 | Known (footprint) | Names repeat across brands ("Whitefield"); always show with brand. |
 | brand_country_id | UUID | FK:OR03 | Y | T1 | Confirmed (DL-40) | Replaces E06 `organization_id` as the parent. Brand and country derive from it. |
 | city | VARCHAR(120) | — | Y | T1 | Known (footprint) | |
-| address_ref | UUID | — | N | T1 | Open (OQ-52) | Whether campuses of different brands share a site is open. |
+| address | JSON | — | Y | T1 | Confirmed (DL-214) | Public structured address: `lines[]`, `postal_code`, `city`, `region`, `country_code`. Printed on invoices, letters, certificates and report cards. Campuses sharing a site repeat it (OQ-52). |
+| main_phone | VARCHAR(32) | — | Y | T1 | Confirmed (DL-214) | E.164. Public office number. |
+| main_email | VARCHAR(254) | — | Y | T1 | Confirmed (DL-214) | Public office email. |
+| website_url | VARCHAR(512) | — | N | T1 | Confirmed (DL-214) | Campus page; falls back to the brand's `website_url`. |
 | time_zone | VARCHAR(64) | — | Y | T1 | Known (E06) | IANA, e.g. Asia/Singapore. |
 | stages_served | ENUM[] | — | N | T1 | Known (footprint labels, e.g. preschool, primary) | Descriptive only; not Segments (OR05) and not a transfer rule (DL-54). |
 | campus_status | ENUM | — | Y | T1 | Known ACTIVE, INACTIVE (E06); extended Confirmed (DL-50) | See enums. Whether unlisted campuses still operate: OQ-57. |
 | first_release | BOOLEAN | — | N | T1 | Open (OQ-05, OQ-32) | Not shown in designs until answered. |
+
+**Campus head is never stored (DL-214, Confirmed).** Screens, letters and report cards show the person holding `CAMPUS_LEADER` at the campus on the document date (role catalogue; A05/A07), so a new Principal appears without editing the campus.
 
 ### OR05 — Campus segment
 
