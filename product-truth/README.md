@@ -38,6 +38,7 @@ product-truth/
 │   ├── tenancy-and-scope.md      Group › Brand › Brand-country › Campus tree
 │   ├── variation-catalogue.md    MC-01…MC-15: what varies, and coverage
 │   ├── student-directory-data-dictionary.md  the one student dictionary: students, enrolments, guardians (ST01–ST11)
+│   ├── core-dataset.md            overview: schools, campuses, people across dictionaries (DL-211…DL-219)
 │   ├── organisation-data-dictionary.md  scope tree, data locations, legal entities, settings (OR01–OR09)
 │   ├── admissions-data-dictionary.md  enquiry to enrolment handoff (AD01–AD10)
 │   ├── classes-data-dictionary.md  classes, class plan, placement, houses, year-end rollover (CL01–CL07)
@@ -88,6 +89,7 @@ product-truth/
 | 03-domain | [tenancy-and-scope.md](./03-domain/tenancy-and-scope.md) | Scope tree with Brand and Brand-country, legal entity beside it, what each level owns | Confirmed (DL-40, DL-41) / Open |
 | 03-domain | [variation-catalogue.md](./03-domain/variation-catalogue.md) | MC-01…MC-15 mapped to product truth | Known |
 | 03-domain | [student-directory-data-dictionary.md](./03-domain/student-directory-data-dictionary.md) | The one student dictionary (merged with v1.0, 9 Nov 2026): student, enrolment, guardian, documents, identifiers; field tiers and visibility | Proposed / Assumed (DL-23…DL-27) / Confirmed (DL-28…DL-31) |
+| 03-domain | [core-dataset.md](./03-domain/core-dataset.md) | Overview of the core platform dataset: brand, legal entity, campus, Person, account and Student/Guardian/Employee profiles; where each lives, gaps, inconsistencies, proposals | Proposed (DL-211…DL-219 Assumed) |
 | 03-domain | [organisation-data-dictionary.md](./03-domain/organisation-data-dictionary.md) | Scope tree nodes, brands, brand-countries, campuses, segments, data locations, legal entities, campus operators, inherited settings | Proposed / Confirmed (DL-39…DL-41) / Assumed (DL-47…DL-50) |
 | 03-domain | [admissions-data-dictionary.md](./03-domain/admissions-data-dictionary.md) | Admissions pipeline: enquiry, application, documents, assessment, capacity, offer, contract, admission fees, Student Pass/MOE case, enrolment handoff | Proposed / Assumed (DL-56…DL-61) |
 | 03-domain | [classes-data-dictionary.md](./03-domain/classes-data-dictionary.md) | Classes: class per campus × offering × grade × year, class plan (seat limit source), class teacher, placement and class moves, houses, year-end rollover | Proposed / Confirmed (DL-70…DL-76) |
