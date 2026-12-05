@@ -46,7 +46,7 @@ Henry chose this module on 5 Dec 2026 ("Governance: consent + transfers") and th
 
 | ID | Entity | Home | Status |
 |---|---|---|---|
-| GV01 | Consent Topic | Global | Structure Confirmed (DL-44 consent fields); entity Assumed (DL-181); list Open (OQ-235) |
+| GV01 | Consent Topic | Global | Structure Confirmed (DL-44 consent fields); entity Confirmed (DL-181); list Open (OQ-235) |
 | GV02 | Consent Request | Cell | Known need (HB p.168 per-event forms); model Assumed (DL-183) |
 | GV03 | Consent Record | Cell | Structure Confirmed (DL-44: subject, given by, purpose, status, evidence, valid dates); rules Assumed (DL-182, DL-184) |
 | GV04 | Campus Transfer | Cell | Known (HB p.234–236; Arch "a transfer is a record move"); model Assumed (DL-185) |
@@ -73,10 +73,10 @@ Referenced, not redefined: Person, A14, A17, PA07, PA08, PA09 (admin platform); 
 | label, family_text_ref | VARCHAR(120), UUID | — | Y | T1 | Assumed | Plain wording shown to families; languages OQ-25. |
 | subject_type | ENUM | — | Y | T1 | Assumed | STUDENT, GUARDIAN, STAFF. |
 | answered_by | ENUM | — | Y | T1 | Assumed (DL-184); student age rule Open (OQ-236) | GUARDIAN, GUARDIAN_OR_STUDENT_FROM_AGE (age from country setting `governance.student_consent_age`, empty until OQ-236), SELF (adults). |
-| consent_mode | ENUM | — | Y | T1 | Assumed (DL-181) | STANDING (valid until `valid_to` or withdrawn), PER_EVENT (one GV02 request per event). |
+| consent_mode | ENUM | — | Y | T1 | Confirmed (DL-181) | STANDING (valid until `valid_to` or withdrawn), PER_EVENT (one GV02 request per event). |
 | renews | ENUM | — | Y | T1 | Assumed; Open (OQ-237) | NEVER, EACH_ACADEMIC_YEAR. Standing topics renewing each year are re-asked at rollover. |
 | default_without_answer | ENUM | — | Y | T1 | Known for events (HB p.168); Assumed for others (DL-182) | Always NOT_GIVEN in v1. Field kept so counsel can mark a topic NOT_REQUIRED. |
-| restricted | BOOLEAN | — | Y | T1 | Assumed (DL-181) | True for COUNSELLING_SESSIONS: records visible only to the named team (Wellbeing, later) and the Data Protection Lead. |
+| restricted | BOOLEAN | — | Y | T1 | Confirmed (DL-181) | True for COUNSELLING_SESSIONS: records visible only to the named team (Wellbeing, later) and the Data Protection Lead. |
 | evidence_required | ENUM[] | — | Y | T1 | Assumed; DPDP method Open (OQ-238) | SIGNED_FORM, EMAIL, PARENT_APP, MYGIIS, VERBAL_NOTED. India topics need a verifiable method (regulatory-context). |
 | notice_id | UUID | FK:PA09 | N | T1 | Assumed | The notice the family is pointed to. |
 | topic_status | ENUM | — | Y | T1 | Assumed | DRAFT, ACTIVE, RETIRED. Activating needs the brand-country Data Protection Lead (DL-176). |
@@ -242,7 +242,7 @@ Default handling (DL-186): PROFILE, GUARDIANS_CONTACTS, DOCUMENTS, ENROLMENT_HIS
 | Parent | Child | Cardinality | FK | Meaning | Status |
 |---|---|---|---|---|---|
 | PA07 | GV01 | 1 → 0..N | purpose_code | Topics serve a purpose | Confirmed (DL-44) |
-| OR03 | GV01 | 1 → 0..N | brand_country_node_id | Topics per brand-country | Assumed (DL-181) |
+| OR03 | GV01 | 1 → 0..N | brand_country_node_id | Topics per brand-country | Confirmed (DL-181) |
 | GV01 | GV02 | 1 → 0..N | consent_topic_id | Per-event asks | Assumed |
 | GV01 | GV03 | 1 → 0..N | consent_topic_id | Answers | Confirmed (DL-44) |
 | GV02 | GV03 | 1 → 0..N | consent_request_id | One answer per child per request | Assumed |
@@ -345,7 +345,7 @@ Existing: `gov.purpose.manage`, `gov.retention.manage`, `gov.notice.manage`, `go
 | ID | Decision | Why |
 |---|---|---|
 | DL-180 | **Confirmed** (Henry, 5 Dec 2026, decision card "Full data governance"). Governance scope: consent topics, requests and records (OBJ-17); campus transfers with handover lists and sharing records (OBJ-18); data requests, data incidents and legal holds (OBJ-37, OBJ-38). Module `governance`, entities GV01–GV09, capability prefix `gov` (transfers `student`). Consent owner moves from Engagement to Governance | Henry chose this gap and the full width on 5 Dec 2026. Merged modules already point at OBJ-17 and OBJ-18; DPDP core duties (consent, rights, breach) start ≈ May 2027 |
-| DL-181 | **Assumed.** Consent is asked per topic: a brand-country catalogue linked to a purpose (PA07), with subject, who answers, standing or per event, yearly renewal and a restricted flag | Matches the three GIIS consents in the handbook (photos, events, counselling) and DL-44's structure |
+| DL-181 | **Confirmed** (Henry, 5 Dec 2026, decision card "As proposed"). Consent is asked per topic: a brand-country catalogue linked to a purpose (PA07), with subject, who answers, standing or per event, yearly renewal and a restricted flag | Matches the three GIIS consents in the handbook (photos, events, counselling) and DL-44's structure |
 | DL-182 | **Assumed.** No answer by the due date means not given; withdrawal works at once and keeps the record; newest answer counts, nothing is overwritten | Known for events (HB p.168); safe default for children's data (PDPC, DPDP) |
 | DL-183 | **Assumed.** Asks go out through Communications; in v1 the campus office records answers with evidence; families answer in the Parent app later, writing the same record | v1 is the staff web app (DL-118); MyGIIS forms today |
 | DL-184 | **Assumed.** Any verified guardian may answer for a child; if guardians disagree, refusal wins; student self-consent age is a country setting left empty (OQ-236) | Same "deny wins" rule as access (DL-07); custody (OQ-11) and age rules are legal questions |
