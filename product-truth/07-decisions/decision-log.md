@@ -208,7 +208,7 @@ The "Linked" column uses the old flat file numbers: `00` = admin-platform brief,
 | DL-194 | The Admin Platform dictionary is the home of Person (first defined there in PR #30); module `FK:Person` fields point at it | **Confirmed** (Henry, 28 Nov 2026) | OQ-234; admin platform dictionary |
 | DL-211 | Core dataset overview (`03-domain/core-dataset.md`) maps schools, campuses and people; entities keep their home dictionaries | **Confirmed** (Henry, 5 Dec 2026) | core-dataset; DL-43, DL-194 |
 | DL-212 | "School" is a plain word, not a data level: screens name Brand, Campus or Operating entity; no School level in the tree | **Confirmed** (Henry, 5 Dec 2026) | core-dataset G1; DL-40, DL-49; OQ-266 |
-| DL-213 | Tree profiles get named keys equal to the node ID: `brand_id` (OR02), `brand_country_id` (OR03), `segment_id` (OR05); `brand_country_node_id` renamed | Assumed | core-dataset I1; DL-48, DL-193 |
+| DL-213 | Tree profiles get named keys equal to the node ID: `brand_id` (OR02), `brand_country_id` (OR03), `segment_id` (OR05); `brand_country_node_id` renamed | **Confirmed** (Henry, 5 Dec 2026) | core-dataset I1; DL-48, DL-193 |
 | DL-214 | Campus contact card on OR04 (address, phone, email, website; Tier 1); campus head shown from `CAMPUS_LEADER`, never typed; brand website | Assumed | core-dataset G2; OQ-52 |
 | DL-215 | Registrations as records (new OR10): government, board, tax and company registrations held by a campus or legal entity; AC06 `accreditation_ref` → OR10 | Assumed | core-dataset G3; OQ-124, OQ-265 |
 | DL-216 | Legal entity roles (operator, employer, invoice issuer, platform) come from links; `entity_type` → `is_partner`; office staff's operating entity = employer | Assumed | core-dataset G4, I2; DL-41, OQ-03 |

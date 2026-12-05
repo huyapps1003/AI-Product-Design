@@ -461,7 +461,7 @@ Parent path link (Confirmed, DL-18, DL-37): `family_access_id`, `guardian_person
 | Attribute | Type | Key | Req. | Tier | Status | Validation / meaning |
 |---|---|---|:---:|---|---|---|
 | notice_id | UUID | PK | Y | T1 | Assumed | One row per version. |
-| brand_country_node_id | UUID | FK:OR03 | Y | T1 | Assumed; per operating entity instead: Open (OQ-202) | |
+| brand_country_id | UUID | FK:OR03 | Y | T1 | Assumed; per operating entity instead: Open (OQ-202) | |
 | audience | ENUM | — | Y | T1 | Assumed | STAFF, GUARDIAN, STUDENT, CANDIDATE. |
 | version, published_at | INTEGER, TIMESTAMPTZ | — | Y / C | T1 | Assumed | |
 | controller_text | VARCHAR(240) | — | Y | T1 | Open (OQ-06) | Always "[data controller — OQ-06]" until answered (AP-09). |

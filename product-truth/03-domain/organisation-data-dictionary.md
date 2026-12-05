@@ -72,7 +72,7 @@ Group has no profile entity: there is one GROUP node, GSG (Known, DL-22). Region
 
 | Attribute | Type | Key | Req. | Tier | Status | Validation / meaning |
 |---|---|---|:---:|---|---|---|
-| scope_node_id | UUID | PK, FK:OR01 | Y | T1 | Confirmed (DL-48) | node_type = BRAND. |
+| brand_id | UUID | PK, FK:OR01 | Y | T1 | Confirmed (DL-48, DL-213) | Equals the brand's `scope_node_id`, as `campus_id` does for a campus. Fields pointing at a brand are named `brand_id` (DL-193). node_type = BRAND. |
 | brand_code | VARCHAR(16) | UK | Y | T1 | Placeholder (OQ-55) | Footprint uses GIIS, OWIS, WIT, HIS, VIK, GLE, HH, REG, DWI, EAS, CISM, DOM as working codes. |
 | display_name | VARCHAR(180) | — | Y | T1 | Known (footprint); Open (OQ-56) | e.g. "Global Indian International School". |
 | legal_name | VARCHAR(240) | — | N | T1 | Open (OQ-56) | Not the operating entity; a brand may span several entities (OR07). |
@@ -84,7 +84,7 @@ Group has no profile entity: there is one GROUP node, GSG (Known, DL-22). Region
 
 | Attribute | Type | Key | Req. | Tier | Status | Validation / meaning |
 |---|---|---|:---:|---|---|---|
-| scope_node_id | UUID | PK, FK:OR01 | Y | T1 | Confirmed (DL-48) | node_type = BRAND_COUNTRY. |
+| brand_country_id | UUID | PK, FK:OR01 | Y | T1 | Confirmed (DL-48, DL-213) | Equals the node's `scope_node_id`. Fields pointing at a brand-country are named `brand_country_id`. node_type = BRAND_COUNTRY. |
 | country_code | CHAR(2) | UK with brand | Y | T1 | Confirmed (DL-40) | ISO 3166-1 alpha-2. One node per brand and country. UK campuses use `GB`. |
 | data_region_id | UUID | FK:OR06 | Y | T1 | Confirmed (DL-39, DL-40) | Derived from country_code; never chosen per campus. |
 | regulator_pack_code | VARCHAR(32) | — | C | T1 | Known for SG, IN (regulatory-context); others Open (OQ-22) | Shown as pending outside SG and IN. |
@@ -98,10 +98,10 @@ Group has no profile entity: there is one GROUP node, GSG (Known, DL-22). Region
 
 | Attribute | Type | Key | Req. | Tier | Status | Validation / meaning |
 |---|---|---|:---:|---|---|---|
-| campus_id | UUID | PK | Y | T1 | Known (ED E06) | Globally stable. Equals the campus `scope_node_id` (DL-48). |
+| campus_id | UUID | PK, FK:OR01 | Y | T1 | Known (ED E06) | Globally stable. Equals the campus `scope_node_id` (DL-48); the pattern for every tree profile (DL-213). |
 | campus_code | VARCHAR(64) | UK | Y | T1 | Known field (E06); standard Open (OQ-55) | Sample codes (SG-PGL, IN-NOI…) are placeholders. |
 | campus_name | VARCHAR(180) | — | Y | T1 | Known (footprint) | Names repeat across brands ("Whitefield"); always show with brand. |
-| brand_country_node_id | UUID | FK:OR03 | Y | T1 | Confirmed (DL-40) | Replaces E06 `organization_id` as the parent. Brand and country derive from it. |
+| brand_country_id | UUID | FK:OR03 | Y | T1 | Confirmed (DL-40) | Replaces E06 `organization_id` as the parent. Brand and country derive from it. |
 | city | VARCHAR(120) | — | Y | T1 | Known (footprint) | |
 | address_ref | UUID | — | N | T1 | Open (OQ-52) | Whether campuses of different brands share a site is open. |
 | time_zone | VARCHAR(64) | — | Y | T1 | Known (E06) | IANA, e.g. Asia/Singapore. |
@@ -115,7 +115,7 @@ Group has no profile entity: there is one GROUP node, GSG (Known, DL-22). Region
 
 | Attribute | Type | Key | Req. | Tier | Status | Validation / meaning |
 |---|---|---|:---:|---|---|---|
-| scope_node_id | UUID | PK, FK:OR01 | Y | T1 | Confirmed (DL-48) | node_type = SEGMENT. Not a grant level (DL-40 grants stop at Campus); used for settings and data scope. |
+| segment_id | UUID | PK, FK:OR01 | Y | T1 | Confirmed (DL-48, DL-213) | Equals the node's `scope_node_id`. node_type = SEGMENT. Not a grant level (DL-40 grants stop at Campus); used for settings and data scope. |
 | segment_code | VARCHAR(32) | UK with campus | Y | T1 | Known values for GIIS Noida (Pre-Primary, Primary, Middle, Higher; Noida Almanac) | Other campuses' lists: OQ-20. Never "Section" (DL-29). |
 | display_name | VARCHAR(80) | — | Y | T1 | Known (Noida Almanac) | |
 | grade_range | VARCHAR(64) | — | N | T1 | Open (OQ-51) | Grade levels come from the programme pack (AC02, OBJ-25). |
@@ -180,7 +180,7 @@ Controller, fiduciary or processor roles are **not** attributes here; they belon
 |---|---|---|---|---|---|
 | OR01 GROUP | OR02 | 1 → 1..N | parent_scope_node_id | GSG has 12 listed brands | Known |
 | OR02 | OR03 | 1 → 1..N | parent_scope_node_id | GIIS has 5 brand-countries, Witty 1 | Known (footprint) |
-| OR03 | OR04 | 1 → 1..N | brand_country_node_id | 62 listed campuses across 21 nodes | Known (footprint) |
+| OR03 | OR04 | 1 → 1..N | brand_country_id | 62 listed campuses across 21 nodes | Known (footprint) |
 | OR04 | OR05 | 1 → 0..N | parent_scope_node_id | Segments per campus | Known for Noida only |
 | OR06 | OR03 | 1 → 0..N | data_region_id | Several brands share one country's region (e.g. GIIS, OWIS, Heath House in SG) | Confirmed (DL-40) |
 | OR04 | OR08 | 1 → 1..N over time | campus_id | One OPERATOR at a time; history kept | Confirmed (DL-41) |

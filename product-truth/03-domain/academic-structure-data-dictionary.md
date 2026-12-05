@@ -128,7 +128,7 @@ ST02, ST03, AD02, CL01, FB02, FB04, AS02, AS06, AT01 and AT08 are referenced, no
 | Attribute | Type | Key | Req. | Tier | Status | Validation / meaning |
 |---|---|---|:---:|---|---|---|
 | year_template_id | UUID | PK | Y | T1 | Confirmed (DL-96) | |
-| brand_country_node_id | UUID | FK:OR03 | Y | T1 | Confirmed (DL-96) | |
+| brand_country_id | UUID | FK:OR03 | Y | T1 | Confirmed (DL-96) | |
 | pack_id | UUID | FK:AC01 | Y | T1 | Confirmed (DL-96) | Brand-country version. |
 | year_label | VARCHAR(16) | UK with node + pack | Y | T1 | Known style ("AY 2026-27" in samples; OWIS calendar year "AY 2026") | |
 | start_date / end_date | DATE | — | Y | T1 | Known for GIIS SG (Holiday Schedule 2026-27: 6 Apr 2026 – 19 Mar 2027; IB DP from 13 Jul 2026, HB p.109) | |

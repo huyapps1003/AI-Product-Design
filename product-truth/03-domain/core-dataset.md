@@ -1,6 +1,6 @@
 # Global Campus OS — Core platform dataset: schools, campuses, people v0.1
 
-**Status:** Proposed, 5 Dec 2026. DL-211, DL-212 Confirmed by Henry 5 Dec 2026; DL-213…DL-219 Assumed (cards to Henry one by one); OQ-265…OQ-268 Open · **Owner:** Henry
+**Status:** Proposed, 5 Dec 2026. DL-211…DL-213 Confirmed by Henry 5 Dec 2026; DL-214…DL-219 Assumed (cards to Henry one by one); OQ-265…OQ-268 Open · **Owner:** Henry
 **Cites:** [organisation dictionary](./organisation-data-dictionary.md) OR01–OR09 · [admin platform dictionary](./admin-platform-data-dictionary.md) Person, A01, A02 · [student directory](./student-directory-data-dictionary.md) ST01, ST02, ST04, ST05, ST08 · [staff & HR dictionary](./staff-hr-data-dictionary.md) E01, E02, E05, E07 · [academic structure](./academic-structure-data-dictionary.md) AC06 · [fees & billing](./fees-billing-data-dictionary.md) FB05, invoice issuer · [architecture.md](./architecture.md) AR-01…AR-04 · [CONVENTIONS](../CONVENTIONS.md) key columns · DL-22, DL-26, DL-29, DL-39…DL-42, DL-47…DL-50, DL-54, DL-55, DL-58, DL-64, DL-148, DL-149, DL-159, DL-164, DL-169, DL-193, DL-194 · OQ-02, OQ-03, OQ-06, OQ-37, OQ-55…OQ-59, OQ-124, OQ-167, OQ-195
 **Tóm tắt (VI):** Một trang tổng hợp "dữ liệu lõi" của nền tảng: trường (brand, pháp nhân), campus và con người (Person, tài khoản, hồ sơ học sinh / phụ huynh / nhân viên). Trang này không định nghĩa lại thực thể nào; nó chỉ ra mỗi thứ nằm ở từ điển nào, các khoảng trống và chỗ chưa nhất quán, và đề xuất DL-211…DL-219 để chốt.
 
@@ -105,7 +105,7 @@ She signs in once, switches between Staff and Parent, and a grant at GIIS Singap
 
 The tree stays Group › Brand › Brand-country › Campus › Segment (DL-40); no "School" level is added. Stage campuses of one school (Harrods Phnom Penh) stay separate campuses (DL-49). Glossary gains a "School (plain word)" entry pointing at the three. Whether any regulator registers several campuses as one school is OQ-266. *Rejected:* a School level between Brand-country and Campus (only Harrods needs it today, and it would add a grant level).
 
-**DL-213 — Each tree profile has its own named key.** Following DL-48 (`campus_id` = node ID) and DL-193 (key column = target key name): OR02 key `brand_id`, OR03 key `brand_country_id`, OR05 key `segment_id`, each equal to its `scope_node_id`. The five `brand_country_node_id` fields become `brand_country_id`. Fields that may point at any level (grants, settings, departments) keep `scope_node_id` FK:OR01. Mechanical; no meaning changes.
+**DL-213 — Each tree profile has its own named key (Confirmed, Henry 5 Dec 2026).** Following DL-48 (`campus_id` = node ID) and DL-193 (key column = target key name): OR02 key `brand_id`, OR03 key `brand_country_id`, OR05 key `segment_id`, each equal to its `scope_node_id`. The five `brand_country_node_id` fields become `brand_country_id`. Fields that may point at any level (grants, settings, departments) keep `scope_node_id` FK:OR01. Mechanical; no meaning changes.
 
 **DL-214 — Campus contact card.** OR04 gains a public contact card, all Tier 1: `address` (structured: lines, postal code, city, region, country), `main_phone`, `main_email`, `website_url`. Campus head is **never typed**: screens show the Principal: the person holding `CAMPUS_LEADER` at the campus (role catalogue). Brand gains `website_url`. Shared sites (OQ-52) simply repeat the address. Values per campus: Known from GSG public pages where listed, otherwise placeholders.
 
@@ -167,7 +167,7 @@ AC06 `accreditation_ref` becomes `registration_id` FK:OR10; OR07 `registration_n
 | DL | Files |
 |---|---|
 | DL-212 | glossary (School), organisation dictionary § Modeling boundaries — **done** |
-| DL-213 | organisation OR02, OR03, OR05 keys; `brand_country_node_id` → `brand_country_id` in every dictionary; samples |
+| DL-213 | organisation OR02, OR03, OR05 keys; `brand_country_node_id` → `brand_country_id` in every dictionary, organisation screen; CONVENTIONS — **done** |
 | DL-214 | organisation OR04, OR02; organisation sample |
 | DL-215 | organisation new OR10; academic structure AC06; OBJ-13, OBJ-14 cards |
 | DL-216 | organisation OR07, OR08; staff & HR E02; fees invoice note; OBJ-14 |

@@ -41,6 +41,8 @@ Architecture v1 and the Employee Data Dictionary v1 are both marked *Proposed*. 
 
 **Key columns (DL-193).** A key column carries the name of the key it points at, with an optional role prefix: `grade_level_id`, `offered_grade_level_id`, `programme_offering_id`, `pack_subject_id`, never `grade_id`, `offering_id` or `subject_id`. Its Key cell names the entity ID (`FK:AC02`), not a word such as `FK:Grade`.
 
+**Tree keys (DL-213).** Each tree profile has a named key equal to its scope node ID: `brand_id` (OR02), `brand_country_id` (OR03), `campus_id` (OR04), `segment_id` (OR05). A field that points at one level uses that name; a field that may point at any level uses `scope_node_id` FK:OR01.
+
 "Decision D01" (Data Dictionary open decision) is not "entity D01" (academic role allocation); DL-12 records the proposed rename.
 
 ## 4. File header
