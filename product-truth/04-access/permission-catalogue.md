@@ -53,6 +53,12 @@ Codes follow `module.object.action` (DL-53; new capabilities reviewed by the reg
 | `ga.operator_session.request`, `ga.operator_session.approve`, `ga.operator_session.break_glass` | CREATE, APPROVE, MANAGE | OBJ-35 | New (DL-52, DL-175; break-glass GSG security, OQ-207) |
 | `gov.review_cycle.manage` | MANAGE | OBJ-36 | New (DL-174) |
 | `gov.purpose.manage`, `gov.retention.manage`, `gov.notice.manage` | MANAGE | OBJ-34 | New (DL-176; retention activated by the country's Data Protection Lead) |
+| `gov.consent_topic.manage` | MANAGE | OBJ-17 | New (DL-181; brand-country Data Protection Lead activates) |
+| `gov.consent.view`, `gov.consent.record`, `gov.consent.request`, `gov.consent.view_restricted` | VIEW, CREATE, CREATE, VIEW | OBJ-17 | New (DL-182…DL-184; view = status chip for own class or event; record = campus office in v1; restricted = counselling team) |
+| `student.transfer.request`, `student.transfer.approve`, `student.transfer.handover` | CREATE, APPROVE, APPROVE | OBJ-18 | New (DL-185, DL-186; both principals approve, HB p.235; Tier 3 holder releases handover items) |
+| `gov.sharing.view`, `gov.sharing.record` | VIEW, CREATE | OBJ-18 | New (DL-187) |
+| `gov.data_request.manage` | MANAGE | OBJ-37 | New (DL-188; Data Protection Lead) |
+| `gov.incident.report`, `gov.incident.manage`, `gov.legal_hold.manage` | CREATE, MANAGE, MANAGE | OBJ-38 | New (DL-189; any staff member reports) |
 | `student.profile.view`, `student.profile.view_confidential`, `student.profile.edit` | VIEW, UPDATE | OBJ-02 | New |
 | `student.address.view` | VIEW | OBJ-02 | New |
 | `student.identity.reveal` | VIEW | OBJ-02 (T3) | New |

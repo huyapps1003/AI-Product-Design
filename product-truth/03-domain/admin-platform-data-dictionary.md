@@ -24,7 +24,7 @@ Proposed on a decision card on 28 Nov 2026 (recommended "Setup, access and data 
 | Access: module catalogue, capabilities, access roles, templates, grants, memberships, role assignments, data scope, record ACL, delegation, Tier 3 type grants, family access (home of Employee DD A01–A17, R01–R03; F01 refined) | Capability lists per module (each module dictionary adds rows to the [permission catalogue](../04-access/permission-catalogue.md), DL-33) |
 | GSG support access: operator sessions and break-glass (new A18) | Platform security operations, infrastructure, incident response tooling |
 | Access reviews: termly attestation cycles that open one Case per campus | The Case engine, deadlines and notifications (Cases & Communications CC01–CC09) |
-| Data protection settings: purpose catalogue, retention rules, privacy notices, data protection contacts | Consent records and data-sharing records for transfers (OBJ-17, OBJ-18; Governance, later); who the controller is (OQ-06) |
+| Data protection settings: purpose catalogue, retention rules, privacy notices, data protection contacts | Consent records and data-sharing records for transfers (OBJ-17, OBJ-18; [governance dictionary](./governance-data-dictionary.md), DL-180); who the controller is (OQ-06) |
 | Audit event (A14) as the record every change writes | Audit storage and search engine (Platform services) |
 
 ## Modeling boundaries

@@ -19,7 +19,7 @@ Approved by Henry, 22 Nov 2026 (decision card "Cases + complaints + messaging"):
 | One Case engine (OBJ-10): case types, brand-country case policies, status, assignee, deadline clock in working days, escalation steps, approvals, timeline, documents | The detail each module keeps on its own record: refund amount (FB14), leave dates (AT06), appeal marks (AS11), Student Pass data (ST09) |
 | Complaints, compliments and suggestions from parents, students, staff and the public, with the GIIS SG 2 / 7 / 14 / 21 working-day ladder and the external CPE referral | Child protection, counselling and discipline cases (Wellbeing and Conduct, later dictionaries; they will use this engine as RESTRICTED types) |
 | Staff ↔ guardian conversations about a student (replaces MyGIIS Messaging, HB p.34) | Staff grievances and HR cases (Staff and HR) |
-| Announcements to a campus, programme, grade, class or house, with optional acknowledgement | PTM booking, surveys and consent forms (later; consent is OBJ-17, Governance) |
+| Announcements to a campus, programme, grade, class or house, with optional acknowledgement | PTM booking, surveys and consent forms (consent records are OBJ-17 in the [governance dictionary](./governance-data-dictionary.md); Communications sends the asks, DL-183) |
 | One notification service for every module: templates per brand-country and language, channels, guardian preferences, delivery log | SMS, email, WhatsApp and push provider setup (Integrations) |
 | Working-day calendar used by every case deadline | School days for attendance (AT01, AT02) and the campus calendar engine (later) |
 
@@ -350,6 +350,7 @@ GIIS SG values recorded in the sample (all from the handbook): complaint 2/7/14/
 | OR05 operator handover | CAMPUS_OPERATOR_HANDOVER | Group (owner OQ-58) | Open | DL-50 |
 | Access request and reviews | ACCESS_REQUEST, ONBOARDING_ACCESS, AFFILIATION_REVIEW, EXIT_REVIEW, CAMPUS_ATTESTATION | Per DL-08; Tier 3 type grant: Campus Leader (DL-69) | Not set (DL-08 names SLA timers, no values) | DL-08, DL-69 |
 | Staff (proposed with the [staff & HR dictionary](./staff-hr-data-dictionary.md)) | STAFF_CONCERN (RESTRICTED: Designated Person for Child Protection, Principal, named HR, the line manager unless conflicted (DL-163); never the staff member named), STAFF_COMPLIANCE (HR) | HR; Principal | Not set (OQ-184, OQ-190) | DL-158, DL-163, HB p.210–213 |
+| Governance (proposed with the [governance dictionary](./governance-data-dictionary.md)) | DATA_REQUEST, DATA_INCIDENT (family GOVERNANCE, RESTRICTED) | Brand-country Data Protection Lead (DL-176) | Open (OQ-243; IN breach report 72 h, regulatory-context) | DL-188, DL-189 |
 
 AS11 result appeals keep their own status and deadline in Assessment (DL-91) and have no `case_id`; whether they should also run on a Case is OQ-141.
 

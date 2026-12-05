@@ -377,6 +377,27 @@ Added 28 Nov 2026 with the [admin platform dictionary](../03-domain/admin-platfo
 | OQ-209 | How will parents and students sign in (email or phone one-time code, MyGIIS migration, brand identity provider)? | Parent and Student apps (later, DL-118); account model must not block it | DL-42, DL-118; OQ-28 | A01, A02, PA05 | Henry, GIIS IT | Open |
 | OQ-210 | Which product is the GSG-wide staff identity provider, how and when does each brand's staff move onto it (GIIS from Google Workspace), and does Campus OS sync users from it or only authenticate? | PA05 setup, go-live task SIGN_IN_CONNECTED, brand IT effort | DL-169; OQ-194, OQ-27 | admin-platform dictionary, OBJ-32 | GSG IT, brand IT leads | Open |
 
+## W · Governance
+
+Added 5 Dec 2026 with the [governance dictionary](../03-domain/governance-data-dictionary.md).
+
+| ID | Question | Why it matters for design | Evidence | Affects | Who can answer | Status |
+|---|---|---|---|---|---|---|
+| OQ-235 | Which consent topics does each brand ask today (photos, events, counselling, trips, marketing, biometrics, CCTV), and which are standing or per event? | Topic catalogue (GV01), samples | HB p.157, p.168, p.201; OQ-10 | GV01, OBJ-17 | Brand admissions and principals, Group DPO | Open |
+| OQ-236 | From what age, per country, may a student answer a consent topic themselves? | `answered_by`, `governance.student_consent_age` | PDPC 28 Mar 2024 (teenagers); DPDP (under 18 parental) | GV01, GV03 | Counsel per country | Open |
+| OQ-237 | Do standing consents (photos) renew every academic year or stay until withdrawn? | `renews`, rollover re-asks | HB p.201 (no period stated) | GV01 | Brand marketing, counsel | Open |
+| OQ-238 | How is parental consent verified in India (DigiLocker, ID check) and elsewhere? | `verification_method`, evidence rules | DPDP Rules (14 Nov 2025) | GV03 | Counsel (IN), GIIS India admissions | Open |
+| OQ-239 | When a guardian withdraws photo consent, what must be taken down (website, social media, yearbook) and by whom? | Takedown task after withdrawal | HB p.201 | GV03, Communications | Brand marketing, counsel | Open |
+| OQ-240 | What does the receiving campus need to see of the origin campus's marks, attendance and cases after a transfer, and for how long? | Handover defaults (GV05) | DL-186; HB p.235 | GV05 | Principals, academic heads | Open |
+| OQ-241 | Do consents given at the origin campus carry over after a transfer, or are they asked again? | GV05 CONSENTS handling | DL-186 | GV03, GV05 | Group DPO, admissions | Open |
+| OQ-242 | Which data rights apply per country (access, correction, deletion, portability, nomination under DPDP), and which can a guardian exercise for a child? | GV07 request types | regulatory-context; OQ-21 | GV07 | Counsel per country | Open |
+| OQ-243 | What is the deadline to answer each type of data request per country? | GV07 `due_date`, case clock | regulatory-context | GV07 | Counsel per country | Open |
+| OQ-244 | Who decides that an incident is notifiable (Data Protection Lead, counsel, GSG security), and who signs the regulator notice? | GV08 assessment, approver | regulatory-context | GV08 | Group DPO, counsel, GSG IT security | Open |
+| OQ-245 | What are the breach notification deadlines and recipients outside India (Singapore PDPC and others)? | `governance.breach_report_hours` per country | regulatory-context (IN 72 h known); OQ-21 | GV08 | Counsel per country | Open |
+| OQ-246 | Who besides the Data Protection Lead may place a legal hold (counsel, Principal, HR), and how often must holds be reviewed? | GV09 | PA08 | GV09 | Group legal | Open |
+| OQ-247 | Which regulator, board and insurer disclosures happen per country, and which need a sharing record per student versus per cohort? | GV06 automatic writes | data-controller-model (ICA, CBSE, IB, Cambridge, insurers); OQ-22 | GV06 | Brand registrars, counsel | Open |
+| OQ-248 | Does any campus pair today share one operating entity and data location (true type A), for example GIIS SMART Campus and East Coast? | Which transfers are designable now | gsg-landscape § 5; OQ-02, OQ-57 | GV04 | GSG legal, finance | Open |
+
 ## Research not yet done
 
 These are evidence gaps, not product questions. They are listed in [research §11](../../research/2026-10-25-campus-os-foundation-research.md#11--open-questions-and-research-gaps): contextual inquiry with staff, family research, vendor verification, legal review and a systems inventory. No users have been interviewed yet, so every persona and scenario is an assumption.
