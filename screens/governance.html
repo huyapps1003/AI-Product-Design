@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Governance Prototype</title>
+<!--
+  Screens: SCR-GOV-01 Consent request for an event (Maths Olympiad) · SCR-GOV-02 Student consent tab (Aarav Sharma) · SCR-GOV-03 Campus transfers list · SCR-GOV-04 Transfer detail (type A with handover list; type C waiting) · SCR-GOV-05 Consent topics · SCR-GOV-06 Sharing log · SCR-GOV-07 Data protection overview · SCR-GOV-08 Data requests · SCR-GOV-09 Incidents (report form for any staff, register for the Data Protection Lead) · SCR-GOV-10 Legal holds
+  Viewers: Lina Goh (Admissions, SG-PGL) · Dr Anita Rao (Principal, SG-PGL) · Priya Nair (teacher in charge) · Hannah Koh (Data Protection Lead, GIIS Singapore)
+  Objects: OBJ-17 Consent, OBJ-18 Campus transfer, OBJ-37 Data request, OBJ-38 Data incident and legal hold (with OBJ-03, OBJ-10)
+  AR/AP: AR-04 AR-10 AR-13 · AP-09 AP-10 AP-11 AP-13 AP-14
+  Sample: product-truth/03-domain/samples/governance-sample.json · today Fri 4 Dec 2026 09:30 SGT · synthetic
+  DL: DL-180 Confirmed · DL-181…DL-189 Assumed · DL-24 DL-31 DL-54 DL-63 DL-128 DL-176 Confirmed · OQ shown as pending: OQ-02 OQ-06 OQ-07 OQ-43 OQ-235 OQ-236 OQ-243 OQ-244 OQ-245 OQ-246 OQ-248
+  Spec: Governance Data Dictionary v0.1
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#00A76F;--primary-dark:#007867;--primary-soft:rgba(0,167,111,.08);--primary-soft2:rgba(0,167,111,.16);
+  --secondary:#8E33FF;--secondary-soft:rgba(142,51,255,.08);
+  --error:#B71D18;--error-soft:rgba(255,86,48,.12);
+  --warning:#B76E00;--warning-soft:rgba(255,171,0,.14);--warning-line:#FFAB00;
+  --info:#006C9C;--info-soft:rgba(0,184,217,.12);
+  --success:#118D57;--success-soft:rgba(34,197,94,.14);
+  --text:#212B36;--text2:#637381;--text3:#919EAB;
+  --bg:#FFFFFF;--paper:#FFFFFF;--neutral:#F4F6F8;--canvas:#EDEFF2;
+  --divider:rgba(145,158,171,.2);--line:rgba(145,158,171,.32);
+  --z1:0 1px 2px rgba(145,158,171,.16);
+  --card:0 0 2px 0 rgba(145,158,171,.2),0 12px 24px -4px rgba(145,158,171,.12);
+  --scrim:rgba(22,28,36,.48);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --primary:#5BE49B;--primary-dark:#5BE49B;--primary-soft:rgba(91,228,155,.10);--primary-soft2:rgba(91,228,155,.18);
+  --secondary:#C684FF;--secondary-soft:rgba(198,132,255,.12);
+  --error:#FFAC82;--error-soft:rgba(255,86,48,.18);
+  --warning:#FFD666;--warning-soft:rgba(255,171,0,.16);
+  --info:#61F3F3;--info-soft:rgba(0,184,217,.16);
+  --success:#77ED8B;--success-soft:rgba(34,197,94,.16);
+  --text:#FFFFFF;--text2:#919EAB;--text3:#637381;
+  --bg:#161C24;--paper:#212B36;--neutral:#28323D;--canvas:#10141A;
+  --card:0 0 2px 0 rgba(0,0,0,.2),0 12px 24px -4px rgba(0,0,0,.16);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --primary:#5BE49B;--primary-dark:#5BE49B;--primary-soft:rgba(91,228,155,.10);--primary-soft2:rgba(91,228,155,.18);
+  --secondary:#C684FF;--secondary-soft:rgba(198,132,255,.12);
+  --error:#FFAC82;--error-soft:rgba(255,86,48,.18);
+  --warning:#FFD666;--warning-soft:rgba(255,171,0,.16);
+  --info:#61F3F3;--info-soft:rgba(0,184,217,.16);
+  --success:#77ED8B;--success-soft:rgba(34,197,94,.16);
+  --text:#FFFFFF;--text2:#919EAB;--text3:#637381;
+  --bg:#161C24;--paper:#212B36;--neutral:#28323D;--canvas:#10141A;
+  --card:0 0 2px 0 rgba(0,0,0,.2),0 12px 24px -4px rgba(0,0,0,.16);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--text);font:400 14px/1.57 "Public Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.mono{font-variant-numeric:tabular-nums}
+
+/* ---------- Prototype toolbar (not part of the product) ---------- */
+.proto{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--divider);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));
+  display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.proto-title{font-weight:700;font-size:13px;margin-right:auto;display:flex;gap:8px;align-items:center}
+.proto-title small{font-weight:500;color:var(--text2)}
+.ctl{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2)}
+.seg{display:inline-flex;background:var(--neutral);border-radius:8px;padding:3px}
+.seg button{border:0;background:transparent;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;color:var(--text2);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--text);box-shadow:var(--z1)}
+
+.stage{padding:24px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.device{margin:0 auto;background:var(--bg);border-radius:16px;overflow:hidden;box-shadow:var(--card);max-width:1440px}
+.stage.mobile .device{max-width:390px;height:800px;border-radius:36px;border:10px solid #161C24;display:flex;flex-direction:column}
+.stage.mobile .app{flex:1;overflow:auto}
+
+/* ---------- App shell ---------- */
+.app{container-type:inline-size;background:var(--bg);min-height:640px}
+.shell{display:grid;grid-template-columns:280px 1fr;min-height:100%}
+.side{border-right:1px dashed var(--line);padding:20px 16px;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;padding:4px 8px 20px}
+.logo i{width:32px;height:32px;border-radius:10px;background:var(--primary);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+:root[data-theme="dark"] .logo i{color:#161C24}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo i{color:#161C24}}
+.nav-h{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);padding:12px 12px 6px}
+.nav a{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:8px;color:var(--text2);text-decoration:none;font-weight:500;min-height:44px}
+.nav a.on{background:var(--primary-soft);color:var(--primary);font-weight:600}
+.nav svg{width:22px;height:22px;flex:none}
+
+.main{min-width:0;display:flex;flex-direction:column}
+.top{height:64px;display:flex;align-items:center;gap:12px;padding:0 24px;border-bottom:1px solid var(--divider);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);z-index:5}
+.scope{display:flex;align-items:center;gap:6px;min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:transparent;font-size:13px;font-weight:500}
+.scope span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scope .sep{color:var(--text3)}
+.scope b{font-weight:700}
+.top .grow{flex:1}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;color:var(--text2)}
+.iconbtn svg{width:22px;height:22px}
+.me{display:flex;align-items:center;gap:10px}
+.me .who{line-height:1.25;text-align:right}
+.me .who b{display:block;font-size:13px}
+.me .who small{color:var(--text2);font-size:12px;white-space:nowrap}
+.seg{flex-wrap:wrap}
+.proto .ctl{flex-wrap:wrap}
+
+.avatar{border-radius:50%;display:grid;place-items:center;font-weight:700;flex:none}
+.av-sm{width:36px;height:36px;font-size:13px;background:var(--secondary-soft);color:var(--secondary)}
+
+.content{padding:24px 40px 48px;max-width:1200px;width:100%;margin:0 auto}
+.crumbs{font-size:13px;color:var(--text2);display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.crumbs .dot{width:4px;height:4px;border-radius:50%;background:var(--text3);align-self:center}
+.crumbs b{color:var(--text);font-weight:500}
+
+/* Person header AP-03 */
+.hero{background:var(--paper);border-radius:16px;box-shadow:var(--card);overflow:hidden;margin-bottom:24px}
+.hero-band{height:72px;background:linear-gradient(120deg,var(--primary-soft2),var(--secondary-soft))}
+.hero-body{display:flex;gap:20px;padding:0 24px 20px;align-items:flex-end;flex-wrap:wrap;margin-top:-36px}
+.av-xl{width:96px;height:96px;font-size:32px;background:var(--primary);color:#fff;border:4px solid var(--paper)}
+:root[data-theme="dark"] .av-xl{color:#161C24}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .av-xl{color:#161C24}}
+.hero-id{flex:1;min-width:220px;padding-top:40px}
+.hero-id h1{margin:0;font-size:24px;line-height:1.3;font-weight:700}
+.hero-meta{color:var(--text2);font-size:14px;margin-top:2px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+.chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:700;line-height:1;white-space:nowrap}
+.c-success{background:var(--success-soft);color:var(--success)}
+.c-warning{background:var(--warning-soft);color:var(--warning)}
+.c-error{background:var(--error-soft);color:var(--error)}
+.c-info{background:var(--info-soft);color:var(--info)}
+.c-default{background:var(--neutral);color:var(--text2)}
+.c-role{background:var(--secondary-soft);color:var(--secondary)}
+.c-pending{background:transparent;border:1px solid var(--warning-line);color:var(--warning);font-weight:600}
+.c-source{background:var(--info-soft);color:var(--info);font-weight:600}
+.chip svg{width:13px;height:13px}
+
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;font-weight:700;font-size:14px;white-space:nowrap}
+.btn-primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn-sm{height:30px;padding:0 10px;font-size:13px}
+.btn-ghost{border-color:transparent;color:var(--primary)}
+.btn svg{width:18px;height:18px}
+
+/* Tabs */
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--divider);padding:0 24px;overflow-x:auto;scrollbar-width:none}
+.tabs a{padding:12px 0;color:var(--text2);text-decoration:none;font-weight:600;white-space:nowrap;border-bottom:2px solid transparent}
+.tabs a.on{color:var(--text);border-color:var(--text)}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.span2{grid-column:1/-1}
+.card{background:var(--paper);border-radius:16px;box-shadow:var(--card);scroll-margin-top:80px}
+.card-h{display:flex;align-items:center;gap:8px;padding:20px 24px 0;flex-wrap:wrap}
+.card-h h2{margin:0;font-size:17px;font-weight:700;margin-right:auto}
+.card-b{padding:16px 24px 24px}
+.why{border:0;background:transparent;color:var(--text2);font-size:12px;font-weight:600;display:inline-flex;gap:4px;align-items:center;padding:4px 6px;border-radius:6px;min-height:32px}
+.why:hover{background:var(--neutral)}
+.why svg{width:16px;height:16px}
+.explain{margin:12px 24px 0;padding:12px 14px;border-radius:10px;background:var(--neutral);font-size:13px}
+.explain dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
+.explain dt{color:var(--text2)}
+.explain dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.explain code{font-size:12px;background:var(--paper);padding:1px 5px;border-radius:4px}
+
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.f{min-width:0}
+.f .l{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.f .v{font-weight:500;margin-top:2px;overflow-wrap:anywhere;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tier{font-size:10px;font-weight:700;color:var(--text3);border:1px solid var(--line);border-radius:4px;padding:0 4px;line-height:16px}
+
+.masked{display:inline-flex;align-items:center;gap:6px;color:var(--text2);font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em}
+.masked svg{width:15px;height:15px}
+
+.noaccess{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px dashed var(--line);border-radius:12px}
+.noaccess .ico{width:40px;height:40px;border-radius:12px;background:var(--neutral);display:grid;place-items:center;color:var(--text2);flex:none}
+.noaccess .ico svg{width:22px;height:22px}
+.noaccess b{display:block}
+.noaccess p{margin:2px 0 0;color:var(--text2);font-size:13px}
+
+.addr{display:flex;flex-direction:column;gap:12px}
+.addr-row{padding:12px 14px;border-radius:10px;border:1px solid var(--divider)}
+.addr-row .l{font-size:12px;color:var(--text2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.addr-row .v{font-weight:500;margin-top:2px}
+
+.doc{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px;border-radius:12px;border:1px solid var(--divider);margin-bottom:12px}
+.doc .t{font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.doc .s{grid-column:1/-1;color:var(--text2);font-size:13px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.logline{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--text2);padding:10px 12px;border-radius:8px;background:var(--info-soft);margin-top:4px}
+.logline svg{width:16px;height:16px;color:var(--info);flex:none;margin-top:1px}
+
+/* Timeline AP-05 */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 20px 28px}
+.tl li::before{content:"";position:absolute;left:6px;top:20px;bottom:0;width:2px;background:var(--divider)}
+.tl li:last-child::before{display:none}
+.tl .dotm{position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 2px var(--line);background:var(--text3)}
+.tl .dotm.cur{background:var(--success);box-shadow:0 0 0 2px var(--success-soft)}
+.tl .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:700}
+.tl .m{color:var(--text2);font-size:13px}
+
+.guard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g{border:1px solid var(--divider);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.g-top{display:flex;gap:12px;align-items:center}
+.av-md{width:44px;height:44px;font-size:15px;background:var(--info-soft);color:var(--info)}
+.g-top b{display:block}
+.g-top small{color:var(--text2)}
+.flags{display:flex;gap:6px;flex-wrap:wrap}
+.contact{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.contact div{display:flex;gap:8px;align-items:center}
+.contact svg{width:16px;height:16px;color:var(--text3);flex:none}
+
+.pendcard{border:1px dashed var(--warning-line);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;background:transparent}
+.pendcard p{margin:2px 0 0;color:var(--text2);font-size:13px}
+.pendcard>svg{width:18px;height:18px;flex:none;margin-top:1px}
+
+.foot{margin-top:24px;font-size:12px;color:var(--text3)}
+
+/* Bottom nav for compact widths */
+.bnav{display:none}
+
+/* ---------- Compact layout, driven by frame width ---------- */
+@container (max-width: 1080px){
+  .shell{grid-template-columns:88px 1fr}
+  .side .logo span,.nav-h,.nav a span{display:none}
+  .nav a{justify-content:center;padding:10px}
+  .content{padding:24px 24px 48px}
+}
+@container (max-width: 860px){
+  .grid,.guard{grid-template-columns:minmax(0,1fr)}
+  .me .who{display:none}
+}
+@container (max-width: 640px){
+  .shell{grid-template-columns:1fr}
+  .side{display:none}
+  .top{padding:0 12px;height:56px}
+  .scope .hide-sm{display:none}
+  .content{padding:16px 16px 96px}
+  .hero-body{padding:0 16px 16px;gap:12px}
+  .av-xl{width:72px;height:72px;font-size:24px}
+  .hero-id{padding-top:0;min-width:100%}
+  .hero-id h1{font-size:20px}
+  .hero-actions{width:100%}
+  .hero-actions .btn{flex:1;justify-content:center}
+  .tabs{padding:0 16px;gap:20px}
+  .card-h{padding:16px 16px 0}
+  .card-b{padding:12px 16px 16px}
+  .explain{margin:12px 16px 0}
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .crumbs{display:none}
+  .bnav{display:flex;position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--divider);justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))}
+  .bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--text2);text-decoration:none;min-width:64px;min-height:44px;justify-content:center}
+  .bnav a.on{color:var(--primary)}
+  .bnav svg{width:22px;height:22px}
+}
+
+/* Dialog */
+.scrim{position:fixed;inset:0;background:var(--scrim);display:grid;place-items:center;padding:16px;z-index:50}
+.dlg{background:var(--paper);border-radius:16px;box-shadow:0 24px 48px rgba(0,0,0,.24);width:100%;max-width:480px;padding:24px}
+.dlg h3{margin:0 0 4px;font-size:18px}
+.dlg p{margin:0 0 16px;color:var(--text2);font-size:13px}
+.dlg label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin:12px 0 6px}
+.dlg select,.dlg textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.dlg textarea{min-height:72px;resize:vertical}
+.dlg .row{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.dlg .btn-primary:disabled{opacity:.4;cursor:not-allowed}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:13px;z-index:60;max-width:calc(100% - 32px)}
+
+.content a:not(.btn):not(.tabs a){color:var(--primary-dark);font-weight:600;text-decoration:none}
+.content a:not(.btn):not(.tabs a):hover{text-decoration:underline}
+.page-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.page-h h1{margin:0;font-size:24px;font-weight:700;line-height:1.3}
+.page-h p{margin:2px 0 0;color:var(--text2)}
+.page-h .grow{flex:1}
+.listcard{background:var(--paper);border-radius:16px;box-shadow:var(--card);overflow:hidden}
+.qtabs{display:flex;gap:24px;padding:0 20px;border-bottom:1px solid var(--divider);overflow-x:auto;scrollbar-width:none}
+.qtabs button{border:0;background:transparent;padding:12px 0;font-weight:600;color:var(--text2);white-space:nowrap;border-bottom:2px solid transparent;display:flex;gap:6px;align-items:center;min-height:44px}
+.qtabs button[aria-pressed="true"]{color:var(--text);border-color:var(--text)}
+.cnt{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;background:var(--neutral);color:var(--text2)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--text2);background:var(--neutral);padding:12px 16px;white-space:nowrap}
+td{padding:14px 16px;border-bottom:1px dashed var(--divider);vertical-align:middle}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover td{background:var(--primary-soft)}
+.sub{color:var(--text2);font-size:12px}
+.whoc{display:flex;gap:12px;align-items:center;min-width:0}
+.whoc b{display:block;font-weight:600;white-space:nowrap}
+.av-row{width:40px;height:40px;font-size:13px;background:var(--primary-soft2);color:var(--primary-dark)}
+.scopebar{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-radius:10px;background:var(--neutral);font-size:13px;margin:16px 20px}
+.scopebar svg{width:16px;height:16px;color:var(--text2);flex:none;margin-top:2px}
+
+/* Board */
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:16px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--neutral);border-radius:16px;padding:12px;min-height:200px;display:flex;flex-direction:column;gap:10px}
+.col-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;padding:2px 4px}
+.kcard{background:var(--paper);border-radius:12px;box-shadow:var(--z1);padding:12px;border:1px solid var(--divider);text-align:left;display:flex;flex-direction:column;gap:6px;width:100%}
+.kcard:hover{border-color:var(--primary)}
+.kcard b{font-size:14px}
+.kcard .blk{font-size:12px;color:var(--warning);display:flex;gap:4px;align-items:flex-start}
+.kcard .blk svg{width:14px;height:14px;flex:none;margin-top:2px}
+.kempty{font-size:12px;color:var(--text3);padding:8px 4px}
+
+/* Stepper */
+.steps{display:flex;gap:0;padding:16px 24px 20px;overflow-x:auto;scrollbar-width:none}
+.step{flex:1;min-width:96px;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;font-size:12px;color:var(--text2);text-align:center}
+.step::before{content:"";position:absolute;top:11px;left:-50%;right:50%;height:2px;background:var(--divider)}
+.step:first-child::before{display:none}
+.step .d{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--neutral);color:var(--text2);font-weight:700;font-size:11px;position:relative;z-index:1}
+.step.done .d{background:var(--success);color:#fff}
+.step.done::before,.step.cur::before{background:var(--success)}
+.step.cur .d{background:var(--text);color:var(--bg)}
+.step.cur{color:var(--text);font-weight:700}
+.step.bad .d{background:var(--error);color:#fff}
+
+/* Capacity bar */
+.bar{height:8px;border-radius:4px;background:var(--neutral);overflow:hidden;display:flex;min-width:120px}
+.bar i{display:block;height:100%}
+.bar .e{background:var(--primary)}
+.bar .h{background:var(--warning-line)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--text2);flex-wrap:wrap}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+.kv{display:grid;grid-template-columns:200px 1fr;gap:10px 16px;font-size:14px}
+.kv dt{color:var(--text2)}
+.kv dd{margin:0;font-weight:500;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.notset{color:var(--warning);font-weight:700;display:inline-flex;gap:4px;align-items:center}
+.notset svg{width:15px;height:15px}
+.settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.count{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--warning-soft);color:var(--warning);font-weight:600;font-size:13px}
+.count svg{width:20px;height:20px;flex:none}
+.blocked{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;border:1px solid var(--warning-line);font-size:13px}
+.blocked svg{width:20px;height:20px;color:var(--warning);flex:none}
+.blocked b{display:block}
+.list-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--divider);flex-wrap:wrap}
+.list-row:last-child{border-bottom:0}
+.list-row .grow{flex:1;min-width:160px}
+.pos{width:28px;height:28px;border-radius:8px;background:var(--neutral);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.dlg input[type=text]{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.drawer-kids{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.drawer-kids div{padding:10px 12px;border:1px solid var(--divider);border-radius:10px}
+@container (max-width: 860px){.settings{grid-template-columns:minmax(0,1fr)}.kv{grid-template-columns:minmax(0,1fr);gap:2px 0}.kv dd{margin-bottom:10px}}
+@container (max-width: 640px){.page-h h1{font-size:20px}.steps{padding:12px 16px 16px}.board{grid-auto-columns:minmax(240px,80%)}}
+/* ---------- Classes additions ---------- */
+.ccards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.ccard{background:var(--paper);border-radius:14px;box-shadow:var(--card);padding:16px;text-align:left;border:1px solid transparent;display:flex;flex-direction:column;gap:8px;width:100%}
+.ccard:hover{border-color:var(--primary)}
+.ccard .t{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ccard .t b{font-size:16px;margin-right:auto}
+.ccard .m{font-size:13px;color:var(--text2);display:flex;gap:4px 12px;flex-wrap:wrap}
+.gh{display:flex;align-items:baseline;gap:10px;margin:28px 0 12px;flex-wrap:wrap}
+.gh h2{margin:0;font-size:16px}
+.gh .sub{font-size:13px}
+.fill{display:flex;align-items:center;gap:10px;font-size:13px}
+.fill .bar{flex:1;min-width:80px}
+.bar .o{background:var(--error)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filters select,.dlg input[type=date],.dlg input[type=number]{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.dlg input[type=date]{width:100%;padding:10px 12px}
+.hdot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.stepper{display:inline-flex;align-items:center;gap:6px}
+.stepper button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:transparent;font-weight:700}
+.stepper button:disabled{opacity:.35;cursor:not-allowed}
+.dlg .opt,.opt{display:flex;font-size:14px;font-weight:400;color:var(--text);margin:0 0 8px;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--divider);border-radius:10px;margin-bottom:8px;cursor:pointer}
+.opt input{accent-color:var(--primary)}
+.opt.dis{opacity:.55}
+.opt .grow{flex:1}
+.houses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.house{background:var(--paper);border-radius:14px;box-shadow:var(--card);padding:16px;display:flex;flex-direction:column;gap:6px}
+.house b{font-size:22px}
+.note{font-size:12px;color:var(--text2);margin-top:6px}
+.proto-note{border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--text2);margin-top:24px}
+.sumrow{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 16px}
+.stat{background:var(--paper);border-radius:12px;box-shadow:var(--card);padding:12px 16px;min-width:120px}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12px;color:var(--text2)}
+@container (max-width: 860px){.houses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width: 640px){.roster td,.roster th{padding:10px 8px}.roster .hname{display:none}.roster .whoc{gap:8px}.roster .av-row{display:none}.ccards{grid-template-columns:minmax(0,1fr)}.hide-phone{display:none}}
+
+/* ---------- Attendance additions ---------- */
+.reg{display:flex;flex-direction:column}
+.rrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--divider)}
+.rrow:last-child{border-bottom:0}
+.rrow .nm{flex:1;min-width:0}
+.rrow .nm b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rrow select{font:inherit;font-size:13px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;max-width:140px}
+.tag{font-size:11px;font-weight:600;color:var(--info)}
+.pct{font-weight:700;font-variant-numeric:tabular-nums}
+.meter{position:relative;height:8px;border-radius:4px;background:var(--neutral);min-width:90px}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.meter u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;font-size:12px;text-align:center}
+.cal .h{color:var(--text3);font-weight:700}
+.cal .d{padding:6px 0;border-radius:6px;background:var(--success-soft);color:var(--success);font-weight:600}
+.cal .d.off{background:var(--neutral);color:var(--text3);font-weight:400}
+.cal .d.hol{background:var(--warning-soft);color:var(--warning)}
+.cal .d.today{outline:2px solid var(--text)}
+.cal .d.blank{background:transparent}
+.t3{border:1px solid var(--secondary);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--secondary);background:var(--secondary-soft);display:flex;gap:8px;align-items:center}
+.dlg input[type=time]{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.route{padding:10px 12px;border-radius:10px;background:var(--neutral);font-size:13px;margin-top:12px}
+@container (max-width: 640px){.roster .meter{display:none}.hide-ph{display:none}}
+/* ---------- Teaching & Timetable additions ---------- */
+.covtab td{vertical-align:top}
+.sugs{display:flex;gap:6px;flex-wrap:wrap}
+.sug{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--line);background:transparent;border-radius:10px;padding:6px 10px;text-align:left;min-height:44px}
+.sug b{font-size:13px}
+.sug span{font-size:11px;color:var(--text2)}
+.sug:hover:not(:disabled){border-color:var(--primary);background:var(--primary-soft)}
+.sug:disabled{cursor:default}
+.tt{table-layout:fixed;min-width:760px}
+.tt th{text-align:center;padding:10px 8px}
+.tt th.today,.tt td.today{background:var(--primary-soft)}
+.tt th.pt{width:76px;text-align:left;background:var(--neutral)}
+.tt th.pt b{display:block;color:var(--text)}
+.tt th.pt span{font-size:11px;color:var(--text3);font-weight:500}
+.tt td{padding:4px;border-bottom:1px solid var(--divider);vertical-align:top}
+.tt tr.nont td{font-size:12px;color:var(--text3);text-align:center;background:var(--neutral);padding:4px}
+.ttc{border-radius:8px;padding:6px 8px;background:var(--neutral);display:flex;flex-direction:column;gap:1px;font-size:12px;line-height:1.35;min-height:58px}
+.ttc b{font-size:12px}
+.ttc span{color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ttc em{font-style:normal;font-weight:700;font-size:11px;margin-top:2px}
+.ttc em.cv{color:var(--secondary)}.ttc em.nc{color:var(--error)}.ttc em.cn{color:var(--warning)}.ttc em.ch{color:var(--info)}
+.ttc.blk{background:var(--secondary-soft)}
+.ttc.blk b{color:var(--secondary)}
+.ttc.blk span{white-space:normal}
+.ttc.free{color:var(--text3);background:transparent;border:1px dashed var(--divider);justify-content:center;align-items:center}
+.ttc.s-Mathem{background:var(--info-soft)}
+.ttc.s-Scienc{background:var(--success-soft)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
+.chg{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.clash{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--divider)}
+.clash:last-child{border-bottom:0}
+.clash .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.clash.done{opacity:.6}
+.mini{margin-top:12px}
+.mini td{padding:6px 8px;font-size:13px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.room{border:1px solid var(--divider);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.room.oou{border-color:var(--warning-line)}
+.lrow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--divider)}
+.lrow .pp{width:48px;flex:none}
+.lrow .pp b{display:block}
+.lrow .pp span{font-size:12px;color:var(--text2)}
+.lrow .nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.lrow.isc{background:var(--secondary-soft);border-radius:12px;padding:12px;border-bottom:0;margin:4px 0}
+.lrow .btn{margin-top:6px}
+@container (max-width: 860px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---------- Staff & HR additions ---------- */
+.dirtab td .nm{display:flex;gap:10px;align-items:center}
+.dirtab td .nm b{display:block}
+.away{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--text2);background:var(--neutral);border-radius:6px;padding:0 8px;height:24px}
+.away::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--warning-line)}
+.lock{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--secondary);font-weight:600}
+.lock svg{width:15px;height:15px}
+.req{border:1px solid var(--divider);border-radius:14px;padding:16px;margin-bottom:12px;background:var(--paper)}
+.req-h{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.req-h .grow{flex:1;min-width:180px}
+.req-h b{display:block;font-size:15px}
+.aroute{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:12px}
+.aroute span{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--divider);border-radius:20px;padding:3px 10px;color:var(--text2)}
+.aroute span.cur{border-color:var(--info);color:var(--info);font-weight:700}
+.aroute span.done{border-color:var(--success);color:var(--success);font-weight:700}
+.effect{margin-top:10px;font-size:13px;color:var(--text2);display:flex;gap:8px;align-items:flex-start}
+.effect svg{width:16px;height:16px;flex:none;color:var(--info);margin-top:2px}
+.req .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.calg{display:grid;grid-template-columns:150px repeat(10,minmax(44px,1fr));min-width:640px;font-size:12px}
+.calg div{padding:8px 4px;border-bottom:1px solid var(--divider);text-align:center;min-height:36px}
+.calg .nmc{text-align:left;font-weight:600;font-size:13px;padding-left:0}
+.calg .hd{font-weight:700;color:var(--text2);background:var(--neutral)}
+.calg .hd.today{color:var(--primary)}
+.calg .ev{background:var(--info-soft)}
+.cl-away{background:var(--warning-soft);color:var(--warning);font-weight:700;border-radius:6px}
+.cl-pend{border:1px dashed var(--warning-line);color:var(--warning);border-radius:6px}
+.bal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.bal .stat b{font-size:24px}
+.task{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--divider);flex-wrap:wrap}
+.task .grow{flex:1;min-width:180px}
+.task .ow{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.04em}
+.tick{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;flex:none;background:transparent;padding:0}
+.tick.on{background:var(--success);border-color:var(--success);color:#fff}
+.tick svg{width:14px;height:14px}
+.goal{padding:12px 14px;border:1px solid var(--divider);border-radius:12px;margin-bottom:10px}
+.goal b{display:block}
+.prog{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.hiddenfb{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--text2);margin-top:8px}
+.dlg input[type=text],.dlg input[type=date]{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.calc{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--neutral);font-size:13px}
+@container (max-width: 640px){.req{padding:14px}.kv{grid-template-columns:minmax(0,1fr)}.dirtab .hide-ph{display:none}}
+
+.ow{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.04em}
+.cellbtn{border:0;background:transparent;padding:4px;border-radius:8px;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:44px}
+.cellbtn:hover{background:var(--neutral)}
+table.matrix td{padding:8px 10px}
+table.matrix th{white-space:normal;min-width:120px}
+.g-top small{display:block;color:var(--text2);font-size:12px;overflow-wrap:anywhere}
+.nav .nav-h:first-child{padding-top:0}
+
+.nav a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style></head>
+<body>
+<div class="proto" role="region" aria-label="Prototype controls">
+  <div class="proto-title">Governance prototype <small>Campus OS · synthetic data · Fri 4 Dec 2026, 09:30</small></div>
+  <div class="ctl">Viewer
+    <div class="seg" id="viewers">
+      <button data-v="lina" aria-pressed="true">Lina · Admissions</button>
+      <button data-v="anita" aria-pressed="false">Dr Rao · Principal</button>
+      <button data-v="priya" aria-pressed="false">Priya · Teacher</button>
+      <button data-v="hannah" aria-pressed="false">Hannah · Data protection</button>
+    </div>
+  </div>
+  <div class="ctl">Frame
+    <div class="seg" id="frame"><button data-f="desk" aria-pressed="true">Desktop</button><button data-f="phone" aria-pressed="false">Phone</button></div>
+  </div>
+  <div class="ctl">Theme
+    <div class="seg" id="theme"><button data-t="light" aria-pressed="false">Light</button><button data-t="dark" aria-pressed="false">Dark</button><button data-t="auto" aria-pressed="true">Auto</button></div>
+  </div>
+</div>
+<div class="stage" id="stage"><div class="device"><div class="app">
+  <div class="shell">
+    <aside class="side" aria-label="Main navigation">
+      <div class="logo"><i>C</i><span>Campus OS</span></div>
+      <nav class="nav" id="nav"></nav>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <button class="scope" title="Current scope"><span id="scopeTxt"></span></button>
+        <div class="grow"></div>
+        <div class="me"><div class="who"><b id="meName"></b><small id="meRole"></small></div><div class="avatar av-sm" id="meAv"></div></div>
+      </header>
+      <main class="content" id="view" tabindex="-1"></main>
+    </div>
+  </div>
+</div></div></div>
+<div id="layer"></div>
+<script>
+const S = {"_about": "Synthetic sample for Governance screens (OBJ-17 Consent, OBJ-18 Campus transfer, OBJ-37 Data request, OBJ-38 Data incident and legal hold). All people, answers, dates, cases and incidents are invented. Consent topics are GIIS handbook examples (HB p.157, p.168, p.201); the full list per brand is OQ-235. Controller, sharing authority, data request deadlines and Singapore breach timings stay pending (OQ-06, OQ-07, OQ-243, OQ-245). Dictionary: product-truth/03-domain/governance-data-dictionary.md (DL-180 Confirmed; DL-181..DL-189 Assumed, 5 Dec 2026).", "today": "2026-12-04T09:30:00+08:00", "viewers": [{"key": "lina", "name": "Lina Goh", "role": "ADMISSIONS", "title": "Admissions Officer · SMART Campus Punggol", "scope_node": "gsg/giis/giis-sg/sg-pgl", "_note": "Campus office: records consent answers in v1 (DL-183), runs transfers."}, {"key": "anita", "name": "Dr Anita Rao", "role": "CAMPUS_LEADER", "title": "Principal · SMART Campus Punggol", "scope_node": "gsg/giis/giis-sg/sg-pgl", "_note": "Origin principal on the transfer."}, {"key": "priya", "name": "Priya Nair", "role": "TEACHER", "title": "Subject Teacher · CBSE 6-8 Maths (teacher in charge, Maths Olympiad)", "scope_node": "gsg/giis/giis-sg/sg-pgl", "_note": "Sees consent chips for her event only."}, {"key": "hannah", "name": "Hannah Koh", "role": "DATA_PROTECTION_LEAD", "title": "Data Protection Lead · GIIS Singapore", "scope_node": "gsg/giis/giis-sg", "_note": "Role from DL-176; who holds it is OQ-201."}], "campuses": [{"code": "SG-PGL", "name": "SMART Campus Punggol", "principal": "Dr Anita Rao", "data_location": "Singapore", "operating_entity": "[operating entity — OQ-02]"}, {"code": "SG-ECS", "name": "East Coast Campus", "principal": "Suresh Pillai", "data_location": "Singapore", "operating_entity": "[operating entity — OQ-02]", "_note": "Running status OQ-57; type A example per gsg-landscape § 5."}, {"code": "IN-NOI", "name": "GIIS Noida", "principal": "Dr Meenakshi Bhatt", "data_location": "India", "operating_entity": "[operating entity — OQ-02]"}], "consent_topics": [{"topic_code": "PHOTO_SOCIAL_MEDIA", "label": "Photos on school social media", "purpose_code": "SCHOOL_PROMOTION", "subject_type": "STUDENT", "answered_by": "GUARDIAN", "consent_mode": "STANDING", "renews": "EACH_ACADEMIC_YEAR", "restricted": false, "evidence_required": ["SIGNED_FORM", "EMAIL", "MYGIIS"], "status": "ACTIVE", "source": "HB p.201", "_note": "Renewal yearly is Assumed (OQ-237). SCHOOL_PROMOTION is a candidate purpose not yet in PA07 (OQ-200)."}, {"topic_code": "EXTERNAL_EVENT", "label": "External competitions and events", "purpose_code": "EDUCATION_DELIVERY", "subject_type": "STUDENT", "answered_by": "GUARDIAN", "consent_mode": "PER_EVENT", "renews": "NEVER", "restricted": false, "evidence_required": ["SIGNED_FORM", "EMAIL", "MYGIIS"], "status": "ACTIVE", "source": "HB p.168"}, {"topic_code": "COUNSELLING_SESSIONS", "label": "Individual counselling sessions", "purpose_code": "SAFEGUARDING", "subject_type": "STUDENT", "answered_by": "GUARDIAN", "consent_mode": "STANDING", "renews": "NEVER", "restricted": true, "evidence_required": ["SIGNED_FORM"], "status": "ACTIVE", "source": "HB p.157", "_note": "Restricted: counselling team and Data Protection Lead only (DL-181)."}, {"topic_code": "MARKETING_CONTACT", "label": "News and events by email", "purpose_code": "SCHOOL_PROMOTION", "subject_type": "GUARDIAN", "answered_by": "SELF", "consent_mode": "STANDING", "renews": "NEVER", "restricted": false, "evidence_required": ["EMAIL", "MYGIIS"], "status": "DRAFT", "source": "AD01 marketing_consent (OQ-69)"}, {"topic_code": "APAAR_ID", "label": "APAAR ID for CBSE", "purpose_code": "REGULATORY_REPORT", "subject_type": "STUDENT", "answered_by": "GUARDIAN", "consent_mode": "STANDING", "renews": "NEVER", "restricted": false, "evidence_required": ["SIGNED_FORM"], "status": "ACTIVE", "brand_country": "GIIS India", "source": "RES-F05", "_note": "India; verification method OQ-238."}], "consent_request": {"id": "CR-2026-014", "topic_code": "EXTERNAL_EVENT", "title": "Inter-school Mathematics Olympiad", "event_date": "2027-01-15", "venue": "Singapore Science Centre (sample)", "teacher_in_charge": "Priya Nair", "campus": "SG-PGL", "audience": "Selected team: 8 students, Grades 7-8", "sent_on": "2026-11-27", "due_date": "2026-12-08", "announcement": "ANN-2026-311", "status": "SENT", "lines": [{"student": "Aarav Sharma", "number": "GS-2024-001842", "class": "7B", "status": "GIVEN", "by": "Neha Sharma (Mother)", "channel": "MYGIIS", "on": "2026-11-28"}, {"student": "Rohan Mehta", "number": "GS-2021-000455", "class": "8A", "status": "NOT_GIVEN", "by": null, "channel": null, "on": null, "_note": "Transfer to East Coast in progress."}, {"student": "Meera Pillai", "number": "GS-2024-002214", "class": "7B", "status": "GIVEN", "by": "Arun Pillai (Father)", "channel": "SIGNED_FORM", "on": "2026-11-30"}, {"student": "Tan Jun Hao", "number": "GS-2023-002577", "class": "7A", "status": "REFUSED", "by": "Tan Li Ying (Mother)", "channel": "EMAIL", "on": "2026-12-01"}, {"student": "Siddharth Rao", "number": "GS-2022-001988", "class": "8A", "status": "GIVEN", "by": "Kiran Rao (Mother)", "channel": "MYGIIS", "on": "2026-11-29"}, {"student": "Hana Yusof", "number": "GS-2024-002390", "class": "7B", "status": "NOT_GIVEN", "by": null, "channel": null, "on": null}, {"student": "Kiara D'Souza", "number": "GS-2023-002702", "class": "8B", "status": "GIVEN", "by": "Rhea D'Souza (Mother)", "channel": "SIGNED_FORM", "on": "2026-12-02"}, {"student": "Ethan Wong", "number": "GS-2022-001744", "class": "8B", "status": "NOT_GIVEN", "by": null, "channel": null, "on": null}]}, "student_consents": {"student": "Aarav Sharma", "number": "GS-2024-001842", "class": "7B · CBSE Grade 7", "campus": "SG-PGL", "guardians": [{"name": "Neha Sharma", "relationship": "MOTHER", "verification": "VERIFIED"}, {"name": "Vikram Sharma", "relationship": "FATHER", "verification": "VERIFIED"}], "current": [{"topic_code": "PHOTO_SOCIAL_MEDIA", "status": "REFUSED", "valid_to": "2027-03-31", "_note": "Neha GIVEN 10 Apr 2026; Vikram REFUSED 2 Dec 2026. Refusal wins (DL-184)."}, {"topic_code": "EXTERNAL_EVENT", "status": "GIVEN", "event": "Inter-school Mathematics Olympiad · 15 Jan 2027"}, {"topic_code": "COUNSELLING_SESSIONS", "status": "RESTRICTED"}], "history": [{"topic_code": "PHOTO_SOCIAL_MEDIA", "status": "REFUSED", "by": "Vikram Sharma (Father)", "channel": "EMAIL", "on": "2026-12-02", "recorded_by": "Lina Goh", "evidence": "Email 2 Dec 2026, 21:14"}, {"topic_code": "EXTERNAL_EVENT", "status": "GIVEN", "by": "Neha Sharma (Mother)", "channel": "MYGIIS", "on": "2026-11-28", "recorded_by": "Lina Goh", "evidence": "MyGIIS form 88213"}, {"topic_code": "PHOTO_SOCIAL_MEDIA", "status": "GIVEN", "by": "Neha Sharma (Mother)", "channel": "SIGNED_FORM", "on": "2026-04-10", "recorded_by": "Lina Goh", "evidence": "Scan, start-of-year pack"}, {"topic_code": "PHOTO_SOCIAL_MEDIA", "status": "WITHDRAWN", "by": "System", "channel": "SYSTEM", "on": "2026-03-31", "recorded_by": "System", "evidence": "Year ended (AY 2025-26)", "_note": "Shown as expired; yearly renewal OQ-237."}]}, "transfers": [{"id": "TR-2026-007", "student": "Rohan Mehta", "number": "GS-2021-000455", "guardian": "Rajesh Mehta (Father)", "from": "SG-PGL · CBSE Grade 8 · 8A", "to": "SG-ECS · CBSE Grade 8", "type": "A_SAME_ENTITY", "type_note": "Same data location (Singapore); same operating entity assumed for the sample (OQ-248)", "requested_on": "2026-11-20", "requested_via": "MYGIIS", "requested_start": "2027-01-04", "reason": "Family moving to Marine Parade", "case": "CS-2026-1184", "acknowledged_on": "2026-11-23", "exit_interview_on": "2026-11-27", "decide_by": "2026-12-11", "dues_check": "CLEAR", "seat_check": "AVAILABLE", "origin_decision": "APPROVE", "receiving_decision": null, "status": "IN_REVIEW", "handover": [{"group": "PROFILE", "tier": "T1", "handling": "MOVES"}, {"group": "GUARDIANS_CONTACTS", "tier": "T2", "handling": "MOVES"}, {"group": "DOCUMENTS", "tier": "T2", "handling": "MOVES"}, {"group": "ENROLMENT_HISTORY", "tier": "T1", "handling": "MOVES"}, {"group": "CONSENTS", "tier": "T2", "handling": "MOVES", "_note": "Per-event consents restart; carry-over OQ-241"}, {"group": "ASSESSMENT_HISTORY", "tier": "T2", "handling": "HISTORY_READ"}, {"group": "ATTENDANCE_SUMMARY", "tier": "T2", "handling": "HISTORY_READ"}, {"group": "FEE_ACCOUNT", "tier": "T2", "handling": "HISTORY_READ"}, {"group": "CASES", "tier": "T2", "handling": "STAYS"}, {"group": "MEDICAL", "tier": "T3", "handling": "HOLDER_DECIDES", "holder": "Ms Tan Hui Min (Nurse)", "decision": "RELEASE", "decided_on": "2026-12-01"}, {"group": "SEN_OUTCOME", "tier": "T3", "handling": "HOLDER_DECIDES", "holder": "School Counsellor", "decision": null}, {"group": "CHILD_PROTECTION", "tier": "T3", "handling": "HOLDER_DECIDES", "holder": "Designated Person for Child Protection", "decision": null, "_note": "Screens never show whether a record exists."}]}, {"id": "TR-2026-009", "student": "Kabir Malhotra", "number": "GS-2023-002981", "guardian": "Amit Malhotra (Father)", "from": "IN-NOI · CBSE Grade 5", "to": "SG-PGL · CBSE Grade 5", "type": "C_OTHER_COUNTRY", "requested_on": "2026-12-01", "requested_via": "IN_PERSON", "requested_start": "2027-01-04", "case": "CS-2026-1203", "dues_check": "NOT_CHECKED", "seat_check": "WAITLIST", "status": "WAITING_FOR_SHARING_RULES", "sharing_record": "SR-2026-041", "_note": "Type C stops before any data moves (DL-185, OQ-07)."}, {"id": "TR-2026-004", "student": "Kavya Nair", "number": "GS-2022-001603", "from": "SG-ECS · CBSE Grade 6 · 6A", "to": "SG-PGL · CBSE Grade 6 · 6C", "type": "A_SAME_ENTITY", "requested_on": "2026-09-14", "requested_start": "2026-10-12", "status": "APPLIED", "applied_on": "2026-10-09"}], "sharing_records": [{"id": "SR-2026-041", "kind": "TRANSFER", "recipient": "GIIS SMART Campus Punggol (other data location)", "from_location": "India", "to_location": "Singapore", "subjects": "Kabir Malhotra", "data_set": ["PROFILE", "GUARDIANS_CONTACTS", "ENROLMENT_HISTORY"], "purpose": "ADMISSIONS_DECISION", "authority": null, "status": "WAITING_FOR_AUTHORITY", "source": "TR-2026-009"}, {"id": "SR-2026-038", "kind": "REGULATOR", "recipient": "ICA (Student Pass)", "from_location": "Singapore", "subjects": "1 student", "data_set": ["PROFILE", "IMMIGRATION"], "purpose": "REGULATORY_REPORT", "authority": null, "status": "SHARED", "shared_on": "2026-11-26", "shared_by": "Lina Goh", "source": "Case CS-2026-1150 (STUDENT_PASS)"}, {"id": "SR-2026-035", "kind": "EXAM_BOARD", "recipient": "CBSE (list of candidates, Grade 10)", "from_location": "Singapore", "subjects": "Cohort: CBSE Grade 10, SG-PGL and SG-ECS (64)", "data_set": ["PROFILE", "ENROLMENT_HISTORY"], "purpose": "REGULATORY_REPORT", "authority": null, "status": "SHARED", "shared_on": "2026-11-18", "shared_by": "System export", "source": "Board export job 2026-11-18"}, {"id": "SR-2026-031", "kind": "INSURER", "recipient": "Medical insurer (sample)", "from_location": "Singapore", "subjects": "Cohort: Student Pass holders, SG (212)", "data_set": ["PROFILE"], "purpose": "REGULATORY_REPORT", "authority": null, "status": "SHARED", "shared_on": "2026-11-02", "shared_by": "Siti Rahman", "source": "Manual disclosure"}], "data_requests": [{"id": "DR-2026-006", "type": "ACCESS_COPY", "subject": "Aarav Sharma", "requester": "Vikram Sharma (Father, verified)", "received": "2026-11-30", "via": "EMAIL", "identity": "VERIFIED", "due": null, "case": "CS-2026-1199", "status": "IN_PROGRESS", "lines": [{"module": "Student Records", "owner": "Lina Goh", "status": "Ready"}, {"module": "Assessment", "owner": "Meera Joshi", "status": "Ready"}, {"module": "Attendance", "owner": "Farah Ismail", "status": "In progress"}, {"module": "Communications (messages)", "owner": "Priya Menon", "status": "Not started"}, {"module": "Medical (Tier 3)", "owner": "Ms Tan Hui Min", "status": "Holder to release"}]}, {"id": "DR-2026-005", "type": "CORRECTION", "subject": "Michelle Tan", "requester": "Michelle Tan (self)", "received": "2026-11-24", "via": "MYGIIS", "identity": "VERIFIED", "due": null, "case": "CS-2026-1176", "status": "COMPLETED", "outcome": "COMPLETED", "lines": [{"module": "Student Records (address)", "owner": "Lina Goh", "status": "Done 25 Nov"}]}, {"id": "DR-2026-004", "type": "DELETION", "subject": "Former applicant (2024)", "requester": "Parent of former applicant", "received": "2026-11-12", "via": "EMAIL", "identity": "NOT_YET", "due": null, "case": "CS-2026-1131", "status": "WAITING", "_note": "Retention period for unsuccessful applications is OQ-69."}], "incidents": [{"id": "DI-2026-003", "kind": "WRONG_RECIPIENT", "summary": "Grade 4 report card emailed to the wrong family", "campus": "SG-ECS", "detected": "2026-12-03T16:40:00+08:00", "reported_by": "Suresh Pillai", "tiers": ["T2"], "people": 1, "case": "CS-2026-1210", "assessment": null, "status": "ASSESSING", "clock": "Singapore notification timings pending · OQ-245"}, {"id": "DI-2026-002", "kind": "LOST_DEVICE_OR_PAPER", "summary": "Field trip list with emergency contacts left on a bus", "campus": "SG-PGL", "detected": "2026-10-21T15:05:00+08:00", "reported_by": "Kumar Selvam", "tiers": ["T2"], "people": 31, "case": "CS-2026-0987", "assessment": "BREACH_NOT_NOTIFIABLE", "status": "CLOSED", "_note": "Recovered within the hour."}], "legal_holds": [{"id": "LH-2026-002", "scope": "Student: Rohan Mehta (all records)", "reason": "Parent complaint escalated to the Dispute Resolution Committee", "case": "CS-2026-1044", "placed_by": "Hannah Koh", "placed_on": "2026-10-30", "review_on": "2027-01-29", "status": "ACTIVE"}, {"id": "LH-2026-001", "scope": "Record type: CASE × SG-ECS, 2025", "reason": "Regulator inspection request (sample)", "placed_by": "Hannah Koh", "placed_on": "2026-06-02", "lifted_on": "2026-09-15", "status": "LIFTED"}]};
+(function(){
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ic={
+ check:svg('<path d="M5 12.5l4.5 4.5L19 7"/>'),
+ move:svg('<path d="M4 12h14M14 7l5 5-5 5"/>'),
+ share:svg('<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-3.8M8.2 13l7.6 3.8"/>'),
+ inbox:svg('<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/>'),
+ alert:svg('<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>'),
+ lockI:svg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+ list:svg('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),
+ user:svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'),
+ info:svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),
+ pause:svg('<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>')
+};
+const chip=(t,c)=>`<span class="chip ${c}">${esc(t)}</span>`;
+const pend=(oq,t='Pending')=>`<span class="chip c-pending">${esc(t)} · ${esc(oq)}</span>`;
+const fmtD=d=>{if(!d)return '—';const x=new Date(String(d).slice(0,10)+'T00:00:00');return x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const initials=n=>n.replace(/^(Dr|Mr|Ms) /,'').split(' ').filter(w=>/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join('');
+const CONSENT={GIVEN:['Consent given','c-success'],REFUSED:['Refused','c-error'],WITHDRAWN:['Withdrawn','c-error'],NOT_GIVEN:['No answer','c-warning'],NOT_REQUIRED:['Not required','c-default'],RESTRICTED:['Restricted','c-default']};
+const cchip=s=>chip(...(CONSENT[s]||[s,'c-default']));
+const TOPIC=Object.fromEntries(S.consent_topics.map(t=>[t.topic_code,t]));
+const HAND={MOVES:['Moves','c-success'],HISTORY_READ:['History only','c-info'],STAYS:['Stays','c-default'],HOLDER_DECIDES:['Holder decides','c-warning']};
+const GROUP={PROFILE:'Profile',GUARDIANS_CONTACTS:'Guardians and contacts',DOCUMENTS:'Documents',ENROLMENT_HISTORY:'Enrolment history',CONSENTS:'Consents',ASSESSMENT_HISTORY:'Marks and report cards',ATTENDANCE_SUMMARY:'Attendance summary',FEE_ACCOUNT:'Fee account',CASES:'Cases',MEDICAL:'Medical',SEN_OUTCOME:'SEN outcome',CHILD_PROTECTION:'Child protection',IMMIGRATION:'Immigration'};
+const TTYPE={A_SAME_ENTITY:['Type A · same entity','c-default'],B_OTHER_ENTITY:['Type B · other entity','c-warning'],C_OTHER_COUNTRY:['Type C · other country','c-warning'],D_OTHER_BRAND:['Type D · other brand','c-warning']};
+const TSTAT={REQUESTED:['Requested','c-info'],IN_REVIEW:['With principals','c-info'],APPROVED:['Approved','c-success'],APPLIED:['Moved','c-success'],REJECTED:['Not approved','c-error']};
+const tstat=t=>t.status==='WAITING_FOR_SHARING_RULES'?pend('OQ-07','Waiting for data sharing rules'):chip(...(TSTAT[t.status]||[t.status,'c-default']));
+const CH={SIGNED_FORM:'Signed form',EMAIL:'Email',MYGIIS:'MyGIIS',PARENT_APP:'Parent app',VERBAL_NOTED:'Noted verbally',SYSTEM:'System'};
+const RQ={ACCESS_COPY:'Copy of data',CORRECTION:'Correction',DELETION:'Deletion',WITHDRAW_CONSENT:'Withdraw consent',OBJECTION:'Objection',COMPLAINT_TO_DPO:'Complaint'};
+
+// who sees what (field visibility table, governance dictionary)
+const NAV={
+ lina:[['Students','consent-event','Consent: Maths Olympiad'],['Students','student','Aarav Sharma · Consent'],['Students','transfers','Campus transfers'],['Data protection','topics','Consent topics'],['Data protection','sharing','Sharing log'],['Data protection','incidents','Report an incident']],
+ anita:[['Students','transfers','Campus transfers'],['Students','consent-event','Consent: Maths Olympiad'],['Students','student','Aarav Sharma · Consent'],['Data protection','sharing','Sharing log'],['Data protection','incidents','Incidents']],
+ priya:[['My classes','consent-event','Consent: Maths Olympiad'],['Data protection','incidents','Report an incident']],
+ hannah:[['Data protection','dp-home','Overview'],['Data protection','topics','Consent topics'],['Data protection','requests','Data requests'],['Data protection','incidents','Incidents'],['Data protection','holds','Legal holds'],['Data protection','sharing','Sharing log'],['Students','transfers','Campus transfers']]
+};
+let V='lina',R=NAV.lina[0][1],sel={transfer:'TR-2026-007',request:'DR-2026-006'};
+const viewer=()=>S.viewers.find(v=>v.key===V);
+
+function navHTML(){let h='',g='';for(const [grp,r,l] of NAV[V]){if(grp!==g){h+=`<div class="nav-h">${esc(grp)}</div>`;g=grp}
+ const icn={'consent-event':ic.check,student:ic.user,transfers:ic.move,topics:ic.list,sharing:ic.share,requests:ic.inbox,incidents:ic.alert,holds:ic.pause,'dp-home':ic.lockI}[r];
+ h+=`<a href="#" data-r="${r}" class="${(r===R||(R==='transfer'&&r==='transfers'))?'on':''}">${icn}<span>${esc(l)}</span></a>`}return h}
+function page(t,sub,act=''){return `<div class="page-h"><div><h1>${esc(t)}</h1>${sub?`<p>${sub}</p>`:''}</div><div class="grow"></div>${act}</div>`}
+function card(t,body,extra=''){return `<section class="card"><div class="card-h"><h2>${esc(t)}</h2>${extra}</div><div class="card-b">${body}</div></section>`}
+const note=(t,oq)=>`<div class="pendcard">${ic.info}<div><b>${esc(t)}</b>${oq?`<p>${oq}</p>`:''}</div></div>`;
+
+// ---------- screens ----------
+const SCR={};
+SCR['consent-event']=()=>{const r=S.consent_request,t=TOPIC[r.topic_code];const n=s=>r.lines.filter(l=>l.status===s).length;
+ const own=V==='priya',office=V==='lina';
+ const rows=r.lines.map(l=>`<tr><td><div class="whoc"><div class="avatar av-row">${initials(l.student)}</div><div><b>${esc(l.student)}</b><span class="note">${esc(l.number)} · ${esc(l.class)}</span></div></div></td><td>${cchip(l.status)}</td>${own?'':`<td class="hide-ph">${l.by?esc(l.by):'—'}<div class="note">${l.channel?esc(CH[l.channel])+' · '+fmtD(l.on):''}</div></td>`}<td>${office&&l.status==='NOT_GIVEN'?`<button class="btn btn-sm" data-rec="${esc(l.student)}">Record answer</button>`:''}</td></tr>`).join('');
+ return `<div class="crumbs"><span>SMART Campus Punggol</span><i class="dot"></i><span>Consent</span><i class="dot"></i><b>${esc(r.id)}</b></div>`+
+ page(r.title,`${esc(t.label)} · event ${fmtD(r.event_date)} · teacher in charge ${esc(r.teacher_in_charge)} · answers due ${fmtD(r.due_date)}`, office?`<button class="btn">Send reminder</button>`:'')+
+ `<div class="filters" style="margin-bottom:16px"><div class="stat"><b>${n('GIVEN')}</b><span>Consent given</span></div><div class="stat"><b>${n('REFUSED')}</b><span>Refused</span></div><div class="stat"><b>${n('NOT_GIVEN')}</b><span>No answer yet</span></div><div class="stat"><b>${r.lines.length}</b><span>In the team</span></div></div>`+
+ card('Students',`<div class="tablewrap"><table><thead><tr><th>Student</th><th>Consent</th>${own?'':'<th class="hide-ph">Answered by</th>'}<th></th></tr></thead><tbody>${rows}</tbody></table></div>
+ <p class="note">After ${fmtD(r.due_date)}, students with no answer are not included in the event (HB p.168, DL-182). ${own?'You see consent status only for this event.':'Answers are recorded by the campus office with evidence; families answer in the Parent app later (DL-183).'}</p>`,chip('Asked through announcement '+r.announcement,'c-info'))};
+SCR.student=()=>{const s=S.student_consents;const office=V==='lina';
+ const cur=s.current.map(c=>{const t=TOPIC[c.topic_code];if(c.status==='RESTRICTED')return `<div class="list-row"><div class="grow"><b>${esc(t.label)}</b><div class="note">Visible to the counselling team and the Data Protection Lead only (DL-181)</div></div>${chip('Restricted','c-default')}</div>`;
+  return `<div class="list-row"><div class="grow"><b>${esc(t.label)}</b><div class="note">${c.event?esc(c.event):'Standing · valid to '+fmtD(c.valid_to)}</div>${c._note?`<div class="note">${esc(c._note)}</div>`:''}</div>${cchip(c.status)}</div>`}).join('');
+ const hist=s.history.map(h=>`<tr><td>${fmtD(h.on)}</td><td>${esc(TOPIC[h.topic_code].label)}</td><td>${h.channel==='SYSTEM'?chip('Expired','c-default'):cchip(h.status)}</td><td class="hide-ph">${esc(h.by)}<div class="note">${esc(h.evidence)}</div></td><td class="hide-ph">${esc(h.recorded_by)}</td></tr>`).join('');
+ return `<div class="crumbs"><span>Students</span><i class="dot"></i><span>${esc(s.student)}</span><i class="dot"></i><b>Consent</b></div>`+
+ page(s.student,`${esc(s.number)} · ${esc(s.class)} · SMART Campus Punggol`,office?`<button class="btn btn-primary" data-rec="${esc(s.student)}">Record an answer</button>`:'')+
+ `<div class="bgrid"><div>${card('Current consent',cur)}<div style="height:16px"></div>${card('Who can answer',s.guardians.map(g=>`<div class="list-row"><div class="avatar av-row">${initials(g.name)}</div><div class="grow"><b>${esc(g.name)}</b><div class="note">${esc(g.relationship.toLowerCase())}</div></div>${chip('Verified','c-success')}</div>`).join('')+`<p class="note">Any verified guardian may answer. If they disagree, refusal wins (DL-184). Whether ${esc(s.student.split(' ')[0])} can answer for himself is pending (OQ-236).</p>`)}</div>
+ <div>${card('History',`<div class="tablewrap"><table><thead><tr><th>Date</th><th>Topic</th><th>Answer</th><th class="hide-ph">By · evidence</th><th class="hide-ph">Recorded by</th></tr></thead><tbody>${hist}</tbody></table></div><p class="note">Nothing is overwritten: the newest answer counts (DL-182). A read acknowledgement on an announcement is not consent (DL-128).</p>`)}</div></div>`};
+SCR.transfers=()=>{const rows=S.transfers.map(t=>`<tr class="click" data-tr="${t.id}"><td><b>${esc(t.student)}</b><div class="note">${esc(t.id)} · ${esc(t.number)}</div></td><td class="hide-ph">${esc(t.from)}<div class="note">to ${esc(t.to)}</div></td><td>${chip(...TTYPE[t.type])}</td><td class="hide-ph">${fmtD(t.requested_start)}</td><td>${tstat(t)}</td></tr>`).join('');
+ return page('Campus transfers','Moves to another campus inside one academic year. A year-end move between stage campuses is a promotion, not a transfer (DL-54).',V==='lina'?'<button class="btn btn-primary">New transfer request</button>':'')+card('Transfers',`<div class="tablewrap"><table><thead><tr><th>Student</th><th class="hide-ph">From → to</th><th>Type</th><th class="hide-ph">Start</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`)+
+ `<div style="height:16px"></div>${note('Only type A is designed in full','Types B, C and D record a sharing record and stop at "Waiting for data sharing rules" before any data moves (DL-185, OQ-07). Whether a campus pair is really type A depends on its operating entity (OQ-248, OQ-02).')}`};
+SCR.transfer=()=>{const t=S.transfers.find(x=>x.id===sel.transfer);
+ if(t.type!=='A_SAME_ENTITY'||!t.handover){const sr=S.sharing_records.find(x=>x.id===t.sharing_record);
+  return `<div class="crumbs"><a href="#" data-r="transfers">Campus transfers</a><i class="dot"></i><b>${esc(t.id)}</b></div>`+page(t.student,`${esc(t.from)} → ${esc(t.to)}`,tstat(t))+
+  (t.status==='APPLIED'?card('Done',`<p>Moved on ${fmtD(t.applied_on)}. The old enrolment ended with reason "Campus transfer" and the new one is linked to it; the Student ID stayed ${esc(t.number)} (DL-24, DL-31).</p>`):
+  note('Waiting for data sharing rules · OQ-07',`This is a ${TTYPE[t.type][0].toLowerCase()} transfer (India → Singapore). Nothing moves and no enrolment is created until the rules for sharing between data locations are agreed. The admissions team can treat it as a new application meanwhile (DL-63).`)+'<div style="height:16px"></div>'+
+  card('Sharing record '+sr.id,`<dl class="kv"><dt>Recipient</dt><dd>${esc(sr.recipient)}</dd><dt>From → to</dt><dd>Data location: ${esc(sr.from_location)} → ${esc(sr.to_location)}</dd><dt>Data set</dt><dd>${sr.data_set.map(g=>chip(GROUP[g],'c-default')).join(' ')}</dd><dt>Purpose</dt><dd>${esc(sr.purpose)}</dd><dt>Authority</dt><dd>${pend('OQ-07','Authority pending')}</dd><dt>Controller</dt><dd>[data controller — OQ-06]</dd></dl>`))}
+ const steps=[['Requested',fmtD(t.requested_on),'done'],['Acknowledged',fmtD(t.acknowledged_on),'done'],['Exit interview',fmtD(t.exit_interview_on),'done'],['Both principals','by '+fmtD(t.decide_by),'cur'],['Handover',' ',''],['Moved',fmtD(t.requested_start),'']];
+ const canApprove=V==='anita';
+ const hand=t.handover.map(h=>{const t3=h.tier==='T3';let right=chip(...HAND[h.handling]);
+  if(t3){right=h.decision==='RELEASE'?chip('Released '+fmtD(h.decided_on),'c-success'):chip('Waiting for holder','c-warning')}
+  return `<tr><td><b>${esc(GROUP[h.group])}</b>${h._note?`<div class="note">${esc(h._note)}</div>`:''}</td><td>${chip(h.tier,t3?'c-error':'c-default')}</td><td class="hide-ph">${t3?esc(h.holder):'—'}</td><td>${right}</td></tr>`}).join('');
+ return `<div class="crumbs"><a href="#" data-r="transfers">Campus transfers</a><i class="dot"></i><b>${esc(t.id)}</b></div>`+
+ page(t.student,`${esc(t.from)} → ${esc(t.to)} · requested by ${esc(t.guardian)} via MyGIIS`,`${chip(...TTYPE[t.type])} ${tstat(t)}`)+
+ `<section class="card" style="margin-bottom:24px"><div class="steps">${steps.map((s,i)=>`<div class="step ${s[2]}"><span class="d">${s[2]==='done'?'✓':i+1}</span><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></section>`+
+ `<div class="bgrid"><div>${card('Request and checks',`<dl class="kv"><dt>Case</dt><dd>${esc(t.case)} · Campus transfer</dd><dt>Reason</dt><dd>${esc(t.reason)}</dd><dt>Start date</dt><dd>${fmtD(t.requested_start)} ${chip('Notice ≥ 1 month','c-success')}</dd><dt>Pending dues</dt><dd>${chip('Clear','c-success')}<span class="note">from Fees, balance only</span></dd><dt>Seat at East Coast</dt><dd>${chip('Available','c-success')}<span class="note">class plan, Grade 8</span></dd><dt>Data location</dt><dd>Singapore → Singapore</dd><dt>Operating entity</dt><dd>[operating entity — OQ-02]</dd></dl><p class="note">GIIS Singapore rules: acknowledge in 2 working days, decide within 3 weeks, update the profile within 3 working days; one month's notice and no pending dues (HB p.235–236).</p>`)}
+ <div style="height:16px"></div>${card('Principals',`<div class="list-row"><div class="avatar av-row">AR</div><div class="grow"><b>Dr Anita Rao</b><div class="note">Origin · SMART Campus Punggol</div></div>${chip('Approved 1 Dec','c-success')}</div><div class="list-row"><div class="avatar av-row">SP</div><div class="grow"><b>Suresh Pillai</b><div class="note">Receiving · East Coast Campus</div></div>${chip('Waiting · due '+fmtD(t.decide_by),'c-info')}</div>`+(canApprove?'<p class="note">You have approved. The transfer applies when both principals approve (HB p.235).</p>':''))}</div>
+ <div>${card('Handover list',`<div class="tablewrap"><table><thead><tr><th>Record group</th><th>Tier</th><th class="hide-ph">Holder</th><th>What happens</th></tr></thead><tbody>${hand}</tbody></table></div><p class="note">Marks, attendance and the fee account stay with the Punggol enrolment; East Coast can read them as history. Tier 3 records move only when the holder releases them, and a release gives East Coast's holder access to ${esc(t.student.split(' ')[0])} only (DL-186).</p>`)}
+ <div style="height:16px"></div>${note('Legal hold on this student','LH-2026-002 pauses deletion of his records; it does not stop the transfer (DL-189).')}</div></div>`};
+SCR.topics=()=>{const dpl=V==='hannah';const rows=S.consent_topics.map(t=>`<tr><td><b>${esc(t.label)}</b><div class="note">${esc(t.topic_code)} · ${esc(t.source)}</div></td><td class="hide-ph">${t.consent_mode==='PER_EVENT'?'Per event':'Standing'}${t.renews==='EACH_ACADEMIC_YEAR'?' · renews each year':''}</td><td class="hide-ph">${t.answered_by==='SELF'?'The person':'Verified guardian'}</td><td class="hide-ph">${esc(t.purpose_code)}</td><td>${t.restricted?chip('Restricted','c-default')+' ':''}${t.brand_country?chip(t.brand_country,'c-info')+' ':''}${t.status==='ACTIVE'?chip('Active','c-success'):chip('Draft','c-default')}</td></tr>`).join('');
+ return page('Consent topics','GIIS Singapore · what the school asks families to agree to',dpl?'<button class="btn btn-primary">New topic</button>':'')+card('Topics',`<div class="tablewrap"><table><thead><tr><th>Topic</th><th class="hide-ph">How it is asked</th><th class="hide-ph">Who answers</th><th class="hide-ph">Purpose</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`)+
+ `<div style="height:16px"></div><div class="grid">${note('Student self-consent age · OQ-236','Left empty: guardians answer for every student under 18 until counsel sets the age per country.')}${note('Full topic list · OQ-235','Photos, events and counselling come from the GIIS handbook. Other topics per brand are pending.')}</div>`};
+SCR.sharing=()=>{const rows=S.sharing_records.map(s=>`<tr><td><b>${esc(s.recipient)}</b><div class="note">${esc(s.id)} · ${esc(s.source)}</div></td><td class="hide-ph">${esc(s.subjects)}</td><td class="hide-ph">${s.data_set.map(g=>esc(GROUP[g])).join(', ')}</td><td>${pend('OQ-07','Authority')}</td><td>${s.status==='SHARED'?chip('Shared '+fmtD(s.shared_on),'c-success'):pend('OQ-07','Waiting')}</td></tr>`).join('');
+ return page('Sharing log','Every disclosure outside the operating entity or data location (DL-187). Exports to regulators and boards write here automatically.')+card('Records',`<div class="tablewrap"><table><thead><tr><th>Recipient</th><th class="hide-ph">Who</th><th class="hide-ph">Data</th><th>Authority</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`)};
+SCR['dp-home']=()=>{const open=S.data_requests.filter(d=>d.status!=='COMPLETED').length;
+ return page('Data protection','GIIS Singapore · Data location: Singapore · [data controller — OQ-06]')+
+ `<div class="filters" style="margin-bottom:24px"><div class="stat"><b>${open}</b><span>Open data requests</span></div><div class="stat"><b>1</b><span>Incident being assessed</span></div><div class="stat"><b>1</b><span>Active legal hold</span></div><div class="stat"><b>1</b><span>Transfer waiting for rules</span></div></div>`+
+ `<div class="grid">${card('Needs you',`<div class="list-row"><div class="grow"><b>DI-2026-003 · Report card sent to the wrong family</b><div class="note">East Coast · detected ${fmtD('2026-12-03')}</div></div>${chip('Assessing','c-error')}</div><div class="list-row"><div class="grow"><b>DR-2026-006 · Copy of data for Aarav Sharma</b><div class="note">2 of 5 modules ready</div></div>${pend('OQ-243','Deadline')}</div><div class="list-row"><div class="grow"><b>DR-2026-004 · Deletion, former applicant</b><div class="note">Identity not checked yet</div></div>${chip('Waiting','c-warning')}</div>`)}
+ ${card('Settings this reads',`<p>Purposes, retention rules and privacy notices live in Admin Platform › Data protection (PA07–PA09). Retention periods: ${pend('OQ-43')}</p>`)}</div>`};
+SCR.requests=()=>{const d=S.data_requests.find(x=>x.id===sel.request);
+ const list=S.data_requests.map(x=>`<tr class="click" data-dr="${x.id}"><td><b>${esc(RQ[x.type])}</b><div class="note">${esc(x.id)} · ${esc(x.subject)}</div></td><td class="hide-ph">${esc(x.requester)}</td><td>${x.identity==='VERIFIED'?chip('Identity checked','c-success'):chip('Identity not checked','c-warning')}</td><td>${x.status==='COMPLETED'?chip('Completed','c-success'):pend('OQ-243','Deadline')}</td></tr>`).join('');
+ const lines=d.lines.map(l=>`<div class="list-row"><div class="grow"><b>${esc(l.module)}</b><div class="note">${esc(l.owner)}</div></div>${chip(l.status,/Ready|Done/.test(l.status)?'c-success':/Holder/.test(l.status)?'c-warning':'c-default')}</div>`).join('');
+ return page('Data requests','People asking about their own data, or a verified guardian for a child (DL-188). Each runs on a restricted case.')+
+ `<div class="bgrid">${card('Requests',`<div class="tablewrap"><table><thead><tr><th>Request</th><th class="hide-ph">From</th><th>Identity</th><th>Due</th></tr></thead><tbody>${list}</tbody></table></div>`)}
+ ${card(d.id+' · '+RQ[d.type],`<dl class="kv"><dt>About</dt><dd>${esc(d.subject)}</dd><dt>From</dt><dd>${esc(d.requester)}</dd><dt>Received</dt><dd>${fmtD(d.received)} by ${esc(d.via.toLowerCase())}</dd><dt>Case</dt><dd>${esc(d.case)} · restricted</dd><dt>Due</dt><dd>${pend('OQ-243','Deadline pending')}</dd></dl><h3 style="font-size:15px;margin:20px 0 4px">Sent to the modules that own the data</h3>${lines}<p class="note">Nothing is sent before identity is checked. Tier 3 is included only when its holder releases it. Corrections are made by the module that owns the field (DL-43).</p>`)}</div>`};
+SCR.incidents=()=>{const dpl=V==='hannah';
+ const form=card('Report a suspected data incident',`<p>Anyone can report. The Data Protection Lead for GIIS Singapore is told at once, and so is your Principal (DL-189).</p><dl class="kv"><dt>What happened</dt><dd><select><option>Sent to the wrong person</option><option>Lost device or paper</option><option>Someone saw data they shouldn't</option><option>Support or vendor access</option><option>Other</option></select></dd><dt>When did you notice</dt><dd>Today, 09:30</dd></dl><div style="margin-top:16px"><button class="btn btn-primary" data-toast="Reported. Hannah Koh and your Principal have been told.">Report</button></div>`);
+ if(!dpl) return page('Report an incident','If personal data may have gone to the wrong place, tell us straight away.')+form;
+ const rows=S.incidents.map(i=>`<tr><td><b>${esc(i.summary)}</b><div class="note">${esc(i.id)} · ${esc(i.campus)} · reported by ${esc(i.reported_by)}</div></td><td class="hide-ph">${fmtD(i.detected)}</td><td class="hide-ph">${i.people}</td><td>${i.status==='CLOSED'?chip('Closed · not notifiable','c-default'):chip('Assessing','c-error')}</td></tr>`).join('');
+ return page('Incidents','Restricted cases. Notification clocks per country: India 72 h report to the Board (Known); Singapore pending (OQ-245).')+card('Register',`<div class="tablewrap"><table><thead><tr><th>Incident</th><th class="hide-ph">Detected</th><th class="hide-ph">People</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`)+'<div style="height:16px"></div>'+
+ card('DI-2026-003 · Assessment',`<dl class="kv"><dt>Data involved</dt><dd>${chip('T2','c-default')} One Grade 4 report card</dd><dt>Is it a breach?</dt><dd><select><option>Choose…</option><option>Not a breach</option><option>Breach, not notifiable</option><option>Breach, notifiable</option></select></dd><dt>Who decides "notifiable"</dt><dd>${pend('OQ-244')}</dd><dt>Regulator deadline</dt><dd>${pend('OQ-245','Singapore timing pending')}</dd></dl>`)};
+SCR.holds=()=>{const rows=S.legal_holds.map(h=>`<tr><td><b>${esc(h.scope)}</b><div class="note">${esc(h.id)} · ${esc(h.reason)}</div></td><td class="hide-ph">${fmtD(h.placed_on)}</td><td class="hide-ph">${h.status==='ACTIVE'?'Review '+fmtD(h.review_on):'Lifted '+fmtD(h.lifted_on)}</td><td>${h.status==='ACTIVE'?chip('On hold','c-warning'):chip('Lifted','c-default')}</td></tr>`).join('');
+ return page('Legal holds','A hold pauses retention deletion and changes nothing else (DL-189). It never lifts itself.','<button class="btn btn-primary">Place a hold</button>')+card('Holds',`<div class="tablewrap"><table><thead><tr><th>What is held</th><th class="hide-ph">Placed</th><th class="hide-ph">Review</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div><p class="note">Who besides the Data Protection Lead may place a hold: OQ-246.</p>`)};
+
+function recDialog(name){$('#layer').innerHTML=`<div class="scrim" data-close><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h3 id="dh">Record an answer · ${esc(name)}</h3><p>Answers come from a verified guardian. Attach the form or email as evidence.</p>
+ <label>Topic</label><select><option>External competitions and events · Maths Olympiad</option><option>Photos on school social media</option></select>
+ <label>Answer</label><select><option>Consent given</option><option>Refused</option><option>Withdrawn</option></select>
+ <label>Given by</label><select><option>Verified guardian…</option></select>
+ <label>How it came in</label><select><option>Signed form (scan)</option><option>Email</option><option>MyGIIS</option></select>
+ <div class="row"><button class="btn" data-close>Cancel</button><button class="btn btn-primary" data-toast="Answer recorded with evidence." data-close>Save</button></div></div></div>`}
+function toast(t){const el=document.createElement('div');el.className='toast';el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),2600)}
+
+function render(){const v=viewer();$('#nav').innerHTML=navHTML();$('#meName').textContent=v.name;$('#meRole').textContent=v.title;$('#meAv').textContent=initials(v.name);
+ $('#scopeTxt').innerHTML=V==='hannah'?'GIIS <span class="sep">/</span> <b>Singapore</b>':'GIIS <span class="sep">/</span> Singapore <span class="sep">/</span> <b>SMART Campus Punggol</b>';
+ $('#view').innerHTML=(SCR[R]||SCR.transfers)();
+ document.querySelectorAll('#viewers button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===V))}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-r]');if(a){e.preventDefault();R=a.dataset.r;render();return}
+ const tr=e.target.closest('[data-tr]');if(tr){sel.transfer=tr.dataset.tr;R='transfer';render();return}
+ const dr=e.target.closest('[data-dr]');if(dr){sel.request=dr.dataset.dr;render();return}
+ const rc=e.target.closest('[data-rec]');if(rc){recDialog(rc.dataset.rec);return}
+ const t=e.target.closest('[data-toast]');if(t)toast(t.dataset.toast);
+ if(e.target.closest('[data-close]')&&(e.target.matches('[data-close]')||e.target.closest('button')))$('#layer').innerHTML='';
+ const vb=e.target.closest('#viewers button');if(vb){V=vb.dataset.v;R=NAV[V][0][1];render()}
+ const fb=e.target.closest('#frame button');if(fb){document.querySelectorAll('#frame button').forEach(b=>b.setAttribute('aria-pressed',b===fb));$('#stage').classList.toggle('mobile',fb.dataset.f==='phone')}
+ const tb=e.target.closest('#theme button');if(tb){document.querySelectorAll('#theme button').forEach(b=>b.setAttribute('aria-pressed',b===tb));if(tb.dataset.t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',tb.dataset.t)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#layer').innerHTML=''});
+render();
+})();
+
+</script>
+</body></html>

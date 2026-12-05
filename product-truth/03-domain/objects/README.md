@@ -26,8 +26,8 @@ A design object is something a user sees, finds and acts on. Each maps to dictio
 | OBJ-14 | Legal entity | OR07, OR08 | Tenancy and config | Global | T1 | [card](./OBJ-14-legal-entity.md) |
 | OBJ-15 | Class | CL01–CL07 (class, class plan, class staff, placement, house, rollover); year, term, pack, offering, grade and subject are OBJ-25 | Academic structure (Classes, DL-70) | Cell | T2 (rollover outcomes, move notes) | [card](./OBJ-15-class.md) |
 | OBJ-16 | Application | AD01–AD10 | Admissions | Cell | T3 (documents, SEN outcome) | [card](./OBJ-16-application.md) |
-| OBJ-17 | Consent | Consent, purpose | Engagement | Cell | T2 | Needs the Governance dictionary |
-| OBJ-18 | Transfer | Sharing record, two enrolments | Admissions with Engagement | Cell | T2 | Needs the Governance dictionary |
+| OBJ-17 | Consent | GV01–GV03 (consent topic, request, record; [governance dictionary](../governance-data-dictionary.md), DL-180) | Governance (DL-180; asks sent by Engagement) | Cell (topics global) | T2 | [card](./OBJ-17-consent.md) |
+| OBJ-18 | Campus transfer | GV04–GV06 (campus transfer, handover item, sharing record), two ST02 enrolments | Student Records (sharing record: Governance) | Cell | T3 (handover items) | [card](./OBJ-18-transfer.md) |
 | OBJ-19 | Mark and report card | AS01–AS13 (scheme template, assessment scheme, component, grade scale, promotion rule, assessment, mark sheet, mark, subject result, report card, appeal, promotion decision, predicted grade) | Assessment (DL-87) | Cell | T2 | [card](./OBJ-19-report-card.md) |
 | OBJ-20 | Attendance mark | AT01–AT10 (school day calendar, non-school day, register, mark, correction, leave request, gate event, rule, summary, alert) | Attendance (DL-97) | Cell | T2 (T3 certificates, ICA Case) | [card](./OBJ-20-attendance-mark.md) |
 | OBJ-21…22, OBJ-24 | Incident, wellbeing record, route | Architecture § High-level data model | Their modules | Cell | T2 or T3 | Needs a dictionary per module |
@@ -44,6 +44,8 @@ A design object is something a user sees, finds and acts on. Each maps to dictio
 | OBJ-34 | Data protection settings | PA07–PA09 (purpose, retention rule, privacy notice) | Identity and Access Registry (Admin Platform, DL-176) | Global | T1 | [card](./OBJ-34-data-protection-settings.md) |
 | OBJ-35 | Special access | A16–A18 (delegation, Tier 3 type grant, operator session) | Identity and Access Registry | Cell | T1 (opens T3 for A17) | [card](./OBJ-35-special-access.md) |
 | OBJ-36 | Access review | PA10, CC03 (review cycle, CAMPUS_ATTESTATION cases) | Identity and Access Registry with Engagement | Cell | T1 | [card](./OBJ-36-access-review.md) |
+| OBJ-37 | Data request | GV07, CC03 (DATA_REQUEST case) | Governance (DL-188) | Cell | T2 | [card](./OBJ-37-data-request.md) |
+| OBJ-38 | Data incident and legal hold | GV08, GV09, CC03 (DATA_INCIDENT case) | Governance (DL-189) | Cell | T2 | [card](./OBJ-38-data-incident.md) |
 
 ## Card format
 

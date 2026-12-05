@@ -106,6 +106,14 @@ Use these terms exactly in screens and specs. Where a term's definition is still
 | **Tier 1 / 2 / 3** | Internal / Confidential / Restricted sensitivity | Assumed mapping (DL-11) |
 | **Verifiable parental consent** | DPDP requirement for under-18s, using reliable ID or DigiLocker | Known (secondary legal source) |
 | **APAAR ID** | CBSE learner ID required for board exams; schools may record "refused" or "NOGEN" | Known |
+| **Consent topic** | One thing a school asks families to agree to (photos for social media, an external event, counselling), per brand-country (GV01) | Assumed (DL-181) |
+| **No answer** | Screen label for a consent not returned by the due date; treated as not given (GV03 NOT_GIVEN, HB p.168) | Assumed (DL-182) |
+| **Campus transfer** | A move to another campus inside one academic year, approved by both principals (GV04); a year-end move is a promotion (DL-54) | Known (HB p.235); model Assumed (DL-185) |
+| **Handover list** | What happens to each record group on a transfer: moves, history only, stays, holder decides (GV05) | Assumed (DL-186) |
+| **Sharing record** | Log entry for a disclosure outside the operating entity or data location (GV06) | Structure Confirmed (DL-44); entity Assumed (DL-187) |
+| **Data request** | A person's request about their own data, or a guardian's for a child (GV07) | Assumed (DL-188) |
+| **Data incident** | A suspected or confirmed personal data breach, on a restricted case (GV08) | Assumed (DL-189) |
+| **Legal hold** | Pauses retention deletion for a person or record set (GV09) | Assumed (DL-189) |
 
 ## Not to be confused
 
@@ -115,4 +123,6 @@ Use these terms exactly in screens and specs. Where a term's definition is still
 - **Leave request** (a parent asks for a student's days off, AT06, DL-101) ≠ **staff leave request** (an employee asks for leave, HR06, DL-153…DL-155). Screens say "Student leave" and "Staff leave" wherever both can appear (cross-module review, 28 Nov 2026).
 - **Offer** (admissions offer to a family, AD07) ≠ **job offer** (recruitment offer to a candidate, HR14).
 - **School day** (AT01 calendar, counts attendance) ≠ **working day** (CC09 calendar, counts case deadlines) ≠ **staff work pattern** (HR01, counts leave days).
+- **Read acknowledgement** ("I have read this" on an announcement, CC13, DL-128) ≠ **consent** (GV03). Screens never turn one into the other.
+- **Campus transfer** (within a year, GV04) ≠ **promotion** (year end, may change campus, DL-54) ≠ **course change** (same campus, new contract, HB p.234).
 - **Term** (academic, AC08) ≠ **billing period** (fees, FB04), even where both are called "Term" (DL-114).

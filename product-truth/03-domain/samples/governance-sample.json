@@ -1,0 +1,635 @@
+{
+  "_about": "Synthetic sample for Governance screens (OBJ-17 Consent, OBJ-18 Campus transfer, OBJ-37 Data request, OBJ-38 Data incident and legal hold). All people, answers, dates, cases and incidents are invented. Consent topics are GIIS handbook examples (HB p.157, p.168, p.201); the full list per brand is OQ-235. Controller, sharing authority, data request deadlines and Singapore breach timings stay pending (OQ-06, OQ-07, OQ-243, OQ-245). Dictionary: product-truth/03-domain/governance-data-dictionary.md (DL-180 Confirmed; DL-181..DL-189 Assumed, 5 Dec 2026).",
+  "today": "2026-12-04T09:30:00+08:00",
+  "viewers": [
+    {
+      "key": "lina",
+      "name": "Lina Goh",
+      "role": "ADMISSIONS",
+      "title": "Admissions Officer · SMART Campus Punggol",
+      "scope_node": "gsg/giis/giis-sg/sg-pgl",
+      "_note": "Campus office: records consent answers in v1 (DL-183), runs transfers."
+    },
+    {
+      "key": "anita",
+      "name": "Dr Anita Rao",
+      "role": "CAMPUS_LEADER",
+      "title": "Principal · SMART Campus Punggol",
+      "scope_node": "gsg/giis/giis-sg/sg-pgl",
+      "_note": "Origin principal on the transfer."
+    },
+    {
+      "key": "priya",
+      "name": "Priya Nair",
+      "role": "TEACHER",
+      "title": "Subject Teacher · CBSE 6-8 Maths (teacher in charge, Maths Olympiad)",
+      "scope_node": "gsg/giis/giis-sg/sg-pgl",
+      "_note": "Sees consent chips for her event only."
+    },
+    {
+      "key": "hannah",
+      "name": "Hannah Koh",
+      "role": "DATA_PROTECTION_LEAD",
+      "title": "Data Protection Lead · GIIS Singapore",
+      "scope_node": "gsg/giis/giis-sg",
+      "_note": "Role from DL-176; who holds it is OQ-201."
+    }
+  ],
+  "campuses": [
+    {
+      "code": "SG-PGL",
+      "name": "SMART Campus Punggol",
+      "principal": "Dr Anita Rao",
+      "data_location": "Singapore",
+      "operating_entity": "[operating entity — OQ-02]"
+    },
+    {
+      "code": "SG-ECS",
+      "name": "East Coast Campus",
+      "principal": "Suresh Pillai",
+      "data_location": "Singapore",
+      "operating_entity": "[operating entity — OQ-02]",
+      "_note": "Running status OQ-57; type A example per gsg-landscape § 5."
+    },
+    {
+      "code": "IN-NOI",
+      "name": "GIIS Noida",
+      "principal": "Dr Meenakshi Bhatt",
+      "data_location": "India",
+      "operating_entity": "[operating entity — OQ-02]"
+    }
+  ],
+  "consent_topics": [
+    {
+      "topic_code": "PHOTO_SOCIAL_MEDIA",
+      "label": "Photos on school social media",
+      "purpose_code": "SCHOOL_PROMOTION",
+      "subject_type": "STUDENT",
+      "answered_by": "GUARDIAN",
+      "consent_mode": "STANDING",
+      "renews": "EACH_ACADEMIC_YEAR",
+      "restricted": false,
+      "evidence_required": [
+        "SIGNED_FORM",
+        "EMAIL",
+        "MYGIIS"
+      ],
+      "status": "ACTIVE",
+      "source": "HB p.201",
+      "_note": "Renewal yearly is Assumed (OQ-237). SCHOOL_PROMOTION is a candidate purpose not yet in PA07 (OQ-200)."
+    },
+    {
+      "topic_code": "EXTERNAL_EVENT",
+      "label": "External competitions and events",
+      "purpose_code": "EDUCATION_DELIVERY",
+      "subject_type": "STUDENT",
+      "answered_by": "GUARDIAN",
+      "consent_mode": "PER_EVENT",
+      "renews": "NEVER",
+      "restricted": false,
+      "evidence_required": [
+        "SIGNED_FORM",
+        "EMAIL",
+        "MYGIIS"
+      ],
+      "status": "ACTIVE",
+      "source": "HB p.168"
+    },
+    {
+      "topic_code": "COUNSELLING_SESSIONS",
+      "label": "Individual counselling sessions",
+      "purpose_code": "SAFEGUARDING",
+      "subject_type": "STUDENT",
+      "answered_by": "GUARDIAN",
+      "consent_mode": "STANDING",
+      "renews": "NEVER",
+      "restricted": true,
+      "evidence_required": [
+        "SIGNED_FORM"
+      ],
+      "status": "ACTIVE",
+      "source": "HB p.157",
+      "_note": "Restricted: counselling team and Data Protection Lead only (DL-181)."
+    },
+    {
+      "topic_code": "MARKETING_CONTACT",
+      "label": "News and events by email",
+      "purpose_code": "SCHOOL_PROMOTION",
+      "subject_type": "GUARDIAN",
+      "answered_by": "SELF",
+      "consent_mode": "STANDING",
+      "renews": "NEVER",
+      "restricted": false,
+      "evidence_required": [
+        "EMAIL",
+        "MYGIIS"
+      ],
+      "status": "DRAFT",
+      "source": "AD01 marketing_consent (OQ-69)"
+    },
+    {
+      "topic_code": "APAAR_ID",
+      "label": "APAAR ID for CBSE",
+      "purpose_code": "REGULATORY_REPORT",
+      "subject_type": "STUDENT",
+      "answered_by": "GUARDIAN",
+      "consent_mode": "STANDING",
+      "renews": "NEVER",
+      "restricted": false,
+      "evidence_required": [
+        "SIGNED_FORM"
+      ],
+      "status": "ACTIVE",
+      "brand_country": "GIIS India",
+      "source": "RES-F05",
+      "_note": "India; verification method OQ-238."
+    }
+  ],
+  "consent_request": {
+    "id": "CR-2026-014",
+    "topic_code": "EXTERNAL_EVENT",
+    "title": "Inter-school Mathematics Olympiad",
+    "event_date": "2027-01-15",
+    "venue": "Singapore Science Centre (sample)",
+    "teacher_in_charge": "Priya Nair",
+    "campus": "SG-PGL",
+    "audience": "Selected team: 8 students, Grades 7-8",
+    "sent_on": "2026-11-27",
+    "due_date": "2026-12-08",
+    "announcement": "ANN-2026-311",
+    "status": "SENT",
+    "lines": [
+      {
+        "student": "Aarav Sharma",
+        "number": "GS-2024-001842",
+        "class": "7B",
+        "status": "GIVEN",
+        "by": "Neha Sharma (Mother)",
+        "channel": "MYGIIS",
+        "on": "2026-11-28"
+      },
+      {
+        "student": "Rohan Mehta",
+        "number": "GS-2021-000455",
+        "class": "8A",
+        "status": "NOT_GIVEN",
+        "by": null,
+        "channel": null,
+        "on": null,
+        "_note": "Transfer to East Coast in progress."
+      },
+      {
+        "student": "Meera Pillai",
+        "number": "GS-2024-002214",
+        "class": "7B",
+        "status": "GIVEN",
+        "by": "Arun Pillai (Father)",
+        "channel": "SIGNED_FORM",
+        "on": "2026-11-30"
+      },
+      {
+        "student": "Tan Jun Hao",
+        "number": "GS-2023-002577",
+        "class": "7A",
+        "status": "REFUSED",
+        "by": "Tan Li Ying (Mother)",
+        "channel": "EMAIL",
+        "on": "2026-12-01"
+      },
+      {
+        "student": "Siddharth Rao",
+        "number": "GS-2022-001988",
+        "class": "8A",
+        "status": "GIVEN",
+        "by": "Kiran Rao (Mother)",
+        "channel": "MYGIIS",
+        "on": "2026-11-29"
+      },
+      {
+        "student": "Hana Yusof",
+        "number": "GS-2024-002390",
+        "class": "7B",
+        "status": "NOT_GIVEN",
+        "by": null,
+        "channel": null,
+        "on": null
+      },
+      {
+        "student": "Kiara D'Souza",
+        "number": "GS-2023-002702",
+        "class": "8B",
+        "status": "GIVEN",
+        "by": "Rhea D'Souza (Mother)",
+        "channel": "SIGNED_FORM",
+        "on": "2026-12-02"
+      },
+      {
+        "student": "Ethan Wong",
+        "number": "GS-2022-001744",
+        "class": "8B",
+        "status": "NOT_GIVEN",
+        "by": null,
+        "channel": null,
+        "on": null
+      }
+    ]
+  },
+  "student_consents": {
+    "student": "Aarav Sharma",
+    "number": "GS-2024-001842",
+    "class": "7B · CBSE Grade 7",
+    "campus": "SG-PGL",
+    "guardians": [
+      {
+        "name": "Neha Sharma",
+        "relationship": "MOTHER",
+        "verification": "VERIFIED"
+      },
+      {
+        "name": "Vikram Sharma",
+        "relationship": "FATHER",
+        "verification": "VERIFIED"
+      }
+    ],
+    "current": [
+      {
+        "topic_code": "PHOTO_SOCIAL_MEDIA",
+        "status": "REFUSED",
+        "valid_to": "2027-03-31",
+        "_note": "Neha GIVEN 10 Apr 2026; Vikram REFUSED 2 Dec 2026. Refusal wins (DL-184)."
+      },
+      {
+        "topic_code": "EXTERNAL_EVENT",
+        "status": "GIVEN",
+        "event": "Inter-school Mathematics Olympiad · 15 Jan 2027"
+      },
+      {
+        "topic_code": "COUNSELLING_SESSIONS",
+        "status": "RESTRICTED"
+      }
+    ],
+    "history": [
+      {
+        "topic_code": "PHOTO_SOCIAL_MEDIA",
+        "status": "REFUSED",
+        "by": "Vikram Sharma (Father)",
+        "channel": "EMAIL",
+        "on": "2026-12-02",
+        "recorded_by": "Lina Goh",
+        "evidence": "Email 2 Dec 2026, 21:14"
+      },
+      {
+        "topic_code": "EXTERNAL_EVENT",
+        "status": "GIVEN",
+        "by": "Neha Sharma (Mother)",
+        "channel": "MYGIIS",
+        "on": "2026-11-28",
+        "recorded_by": "Lina Goh",
+        "evidence": "MyGIIS form 88213"
+      },
+      {
+        "topic_code": "PHOTO_SOCIAL_MEDIA",
+        "status": "GIVEN",
+        "by": "Neha Sharma (Mother)",
+        "channel": "SIGNED_FORM",
+        "on": "2026-04-10",
+        "recorded_by": "Lina Goh",
+        "evidence": "Scan, start-of-year pack"
+      },
+      {
+        "topic_code": "PHOTO_SOCIAL_MEDIA",
+        "status": "WITHDRAWN",
+        "by": "System",
+        "channel": "SYSTEM",
+        "on": "2026-03-31",
+        "recorded_by": "System",
+        "evidence": "Year ended (AY 2025-26)",
+        "_note": "Shown as expired; yearly renewal OQ-237."
+      }
+    ]
+  },
+  "transfers": [
+    {
+      "id": "TR-2026-007",
+      "student": "Rohan Mehta",
+      "number": "GS-2021-000455",
+      "guardian": "Rajesh Mehta (Father)",
+      "from": "SG-PGL · CBSE Grade 8 · 8A",
+      "to": "SG-ECS · CBSE Grade 8",
+      "type": "A_SAME_ENTITY",
+      "type_note": "Same data location (Singapore); same operating entity assumed for the sample (OQ-248)",
+      "requested_on": "2026-11-20",
+      "requested_via": "MYGIIS",
+      "requested_start": "2027-01-04",
+      "reason": "Family moving to Marine Parade",
+      "case": "CS-2026-1184",
+      "acknowledged_on": "2026-11-23",
+      "exit_interview_on": "2026-11-27",
+      "decide_by": "2026-12-11",
+      "dues_check": "CLEAR",
+      "seat_check": "AVAILABLE",
+      "origin_decision": "APPROVE",
+      "receiving_decision": null,
+      "status": "IN_REVIEW",
+      "handover": [
+        {
+          "group": "PROFILE",
+          "tier": "T1",
+          "handling": "MOVES"
+        },
+        {
+          "group": "GUARDIANS_CONTACTS",
+          "tier": "T2",
+          "handling": "MOVES"
+        },
+        {
+          "group": "DOCUMENTS",
+          "tier": "T2",
+          "handling": "MOVES"
+        },
+        {
+          "group": "ENROLMENT_HISTORY",
+          "tier": "T1",
+          "handling": "MOVES"
+        },
+        {
+          "group": "CONSENTS",
+          "tier": "T2",
+          "handling": "MOVES",
+          "_note": "Per-event consents restart; carry-over OQ-241"
+        },
+        {
+          "group": "ASSESSMENT_HISTORY",
+          "tier": "T2",
+          "handling": "HISTORY_READ"
+        },
+        {
+          "group": "ATTENDANCE_SUMMARY",
+          "tier": "T2",
+          "handling": "HISTORY_READ"
+        },
+        {
+          "group": "FEE_ACCOUNT",
+          "tier": "T2",
+          "handling": "HISTORY_READ"
+        },
+        {
+          "group": "CASES",
+          "tier": "T2",
+          "handling": "STAYS"
+        },
+        {
+          "group": "MEDICAL",
+          "tier": "T3",
+          "handling": "HOLDER_DECIDES",
+          "holder": "Ms Tan Hui Min (Nurse)",
+          "decision": "RELEASE",
+          "decided_on": "2026-12-01"
+        },
+        {
+          "group": "SEN_OUTCOME",
+          "tier": "T3",
+          "handling": "HOLDER_DECIDES",
+          "holder": "School Counsellor",
+          "decision": null
+        },
+        {
+          "group": "CHILD_PROTECTION",
+          "tier": "T3",
+          "handling": "HOLDER_DECIDES",
+          "holder": "Designated Person for Child Protection",
+          "decision": null,
+          "_note": "Screens never show whether a record exists."
+        }
+      ]
+    },
+    {
+      "id": "TR-2026-009",
+      "student": "Kabir Malhotra",
+      "number": "GS-2023-002981",
+      "guardian": "Amit Malhotra (Father)",
+      "from": "IN-NOI · CBSE Grade 5",
+      "to": "SG-PGL · CBSE Grade 5",
+      "type": "C_OTHER_COUNTRY",
+      "requested_on": "2026-12-01",
+      "requested_via": "IN_PERSON",
+      "requested_start": "2027-01-04",
+      "case": "CS-2026-1203",
+      "dues_check": "NOT_CHECKED",
+      "seat_check": "WAITLIST",
+      "status": "WAITING_FOR_SHARING_RULES",
+      "sharing_record": "SR-2026-041",
+      "_note": "Type C stops before any data moves (DL-185, OQ-07)."
+    },
+    {
+      "id": "TR-2026-004",
+      "student": "Kavya Nair",
+      "number": "GS-2022-001603",
+      "from": "SG-ECS · CBSE Grade 6 · 6A",
+      "to": "SG-PGL · CBSE Grade 6 · 6C",
+      "type": "A_SAME_ENTITY",
+      "requested_on": "2026-09-14",
+      "requested_start": "2026-10-12",
+      "status": "APPLIED",
+      "applied_on": "2026-10-09"
+    }
+  ],
+  "sharing_records": [
+    {
+      "id": "SR-2026-041",
+      "kind": "TRANSFER",
+      "recipient": "GIIS SMART Campus Punggol (other data location)",
+      "from_location": "India",
+      "to_location": "Singapore",
+      "subjects": "Kabir Malhotra",
+      "data_set": [
+        "PROFILE",
+        "GUARDIANS_CONTACTS",
+        "ENROLMENT_HISTORY"
+      ],
+      "purpose": "ADMISSIONS_DECISION",
+      "authority": null,
+      "status": "WAITING_FOR_AUTHORITY",
+      "source": "TR-2026-009"
+    },
+    {
+      "id": "SR-2026-038",
+      "kind": "REGULATOR",
+      "recipient": "ICA (Student Pass)",
+      "from_location": "Singapore",
+      "subjects": "1 student",
+      "data_set": [
+        "PROFILE",
+        "IMMIGRATION"
+      ],
+      "purpose": "REGULATORY_REPORT",
+      "authority": null,
+      "status": "SHARED",
+      "shared_on": "2026-11-26",
+      "shared_by": "Lina Goh",
+      "source": "Case CS-2026-1150 (STUDENT_PASS)"
+    },
+    {
+      "id": "SR-2026-035",
+      "kind": "EXAM_BOARD",
+      "recipient": "CBSE (list of candidates, Grade 10)",
+      "from_location": "Singapore",
+      "subjects": "Cohort: CBSE Grade 10, SG-PGL and SG-ECS (64)",
+      "data_set": [
+        "PROFILE",
+        "ENROLMENT_HISTORY"
+      ],
+      "purpose": "REGULATORY_REPORT",
+      "authority": null,
+      "status": "SHARED",
+      "shared_on": "2026-11-18",
+      "shared_by": "System export",
+      "source": "Board export job 2026-11-18"
+    },
+    {
+      "id": "SR-2026-031",
+      "kind": "INSURER",
+      "recipient": "Medical insurer (sample)",
+      "from_location": "Singapore",
+      "subjects": "Cohort: Student Pass holders, SG (212)",
+      "data_set": [
+        "PROFILE"
+      ],
+      "purpose": "REGULATORY_REPORT",
+      "authority": null,
+      "status": "SHARED",
+      "shared_on": "2026-11-02",
+      "shared_by": "Siti Rahman",
+      "source": "Manual disclosure"
+    }
+  ],
+  "data_requests": [
+    {
+      "id": "DR-2026-006",
+      "type": "ACCESS_COPY",
+      "subject": "Aarav Sharma",
+      "requester": "Vikram Sharma (Father, verified)",
+      "received": "2026-11-30",
+      "via": "EMAIL",
+      "identity": "VERIFIED",
+      "due": null,
+      "case": "CS-2026-1199",
+      "status": "IN_PROGRESS",
+      "lines": [
+        {
+          "module": "Student Records",
+          "owner": "Lina Goh",
+          "status": "Ready"
+        },
+        {
+          "module": "Assessment",
+          "owner": "Meera Joshi",
+          "status": "Ready"
+        },
+        {
+          "module": "Attendance",
+          "owner": "Farah Ismail",
+          "status": "In progress"
+        },
+        {
+          "module": "Communications (messages)",
+          "owner": "Priya Menon",
+          "status": "Not started"
+        },
+        {
+          "module": "Medical (Tier 3)",
+          "owner": "Ms Tan Hui Min",
+          "status": "Holder to release"
+        }
+      ]
+    },
+    {
+      "id": "DR-2026-005",
+      "type": "CORRECTION",
+      "subject": "Michelle Tan",
+      "requester": "Michelle Tan (self)",
+      "received": "2026-11-24",
+      "via": "MYGIIS",
+      "identity": "VERIFIED",
+      "due": null,
+      "case": "CS-2026-1176",
+      "status": "COMPLETED",
+      "outcome": "COMPLETED",
+      "lines": [
+        {
+          "module": "Student Records (address)",
+          "owner": "Lina Goh",
+          "status": "Done 25 Nov"
+        }
+      ]
+    },
+    {
+      "id": "DR-2026-004",
+      "type": "DELETION",
+      "subject": "Former applicant (2024)",
+      "requester": "Parent of former applicant",
+      "received": "2026-11-12",
+      "via": "EMAIL",
+      "identity": "NOT_YET",
+      "due": null,
+      "case": "CS-2026-1131",
+      "status": "WAITING",
+      "_note": "Retention period for unsuccessful applications is OQ-69."
+    }
+  ],
+  "incidents": [
+    {
+      "id": "DI-2026-003",
+      "kind": "WRONG_RECIPIENT",
+      "summary": "Grade 4 report card emailed to the wrong family",
+      "campus": "SG-ECS",
+      "detected": "2026-12-03T16:40:00+08:00",
+      "reported_by": "Suresh Pillai",
+      "tiers": [
+        "T2"
+      ],
+      "people": 1,
+      "case": "CS-2026-1210",
+      "assessment": null,
+      "status": "ASSESSING",
+      "clock": "Singapore notification timings pending · OQ-245"
+    },
+    {
+      "id": "DI-2026-002",
+      "kind": "LOST_DEVICE_OR_PAPER",
+      "summary": "Field trip list with emergency contacts left on a bus",
+      "campus": "SG-PGL",
+      "detected": "2026-10-21T15:05:00+08:00",
+      "reported_by": "Kumar Selvam",
+      "tiers": [
+        "T2"
+      ],
+      "people": 31,
+      "case": "CS-2026-0987",
+      "assessment": "BREACH_NOT_NOTIFIABLE",
+      "status": "CLOSED",
+      "_note": "Recovered within the hour."
+    }
+  ],
+  "legal_holds": [
+    {
+      "id": "LH-2026-002",
+      "scope": "Student: Rohan Mehta (all records)",
+      "reason": "Parent complaint escalated to the Dispute Resolution Committee",
+      "case": "CS-2026-1044",
+      "placed_by": "Hannah Koh",
+      "placed_on": "2026-10-30",
+      "review_on": "2027-01-29",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "LH-2026-001",
+      "scope": "Record type: CASE × SG-ECS, 2025",
+      "reason": "Regulator inspection request (sample)",
+      "placed_by": "Hannah Koh",
+      "placed_on": "2026-06-02",
+      "lifted_on": "2026-09-15",
+      "status": "LIFTED"
+    }
+  ]
+}

@@ -191,6 +191,16 @@ The "Linked" column uses the old flat file numbers: `00` = admin-platform brief,
 | DL-177 | Setting definitions catalogue (PA06): each key once with owner module, allowed levels, default (empty = Not set) and override policy | **Confirmed** (Henry, 28 Nov 2026) | admin platform dictionary |
 | DL-178 | New Brand Admin role at a Brand node for setup, switch-on, grants and accounts in that brand; definitions stay with Global Admin; second Global Admin approves Brand or Global Admin grants (DL-09) | **Confirmed** (Henry, 28 Nov 2026) | admin platform dictionary |
 | DL-179 | Admin Platform navigation by task: Setup · People and access · Data protection · Audit; staff screens move to Staff & HR; definitions global, assignments and audit in the campus's data location | **Confirmed** (Henry, 28 Nov 2026) | admin platform dictionary |
+| DL-180 | Governance scope (full): consent topics, requests and records (OBJ-17); campus transfers with handover lists and sharing records (OBJ-18); data requests, data incidents and legal holds (OBJ-37, OBJ-38); module `governance`, entities GV01–GV09; consent owner moves from Engagement to Governance | **Confirmed** (Henry, 5 Dec 2026, decision card "Full data governance") | governance dictionary, DL-44 |
+| DL-181 | Consent is asked per topic: a brand-country catalogue linked to a purpose (PA07) with subject, who answers, standing or per event, yearly renewal and a restricted flag | Assumed | GV01, HB p.157, p.168, p.201 |
+| DL-182 | No answer by the due date means not given; withdrawal works at once and keeps the record; the newest answer counts, nothing is overwritten | Assumed | GV03, HB p.168 |
+| DL-183 | Consent asks go out through Communications; in v1 the campus office records answers with evidence; families answer in the Parent app later | Assumed | GV02, GV03, DL-118, DL-128 |
+| DL-184 | Any verified guardian may answer for a child; if guardians disagree, refusal wins; student self-consent age is a country setting left empty (OQ-236) | Assumed | GV03, DL-07, DL-25, OQ-11 |
+| DL-185 | Within-year campus transfers run on one CAMPUS_TRANSFER case; both principals approve; GIIS SG checks dues and notice; type A designed in full, types B–D stop at "Waiting for data sharing rules" | Assumed | GV04, HB p.234–236, gsg-landscape § 5, OQ-07 |
+| DL-186 | Each transfer has a handover list: profile, guardians, documents, enrolment history and consents move; marks, attendance summary and fee account stay as readable history; cases stay; Tier 3 moves only when the holder releases it | Assumed | GV05, A17, DL-24 |
+| DL-187 | Every disclosure outside the operating entity or data location writes a sharing record (transfers B–D, regulators, exam boards, insurers); authority empty until OQ-07 | Assumed | GV06, DL-44 |
+| DL-188 | Data requests (access, correction, deletion, withdrawal, objection) run on a RESTRICTED DATA_REQUEST case for the brand-country Data Protection Lead; identity first; corrections routed to the owning module; deadlines pending (OQ-243) | Assumed | GV07, DL-43, DL-176 |
+| DL-189 | Data incidents are RESTRICTED DATA_INCIDENT cases any staff member can open; the Data Protection Lead assesses and records notifications with a country clock (IN 72 h); legal holds pause retention only | Assumed | GV08, GV09, PA08 |
 | DL-190 | One public holiday list per brand-country (OR03 `holiday_calendar_ref`); Attendance non-school days (AT02), the case working-day calendar (CC09) and staff leave days read it; campuses add only their own closures | **Confirmed** (Henry, 28 Nov 2026, "Ok all" on the cross-module review) | OQ-230; OR03, AT02, CC09, SR-HR-05 |
 | DL-191 | Period registers key to the dated lesson (AT03 `dated_lesson_id` → TE11) and cover its teaching group, so a group drawn from several classes has one register; day registers stay by class | **Confirmed** (Henry, 28 Nov 2026) | OQ-231; AT03, TE04, TE11 |
 | DL-192 | Student Directory v1.1: ST02 enrolment holds `grade_level_id` (FK:AC02) as its join key; `grade_level_code` stays as a display label | **Confirmed** (Henry, 28 Nov 2026) | OQ-232; ST02, AC02 |
@@ -592,6 +602,14 @@ The "Linked" column uses the old flat file numbers: `00` = admin-platform brief,
 - **Builds on.** DL-02, DL-05, DL-08, DL-16…DL-20, DL-32…DL-53, DL-69, DL-73, DL-147, DL-149. Uses the held DL-09, DL-13, DL-14 and DL-21 as they stand; they stay Assumed until Henry discusses them.
 - **Open.** OQ-194…OQ-210 (section V), plus OQ-06, OQ-09, OQ-15, OQ-27, OQ-43, OQ-58, OQ-192.
 - **Status.** DL-165…DL-179 all Confirmed (Henry, 28 Nov 2026; OQ-196 answered: brand-country head signs off go-live; DL-168 changed to per brand; DL-169 changed to one GSG-wide identity provider, new OQ-210).
+
+### DL-180…DL-189 — Governance
+- **Context.** Admin Platform, Cases & Communications, Admissions and the Student Directory all pointed at Consent (OBJ-17) and Transfer (OBJ-18) as "Governance, later", and DL-44 confirmed consent and sharing records without fields. On 5 Dec 2026 Henry asked to keep completing v1 and chose Governance as the first gap, then the full width ("Full data governance").
+- **Decision.** See the table above and [governance dictionary § Decisions](../03-domain/governance-data-dictionary.md#decisions-dl-180-confirmed-dl-181dl-189-assumed-awaiting-henry).
+- **Why.** Gives consent, transfers, sharing, data requests, incidents and legal holds an entity and a screen before more modules (Activities, Wellbeing) depend on consent; DPDP core duties start ≈ May 2027 (regulatory-context).
+- **Builds on.** DL-07, DL-24, DL-25, DL-31, DL-39…DL-47, DL-54, DL-62, DL-63, DL-118, DL-119, DL-128, DL-176. Legal slots (controller, authority, deadlines) stay empty (OQ-06, OQ-07, OQ-243, OQ-245).
+- **Open.** OQ-235…OQ-248 (section W), plus OQ-02, OQ-06, OQ-07, OQ-10, OQ-11, OQ-21.
+- **Status.** DL-180 Confirmed (Henry, 5 Dec 2026). DL-181…DL-189 Assumed, one card each.
 
 ### DL-190…DL-194 — Cross-module consistency review
 - **Context.** The [28 Nov 2026 review](./reviews/2026-11-28-cross-module-review.md) of all ten module dictionaries fixed mechanical issues (keys, statuses, terms) and raised five items that needed a decision (OQ-230…OQ-234).
