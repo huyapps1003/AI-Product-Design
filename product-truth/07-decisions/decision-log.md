@@ -206,7 +206,7 @@ The "Linked" column uses the old flat file numbers: `00` = admin-platform brief,
 | DL-192 | Student Directory v1.1: ST02 enrolment holds `grade_level_id` (FK:AC02) as its join key; `grade_level_code` stays as a display label | **Confirmed** (Henry, 28 Nov 2026) | OQ-232; ST02, AC02 |
 | DL-193 | Key columns carry the target's key name with an optional role prefix (`grade_level_id`, `programme_offering_id`, `pack_subject_id`); Key cells name the entity ID | **Confirmed** (Henry, 28 Nov 2026) | OQ-233; CONVENTIONS § 3 |
 | DL-194 | The Admin Platform dictionary is the home of Person (first defined there in PR #30); module `FK:Person` fields point at it | **Confirmed** (Henry, 28 Nov 2026) | OQ-234; admin platform dictionary |
-| DL-211 | Core dataset overview (`03-domain/core-dataset.md`) maps schools, campuses and people; entities keep their home dictionaries | Assumed | core-dataset; DL-43, DL-194 |
+| DL-211 | Core dataset overview (`03-domain/core-dataset.md`) maps schools, campuses and people; entities keep their home dictionaries | **Confirmed** (Henry, 5 Dec 2026) | core-dataset; DL-43, DL-194 |
 | DL-212 | "School" is a plain word, not a data level: screens name Brand, Campus or Operating entity; no School level in the tree | Assumed | core-dataset G1; DL-40, DL-49; OQ-266 |
 | DL-213 | Tree profiles get named keys equal to the node ID: `brand_id` (OR02), `brand_country_id` (OR03), `segment_id` (OR05); `brand_country_node_id` renamed | Assumed | core-dataset I1; DL-48, DL-193 |
 | DL-214 | Campus contact card on OR04 (address, phone, email, website; Tier 1); campus head shown from `CAMPUS_LEADER`, never typed; brand website | Assumed | core-dataset G2; OQ-52 |
