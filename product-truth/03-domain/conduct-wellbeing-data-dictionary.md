@@ -1,6 +1,6 @@
 # Global Campus OS — Conduct & Wellbeing Data Dictionary v0.1 (draft)
 
-**Status:** Proposed draft, 5 Dec 2026. DL-200 Confirmed (scope, Henry 5 Dec 2026); DL-201…DL-210 Assumed, awaiting Henry; OQ-249…OQ-264 Open · **Owner:** Henry
+**Status:** Proposed draft, 5 Dec 2026. DL-200, DL-201 Confirmed (Henry 5 Dec 2026); DL-202…DL-210 Assumed, awaiting Henry; OQ-249…OQ-264 Open · **Owner:** Henry
 **Cites:** [Architecture v1](../00-sources/Global_Campus_OS_Product_Architecture_v1.md) § Domains and modules (module 5 "Attendance and Conduct: incidents, sanctions, houses"; module 6 "Wellbeing and Inclusion: sick bay, counselling, SEN; access arrangements, safety"), § High-level data model (Incident, Sanction; Counselling note, SEN profile, Access arrangement, "most restricted tier"), § Users and roles (Counsellor; Discipline committee), § Security ("child protection and discipline cases are restricted to the designated officers and committees"; Tier 3 never sent to AI) · GIIS Student Handbook 2025–26 (HB) p.155–164 (SEN and inclusion, Student Support Department, documentation), p.169 (houses), p.170–172 (Policy on Discipline), p.173 (Code of Conduct), p.174–183 (corrective measures by stage), p.196 (mobile phones), p.205–209 (suspension and expulsion), p.210–213 (Child Protection Policy) · [student directory](./student-directory-data-dictionary.md) ST01, ST02, ST05, ST08 · [classes](./classes-data-dictionary.md) CL01, CL03, CL05 · [attendance](./attendance-data-dictionary.md) AT03, AT10 · [assessment](./assessment-data-dictionary.md) AS06, AS08 · [admissions](./admissions-data-dictionary.md) AD05 · [cases & communications](./cases-communications-data-dictionary.md) CC01–CC07, CC15 · [staff & HR](./staff-hr-data-dictionary.md) E04, STAFF_CONCERN · [governance](./governance-data-dictionary.md) GV01, GV03, GV05 · [admin platform](./admin-platform-data-dictionary.md) A15, A17 · DL-04, DL-11, DL-19, DL-30, DL-36, DL-43, DL-53, DL-60, DL-66, DL-69, DL-95, DL-97, DL-106, DL-118, DL-120, DL-125, DL-126, DL-129, DL-163, DL-181, DL-186 · OQ-11, OQ-20, OQ-190, OQ-236
 **Tóm tắt (VI):** Từ điển dữ liệu cho Hạnh kiểm (module `attendance_conduct`, phần Conduct) và Phúc lợi học sinh (module `wellbeing`): danh mục hành vi và thang biện pháp khắc phục, ghi nhận sự việc và khen thưởng (OBJ-21), đình chỉ và đuổi học trên hồ sơ kỷ luật hạn chế, giới thiệu đến bộ phận hỗ trợ học sinh, buổi tư vấn, hồ sơ và kế hoạch hỗ trợ SEN, điều chỉnh thi cử (OBJ-22), và mối lo ngại bảo vệ trẻ em (OBJ-39). Y tế và phòng y tế để sau. Henry đã chọn phạm vi ngày 5/12/2026 (DL-200); DL-201…DL-210 đang chờ Henry duyệt.
 
@@ -44,8 +44,8 @@ Henry chose this scope on 5 Dec 2026 ("Conduct + wellbeing core", DL-200 **Confi
 
 | ID | Entity | Home | Status |
 |---|---|---|---|
-| CD01 | Behaviour Category | Global (per brand-country) | Known (HB p.173–183, p.196); entity Assumed (DL-201); list Open (OQ-249) |
-| CD02 | Corrective Ladder Step | Global (per brand-country) | Known (HB p.174–183 by stage and occurrence); entity Assumed (DL-201) |
+| CD01 | Behaviour Category | Global (per brand-country) | Known (HB p.173–183, p.196); entity Confirmed (DL-201); list Open (OQ-249) |
+| CD02 | Corrective Ladder Step | Global (per brand-country) | Known (HB p.174–183 by stage and occurrence); entity Confirmed (DL-201) |
 | CD03 | Behaviour Entry (OBJ-21) | Cell | Known need (Arch: Incident); model Assumed (DL-202) |
 | CD04 | Entry Student | Cell | Assumed (DL-202) |
 | CD05 | Corrective Action | Cell | Known (HB p.174–183 measures); model Assumed (DL-202, DL-203) |
@@ -124,7 +124,7 @@ Referenced, not redefined: Person, A01, A15, A17 (admin platform); ST01, ST02, S
 | behaviour_entry_id | UUID | FK:CD03 | Y | T2 | Assumed | |
 | enrolment_id | UUID | FK:ST02 | Y | T2 | Assumed | The enrolment at the time; gives class and stage. |
 | role | ENUM | — | Y | T2 | Assumed (DL-202) | RESPONSIBLE, AFFECTED, WITNESS, RECOGNISED. |
-| occurrence_number | SMALLINT | — | C | T2 | Assumed (DL-201) | RESPONSIBLE only: how many CONFIRMED entries of this category this year, including this one. Derived. |
+| occurrence_number | SMALLINT | — | C | T2 | Confirmed (DL-201) | RESPONSIBLE only: how many CONFIRMED entries of this category this year, including this one. Derived. |
 | suggested_step_id | UUID | FK:CD02 | N | T2 | Assumed | The ladder step matched; shown, never applied. |
 | merit_points | SMALLINT | — | N | T2 | Assumed; Open (OQ-255) | RECOGNISED only. Activities and Awards totals points per house (CL05) later. |
 
@@ -294,7 +294,7 @@ Referenced, not redefined: Person, A01, A15, A17 (admin platform); ST01, ST02, S
 
 | Parent | Child | Cardinality | FK | Meaning | Status |
 |---|---|---|---|---|---|
-| OR03 | CD01 | 1 → 0..N | brand_country_node_id | Catalogue per brand-country | Assumed (DL-201) |
+| OR03 | CD01 | 1 → 0..N | brand_country_node_id | Catalogue per brand-country | Confirmed (DL-201) |
 | CD01 | CD02 | 1 → 0..N | behaviour_category_id | Ladder steps | Assumed |
 | CD01 | CD03 | 1 → 0..N | behaviour_category_id | Entries | Assumed |
 | CD03 | CD04 | 1 → 1..N | behaviour_entry_id | Students on an entry | Assumed (DL-202) |
@@ -385,7 +385,7 @@ Students never sit on a DISCIPLINE case even though GIIS lists Student Council m
 
 ## Business rules
 
-- **CD-R01 (Assumed, DL-201; Known HB p.174):** The ladder suggestion uses the student's stage band and the count of CONFIRMED entries of that category this academic year; the screen shows it, staff choose the action. LATE_ARRIVAL counts come from Attendance LATE marks (AT03); Conduct never writes attendance (DL-106).
+- **CD-R01 (Confirmed, DL-201; Known HB p.174):** The ladder suggestion uses the student's stage band and the count of CONFIRMED entries of that category this academic year; the screen shows it, staff choose the action. LATE_ARRIVAL counts come from Attendance LATE marks (AT03); Conduct never writes attendance (DL-106).
 - **CD-R02 (Assumed, DL-202):** An entry's description is factual. AFFECTED and WITNESS students' names never appear on another family's view, letter or notification.
 - **CD-R03 (Assumed, DL-203):** An action whose ladder step has `notify_parent` sends a REQUIRED notification (CC15) to the primary contact; WARNING_LETTER stores the letter on the action.
 - **CD-R04 (Known HB p.196):** DEVICE_CONFISCATED sets the return date (24 hours first time, 7 days second time); the third time is marked non-returnable and handed to the parent.
@@ -415,7 +415,7 @@ New, added to the [permission catalogue](../04-access/permission-catalogue.md): 
 | ID | Decision | Why |
 |---|---|---|
 | DL-200 | **Confirmed** (Henry, 5 Dec 2026, decision card "Conduct + wellbeing core"). One dictionary for Conduct (module `attendance_conduct`, prefix `conduct`, CD01–CD06) and Wellbeing (module `wellbeing`, prefix `wellbeing`, WB01–WB07): behaviour and merits, corrective actions, suspension and expulsion, referrals, counselling, SEN support, access arrangements, child protection. Medical and sick bay later; house point totals in Activities | Henry's choice, 5 Dec 2026. Five merged modules point at Wellbeing for Tier 3 records with no home |
-| DL-201 | **Assumed.** Behaviour categories and a corrective ladder per brand-country (category × stage × occurrence → suggested actions, who issues, whether parents are told); the screen suggests, staff decide; occurrences count per academic year | HB p.174–183 is a ladder by stage and occurrence; schools apply discretion ("at the discretion of the Coordinator/Vice Principal") |
+| DL-201 | **Confirmed** (Henry, 5 Dec 2026, decision card "As proposed"). Behaviour categories and a corrective ladder per brand-country (category × stage × occurrence → suggested actions, who issues, whether parents are told); the screen suggests, staff decide; occurrences count per academic year | HB p.174–183 is a ladder by stage and occurrence; schools apply discretion ("at the discretion of the Coordinator/Vice Principal") |
 | DL-202 | **Assumed.** One behaviour entry per thing that happened, written factually, with each student as RESPONSIBLE, AFFECTED, WITNESS or RECOGNISED; corrective actions on the responsible student's line; merits are positive entries with points; the Level Coordinator or VP confirms negative entries | One fight involves several students; one record keeps the story consistent |
 | DL-203 | **Assumed.** Conduct is Tier 2: class teacher, coordinator, VP and Principal see a student's record, subject teachers see what they wrote; other students' names never reach another family; parents are told when the ladder step says so (REQUIRED); "Class Teacher's file" = the student's conduct record | HB p.174; DL-129 |
 | DL-204 | **Assumed.** Suspension and expulsion run on a RESTRICTED DISCIPLINE case; only the Principal decides; ISS-R/ISS-N by stage; OSS steps as a checklist; OSS over 5 days and expulsion need Country Director or Management approval; expulsion ends the enrolment through Student Records | HB p.205–209; DL-19, DL-125 |
