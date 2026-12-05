@@ -42,7 +42,7 @@
 - Nothing is overwritten: history lists every answer; the newest counts. A read acknowledgement is not consent (DL-128).
 - In v1 the campus office records answers with evidence (form scan, email, MyGIIS); families answer in the Parent app later (DL-183).
 - Restricted topics (counselling) are invisible outside the counselling team and the Data Protection Lead (DL-181).
-- A transfer needs both principals. GIIS Singapore: acknowledge in 2 working days, decide within 3 weeks, profile updated within 3 working days, one month's notice, no pending dues (HB p.235–236).
+- A transfer needs both principals. GIIS Singapore: acknowledge in 2 working days, decide within 3 weeks, profile updated within 3 working days, one month's notice and no pending dues (HB p.235–236). In Campus OS short notice and pending dues are warnings to the principals, never blocks (DL-185).
 - The Student ID never changes; the old enrolment ends "Campus transfer" and the new one links to it (DL-24, DL-31).
 - Tier 3 handover items (medical, SEN outcome, child protection, immigration) wait for the holder to release them; never show whether a child protection record exists (DL-186).
 - Types B–D stop at "Waiting for data sharing rules · OQ-07"; nothing moves (DL-185).
